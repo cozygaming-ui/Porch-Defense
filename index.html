@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Porch Defense — a cozy 3D tower defense game. Hold the string lights through 50 waves of garden critters across seven maps, with 40 towers — including nine Rares: Biscuit the rare dog, the Gnome Exterminator, the roaming Porch Roomba, a Lemon Tree that turns golden, the mystery Package Cannon, a chain-lightning Tesla Coil, the Grand Fountain, a flaming-coal BBQ Grill, and the roaming Giant Rooster — plus a Chicken Coop whose hens come out to peck, a Fly Swatter, Citronella Candle, Leaf Blower, and Tennis Ball Machine — plus neighbor synergies, perk drafts, challenge mutators, a daily challenge, and a turn-based VS Duel by challenge link." />
+<meta name="description" content="Porch Defense — a cozy 3D tower defense game. Hold the string lights through 50 waves of garden critters across seven maps, with 44 towers — including nine Rares: Biscuit the rare dog, the Gnome Exterminator, the roaming Porch Roomba, a Lemon Tree that turns golden, the mystery Package Cannon, a chain-lightning Tesla Coil, the Grand Fountain, a flaming-coal BBQ Grill, and the roaming Giant Rooster — plus a Chicken Coop whose hens come out to peck, a Fly Swatter, Citronella Candle, Leaf Blower, Tennis Ball Machine, and four new Support towers — Dog House, Extension Cord, Tool Bench, and Salt Barrel — plus neighbor synergies, perk drafts, challenge mutators, a daily challenge, and a turn-based VS Duel by challenge link." />
 <meta name="theme-color" content="#241738" />
 <link rel="canonical" href="https://cozygaming-ui.github.io/Porch-Defense/" />
 <!-- Link preview card (v1.15.8, image path v1.15.9): messaging apps read
@@ -899,7 +899,7 @@
   </div>
   <!-- the map: whole screen, edge to edge -->
   <div class="board" id="board">
-    <canvas id="game" aria-label="Porch Defense 3D game board. A bigger porch with 40 towers. Tap a tower in the shop, then tap a porch square to place it. Drag to orbit, pinch to zoom, twist two fingers or use the spin buttons to turn the map left and right."></canvas>
+    <canvas id="game" aria-label="Porch Defense 3D game board. A bigger porch with 44 towers. Tap a tower in the shop, then tap a porch square to place it. Drag to orbit, pinch to zoom, twist two fingers or use the spin buttons to turn the map left and right."></canvas>
   </div>
 
   <div class="progress" aria-hidden="true"><div id="progFill"></div></div>
@@ -965,7 +965,7 @@
       </div>
     </div>
     <aside id="shopRail" aria-label="Tower shop">
-      <div class="shopHead"><span>Towers · 40</span><small>repeats ↑ · ⓘ</small></div>
+      <div class="shopHead"><span>Towers · 44</span><small>repeats ↑ · ⓘ</small></div>
       <div class="shopTabs" id="shopTabs" role="tablist" aria-label="Tower categories"></div>
       <div class="towers" id="towerBar"></div>
     </aside>
@@ -1018,7 +1018,7 @@
     <div class="menuPanel">
       <button id="closeMenu" aria-label="Close menu">✕</button>
       <h2>Porch Defense</h2>
-      <p class="sub" id="menuSub">Critters follow the winding rug from the garden gate to the snack table — and from wave 31, the side gate opens too. Each one through pops a string light. Hold all 50 waves with 40 towers against a whole garden of critters, then brave the endless night.</p>
+      <p class="sub" id="menuSub">Critters follow the winding rug from the garden gate to the snack table — and from wave 31, the side gate opens too. Each one through pops a string light. Hold all 50 waves with 44 towers against a whole garden of critters, then brave the endless night.</p>
       <div class="menuLabel">Map (restarts the game)</div>
       <div class="mapSelect" id="mapBar" role="group" aria-label="Map (restarts the game)">
         <button class="mapCard" data-map="front" aria-label="Play the Front Porch map">
@@ -1092,7 +1092,7 @@
         <ul>
           <li>Critters follow the rug from the garden gate (left) to the snack table (right). Each one that gets through <b>pops a string light</b>. Lose every light and the porch goes dark.</li>
           <li><b>Drag a tower card</b> from the shop rail onto the porch — a ghost with its range ring follows your finger, green square to place, red to cancel — or tap a tower, then tap a square. Tapping a card only selects it — a slim strip shows its name and cost, and the full description lives behind the <b>ⓘ</b> button on each card (and on a placed tower's strip), so the map stays visible while you place and aim.</li>
-          <li>Tap a tower in the shop rail, then tap a porch square to place it (flypaper goes on the rug). Tap a placed tower for a slim strip with upgrade, targeting, and sell buttons — tap its <b>ⓘ</b> for the full description and stats. You can build mid-wave. Each repeat of the same tower costs more — 15% for most towers, 30% for the Salt Gatling and Salt Sniper — and the shop card always shows the next-copy price, so variety pays. The three <b>Rare</b> towers (Biscuit, Gnome Exterminator, Porch Roomba) are the exception: <b>only one of each on the porch at a time</b>, no repeats at any price — sell the one you have to free its slot. Esc, right-click, or ✕ cancels placement; tap empty ground to deselect.</li>
+          <li>Tap a tower in the shop rail, then tap a porch square to place it (flypaper goes on the rug). Tap a placed tower for a slim strip with upgrade, targeting, and sell buttons — tap its <b>ⓘ</b> for the full description and stats. You can build mid-wave. Each repeat of the same tower costs more — 15% for most towers, 30% for the Salt Gatling and Salt Sniper — and the shop card always shows the next-copy price, so variety pays. The nine <b>Rare</b> towers (Biscuit, Gnome Exterminator, Porch Roomba, Lemon Tree, Package Cannon, Tesla Coil, Grand Fountain, BBQ Grill, Giant Rooster) are the exception: <b>only one of each on the porch at a time</b>, no repeats at any price — sell the one you have to free its slot. Esc, right-click, or ✕ cancels placement; tap empty ground to deselect.</li>
           <li><b>Lemonade Stand</b> earns lemonade after every wave (<b>+18</b>, upgraded to <b>+30</b> then <b>+48</b>). Unspent lemonade also earns a little interest — banking for the cat is a real choice.</li>
           <li><b>Pale moths</b> shimmer but can't be targeted until a <b>Lantern</b> or <b>Moon Lamp</b> reveals them (the String Light Turret sees them on its own). <b>Armored beetles</b> shrug off sprinklers unless a <b>Wind Chime</b> has marked them — or the <b>Cat</b> wakes up.</li>
           <li><b>Fireflies</b> heal their neighbors. Focus them down first.</li>
@@ -1103,14 +1103,15 @@
           <li>The <b>Zapper Drone</b> patrols around its home pad and chases critters to zap them — great on dragonflies and swarms, weak on armor. The <b>Bug Laser</b> reaches across the porch and ramps up on one target — great on bosses, poor on swarms. Neither can see unrevealed pale moths.</li>
           <li><b>Bug Zapper</b> chains lightning through packs. <b>Box Fan</b> slows and pushes back light critters. <b>Cooler</b> chills and periodically freezes. <b>Firework Mortar</b> lobs big splash shells. <b>Flypaper</b> goes on the rug itself: heavy slow and damage until it wears out.</li>
           <li><b>Upgrades:</b> tap a placed tower to upgrade it to level 2 and 3 (more damage, range, and a stronger signature effect), switch its <b>targeting</b> (First / Last / Strong / Close), or sell it back. <b>Selling (v1.9.0):</b> a tower that hasn't killed anything yet sells for a <b>full refund</b> of everything invested — placement, upgrades, and Tier-4 path — so a misplaced tower costs nothing to take back. Once it gets its <b>first kill</b>, selling returns <b>70%</b> of everything invested. The Lemonade Stand works the same way by payout instead: full refund until its <b>first payout</b>, 70% after. Support towers count kills only. The sell button always shows the exact amount, and labels a full refund while you still have one. The ♻️ Full Refunds perk makes every sale 100%, kills or not.</li>
-          <li><b>Tier-4 paths (v1.8.0):</b> a level-3 tower can take one of <b>two branching paths</b> — a permanent identity choice that changes how it fights <i>and</i> how it looks (warm coral trim vs cool blue trim, with the path's icon floating over it). Twin Barrels or Long Barrel for the Salt Gatling, Zoomies Boots or Mega BOOF for Biscuit, Bear Trap or Cheese Wheel for the Rat Trap, Deadeye or Salt Shrapnel for the Salt Sniper… every one of the 40 towers forks differently. Paths cost about 1.75× the level-3 upgrade, so they're a late-campaign / Endless purchase. The choice is permanent for that tower — sell and rebuild if you want the other road. Tap a level-3 tower to see both options with prices.</li>
+          <li><b>Tier-4 paths (v1.8.0):</b> a level-3 tower can take one of <b>two branching paths</b> — a permanent identity choice that changes how it fights <i>and</i> how it looks (warm coral trim vs cool blue trim, with the path's icon floating over it). Twin Barrels or Long Barrel for the Salt Gatling, Zoomies Boots or Mega BOOF for Biscuit, Bear Trap or Cheese Wheel for the Rat Trap, Deadeye or Salt Shrapnel for the Salt Sniper… every one of the 44 towers forks differently. Paths cost about 1.75× the level-3 upgrade, so they're a late-campaign / Endless purchase. The choice is permanent for that tower — sell and rebuild if you want the other road. Tap a level-3 tower to see both options with prices.</li>
           <li><b>⚔ VS Duel (v1.15.0):</b> two houses, turn-based. Both players defend the <b>same map on the same seed</b> (identical night events and golden critters), each with their own towers, lemonade, lights, perks, and ability cooldowns, in alternating <b>rounds of 5 waves</b>. Kills earn <b>😈 mischief</b> (1 per critter, 5 per golden, 10 per boss); after your round you spend it on <b>sabotage</b> — moth swarm, golden moth, rat pack, beetle squad, or a mantis mini-boss (max 3 per round, one boss) — queued into your opponent's next round and shown in their wave preview. Then tap the big <b>📤 Send challenge link</b> button and pick Messages — the other phone taps the link and the duel opens right at their turn, nothing to copy or paste. (The link points at the game's public home, so it works no matter where you sent it from. A tiny match code — about 70 characters early on — stays tucked away as backup, and <b>VS Duel → Join</b> still opens a pasted code.) A QR code covers same-room play. They play their round and send a challenge link back. Pass-and-play on one phone works too. <b>Longest survival wins:</b> if the first player to play a round loses their lights, the other must survive that same round to win; if both fall in it, survival wave, then score, then kills decide. Past wave 50 the duel rolls into endless scaling until a house falls. The second house starts with 😈 25 mischief. No server and no account — the code is the match, and its checksum catches copy-paste damage (it's a friendly game, not a vault). A duel never touches your solo run save, bests, or daily.</li>
           <li><b>Abilities</b> recharge only while a wave is running — cooldowns pause between waves (⏸), so there's no waiting out Lemonade Rush for free lemonade: <b>Porch Light Blast</b> (v1.14.7) <b>instantly kills every non-boss critter on the map</b> — burrowed, camo, mid-leap, golden, even the beaver dam; kills pay normal lemonade and credit the tower that last hit them, and ladybugs' split babies get zapped too. <b>Bosses and mini-bosses survive</b> but take a heavy chunk — <b>25% of their max health</b> (never lethal). <b>Sprinkler Surge</b> hoses the whole rug back <b>and every tower attacks twice as fast for 10 seconds</b> — Biscuit, the Gnome, and the Roomba included; continuous towers (hose, fan, vacuum, heater, laser, gatling stream, Roomba suction) deal double per second, cooldown towers cycle twice as often. Re-casting Surge refreshes the 10 seconds, never stacks to 4×, and the timer pauses between waves like the cooldowns. Lemonade Rush pays out instantly. <b>Call the next wave early</b> once everything has spawned for bonus lemonade, or toggle <b>Auto</b> and let waves roll.</li>
           <li>Drag to orbit the 3D porch, pinch or scroll to zoom — zoom in close and dragging scrolls across the map instead (on The Fountain Garden XL — side-on like the other maps, gate left and house right — dragging always scrolls along the grounds; ⌂ Reset view frames the whole estate). <b>Spin the map left or right</b> (v1.14.4) with a <b>two-finger twist</b> (it combines with pinch-zoom), the <b>⟲ ⟳ buttons</b> by Reset view (tap to nudge, hold to keep turning), or the <b>Q / E</b> keys — up to about 60° either way on every map, and ⌂ Reset view straightens it back out. On the Fountain Garden the spin is deliberately much slower and smoother (v1.14.8) — a twist turns it only about a third as far as on the other maps, tapping ⟲ ⟳ nudges about 7°, holding turns slowly, Q / E step gently, and the angle eases toward where you set it instead of jumping, so it never feels choppy. When the whole map is framed, spinning pulls the camera back just enough to keep it in view. Cozy / Classic / Spicy set the stakes; win with lights to spare for up to three stars, then keep going in <b>Endless night</b>.</li>
           <li>More critters keep arriving: <b>ant trails</b> and <b>aphid swarms</b> (AoE checks), <b>crickets</b> that hop then pause, <b>spiders</b> that ignore slow, <b>wasps</b> that enrage when wounded, weaving <b>butterflies</b>, a tanky <b>snail</b>, <b>slugs</b> whose slime speeds up followers, a <b>centipede</b> that slows as segments die, burrowing <b>earwigs</b>, tower-chewing <b>termites</b>, a speed-buffing <b>cicada</b>, knockback-immune <b>June bugs</b>, <b>roly-polies</b> that curl and roll when first hit, and the leaping, freeze-immune <b>praying mantis</b> mini-boss.</li>
           <li>More towers: <b>Rat Trap</b> (v1.10.0) is the boss-stopper — cheese-baited, it <b>SNAPS</b> on the biggest critter in reach for <b>+50% damage against bosses</b> and <b>holds it in place</b> (bosses 3 seconds) while everything else pours it on, then re-arms; bosses shrug off repeat holds, and fliers sail right over it. <b>Bubble Machine</b> traps light critters in bubbles, <b>Patio Heater</b> (v1.9.0) auto-aims a cone of propane heat: light critters get <b>blown backward</b> by the hot blast, everything in the cone <b>catches burning</b> (and keeps burning a bit after it escapes), and moths and other low fliers roast fastest — heavy critters and bosses resist the push but still burn, <b>String Light Turret</b> rapid-fires light and sees pale moths, <b>Mothball Launcher</b> lobs mothballs whose fumes strip armor, <b>Tiki Torch</b> burns and spreads fire, <b>Speaker</b> stuns with bass, <b>Hose Cannon</b> soaks critters for +50% electric damage, <b>Scarecrow</b> frightens critters backward, <b>Vacuum</b> sucks light critters back, and <b>Moon Lamp</b> buffs nearby towers and reveals pale moths.</li>
-          <li>Newer arrivals: zigzagging <b>silverfish</b>, <b>cockroaches</b> that revive once unless finished with salt, fire, or fireworks, hopping <b>fleas</b> ground towers can't target mid-hop, <b>ticks</b> that latch onto a tower and disable it until killed, drilling armored <b>carpenter bees</b> (anti-air!), burst-charging <b>hornets</b>, a <b>black widow</b> whose web slows nearby towers' fire rate, a knockback-immune <b>tarantula</b> tank, a lemonade-stealing <b>crow</b> (shoot it down on the way out to recover the loot), burrowing <b>gophers</b>, the feinting <b>Fox</b> boss, and — in Endless — the howling <b>Coyote</b>, whose howl speeds up everything behind it. Your active perks, mutators, and night-event effect live in the <b>Buffs tab</b> on the left edge, so they never cover the board.</li>
+          <li>Newer arrivals: zigzagging <b>silverfish</b>, <b>cockroaches</b> that revive once unless finished with salt (including Salt Sniper slugs or while 🧂 Salted), fire, or fireworks, hopping <b>fleas</b> ground towers can't target mid-hop, <b>ticks</b> that latch onto a tower and disable it until killed, drilling armored <b>carpenter bees</b> (anti-air!), burst-charging <b>hornets</b>, a <b>black widow</b> whose web slows nearby towers' fire rate, a knockback-immune <b>tarantula</b> tank, a lemonade-stealing <b>crow</b> (shoot it down on the way out to recover the loot), burrowing <b>gophers</b>, the feinting <b>Fox</b> boss, and — in Endless — the howling <b>Coyote</b>, whose howl speeds up everything behind it. Your active perks, mutators, support-tower buffs, and night-event effect live in the <b>Buffs tab</b> on the left edge, so they never cover the board.</li>
           <li><b>Late-Endless bosses (v1.5.0):</b> from Endless wave 25 the new royals creep into the boss rotation, and from <b>wave 100</b> they own it (two at once past Endless 75): the flying <b>Queen Bee</b> (spawns escorts, <b>bursts into a bee swarm where she dies</b>), <b>Widow Matriarch</b> (webs many towers, spiderlings on death), <b>Tarantula King</b> (sheds armor plates, faster each phase), <b>Ant Queen</b> (lays ant trails), <b>Termite King</b> (gnaws towers), <b>Scorpion</b> (stings Biscuit/your towers; salt &amp; mothball fumes strip him), <b>Rattlesnake</b> (rattles, then strikes), <b>Bobcat</b> (short leap over kill zones, long vulnerable stalk), <b>Wild Boar</b> (charges, enrages under 30%), and the <b>Beaver</b> (builds a projectile-absorbing stick dam; vulnerable while building). Bestiary has the counters.</li>
+          <li><b>v1.18.0 — four new Support towers! 🐾🔌🛠️🧂</b> The roster grows to <b>44 towers</b> (Support 4 → <b>8</b>, nine Rares): 🐾 <b>Dog House</b> (850) buffs Biscuit, Wiener Dog, Chicken Coop hens, and the Giant Rooster; 🔌 <b>Extension Cord</b> (750) links electric towers for range, chain jumps, and charge; 🛠️ <b>Tool Bench</b> (800) speeds veterancy XP and recovery from disables, webs, and ticks; 🧂 <b>Salt Barrel</b> (650) stocks Salt Gatling, Salt Sniper, and Package Cannon Salt Bursts, and buffed salt leaves critters <b>🧂 Salted</b>. Repeat supports diminish (100% / 35% / 15% / 5%…) with hard caps, so buff-stacking helps without becoming mandatory. Four new neighbor synergies: 🏠 Home Sweet Home, 🔋 Fully Charged, 🛠️ Handy Helper, 🧂 Salt Reserve. Everything works in Daily Challenge, autosave/Continue, and VS Duel — old saves and old duel codes still open.</li>
           <li><b>v1.17.0 — five new normal towers + the Giant Rooster! 🐓</b> The roster grows to <b>40 towers</b> (nine Rares): 🪰 <b>Fly Swatter</b> (180) slaps fliers silly, every fifth slap wide; 🕯️ <b>Citronella Candle</b> (300) slows insects and keeps ticks off nearby towers; 🍂 <b>Leaf Blower</b> (700) is an aimable cone that shoves critters back through flying debris; 🎾 <b>Tennis Ball Machine</b> (650) rapid-fires ricocheting tennis balls; 🐔 <b>Chicken Coop</b> (800) sends its hens out to peck, then they go back inside to rest — more chickens at higher levels (2 / 3 / 4, then 7 or 5 at Tier-4). And the new Rare, 🐓 <b>Giant Rooster</b> (2,800): place his perch and he <b>roams the track near it</b>, chasing and pecking critters in his territory and crowing shockwaves, while nearby coops get braver hens. Four new neighbor synergies: 🕯️ Campfire Citronella, 🍂 Leaf Storm, 🎾 Fetch Frenzy, 🐓 Backyard Flock. Everything works in Daily Challenge, autosave/Continue, and VS Duel — old saves and old duel codes still open.</li>
           <li><b>v1.16.0 — five new Rares! 🎉</b> The Rare tab grows from three to <b>eight</b> (34 towers in all): 🍋 <b>Lemon Tree</b> — a regular potted lemon tree that harvests lemonade at wave clear and boosts neighboring stands, and turns <b>fully golden</b> at Tier-4; 📦 <b>Package Cannon</b> — lobs labeled mystery packages (🧂 salt, 🎆 fireworks, 🕸️ sticky tape, 🍋 lemonade, ⭐ golden); ⚡ <b>Tesla Coil</b> — builds charge and unleashes chain lightning that jumps farther through 💧 Wet critters; ⛲ <b>Grand Fountain</b> — arcs water jets, soaks critters Wet, and floods the path; 🔥 <b>BBQ Grill</b> — lid flips open to launch flaming coals that ignite 🔥 Burning and leave ember patches. 💧 Wet + 🔥 Burning now meet in a <b>💨 steam pop</b> (bonus damage, both statuses clear). All five work everywhere the old Rares do — one copy each, levels 1–3, two Tier-4 paths, Daily Challenge, autosave/Continue, and VS Duel (old saves and old duel codes still open).</li>
           <li><b>v1.15.9:</b> <b>⚔ VS Duel preview card, pointed at the picture that's actually there.</b> The preview image landed in the game's public home as <b>image.jpeg</b> (phones rename uploads, and there's no easy rename on mobile), so the preview tags now point at that exact name — no renaming, no re-uploading the picture. Just this new game file, and messaging apps can find Biscuit for the card.</li>
@@ -1150,13 +1151,17 @@
           <li><b>🎾 Tennis Ball Machine</b> (v1.17.0, <b>650</b> / 900 / 2,300; Tier-4 4,000) — ricochet damage. Rapid tennis balls smack a critter and <b>bounce to nearby critters</b> with diminishing damage (more bounces at higher levels); fliers take full damage. Tier-4: 🏆 <b>Grand Slam</b> (slow heavy piercing balls with knockback) vs 🎾 <b>Ball Pit</b> (more bounces, balls split on first hit). Beside Biscuit's bed: 🎾 <b>Fetch Frenzy</b> synergy.</li>
           <li><b>🐔 Chicken Coop</b> (v1.17.0, <b>800</b> / 1,100 / 2,800; Tier-4 4,800) — summoner. Your hens are staff: the door opens, <b>chickens come out and peck critters inside the coop's radius</b> (fluttering at low fliers), then <b>return inside to rest</b> and emerge again. <b>2 chickens at level 1, 3 at level 2, 4 at level 3.</b> Tier-4: 🏡 <b>Henhouse Deluxe</b> (<b>7 chickens</b>, faster sorties, occasional bonus-egg lemonade at wave clear) vs 🛡️ <b>Battle Hens</b> (<b>5 armored hens</b>, faster pecks, scratch splash). Selling the coop sends the hens with it. A Giant Rooster's perch within 3.2 tiles makes hens peck harder and faster; a coop right beside the perch also gets the 🐓 <b>Backyard Flock</b> synergy.</li>
           <li><b>🐓 Giant Rooster</b> (v1.17.0, Rare, <b>2,800</b> / 3,800 / 11,000; Tier-4 18,000) — roaming hero. Place his <b>perch</b>: the ring shows his territory, and he <b>struts around the nearby track inside it</b>, patrolling path-side spots, <b>chasing, pecking, and scratching</b> critters that enter, then heading back toward the perch when it's quiet. He never roams the whole map. His periodic <b>crow</b> shockwave stuns/slows non-bosses and slows bosses, from wherever he's standing. <b>Coop buff:</b> Chicken Coops within 3.2 tiles of his <b>perch</b> (not his current spot — the buff is stable) get harder, faster-pecking hens. Tap him wherever he's strutting, or tap his perch, to select, upgrade, or sell him. Tier-4: 🌅 <b>Dawn Herald</b> (crow = dawn blast that reveals pale moths and speeds nearby towers) vs 👑 <b>King of the Coop</b> (summons temporary battle hens, rolls explosive eggs, stronger coop buffs).</li>
+          <li><b>🐾 Dog House</b> (v1.18.0, Support, <b>850</b> / 1,200 / 3,000; Tier-4 5,200) — animal support. Its <b>2.9-tile aura</b> buffs only <b>Biscuit, Wiener Dog, Chicken Coop hens, and the Giant Rooster</b> (roamers count from their bodies, hens from the coop tile): level 1 <b>+12% damage, +10% movement/attack/cooldown speed, +4% territory</b>, rising to +25% / +20% / +8% at level 3. Biscuit's move cooldown, hen rest/emergence, and rooster crow/summon/egg cooldowns all speed up. Tier-4: 🏡 <b>Deluxe Doghouse</b> (+38% / +30% / +12%) vs 🛡️ <b>Guard Dog Post</b> (+42% damage and a guard-bark pulse every 7s; bosses only slow). Beside Biscuit's bed: 🏠 <b>Home Sweet Home</b> synergy. Repeat Dog Houses diminish; caps +45% damage / +32% speed / +14% range.</li>
+          <li><b>🔌 Extension Cord</b> (v1.18.0, Support, <b>750</b> / 1,050 / 2,700; Tier-4 4,600) — electric support. It visibly <b>links the nearest 3 electric towers</b> within <b>2.7 tiles</b> — <b>Zapper Drone, Bug Laser, Bug Zapper, String Light Turret, Tesla Coil</b>, and <b>Electric Swatter</b> chain zaps — for level 1 <b>+10% range, +10% electric damage, +0.25 chain tiles, +20% charge</b>, rising to +20% / +20% / +0.50 / +40% at level 3. Extra cords prefer unlinked towers. Tier-4: 🔌 <b>Power Strip</b> (links 6, stronger) vs 🛡️ <b>Surge Protector</b> (55% shorter disables, no tick latching, defensive zaps around linked towers every 4.5s). Beside a Tesla Coil: 🔋 <b>Fully Charged</b> synergy. Caps +32% range / +30% electric damage / +0.85 chain / +60% charge.</li>
+          <li><b>🛠️ Tool Bench</b> (v1.18.0, Support, <b>800</b> / 1,150 / 2,900; Tier-4 5,000) — workshop support. Every other tower within <b>2.6 tiles</b> gains level 1 <b>+35% veterancy XP, +35% recovery, +4% attack/cooldown speed</b>, rising to +80% / +80% / +8% at level 3. Recovery shortens stink/skunk/gnaw/sting/chew disables, blunts black-widow webs, and shakes latched ticks off sooner. No upgrade discount. Tier-4: 🏭 <b>Master Workshop</b> (+140% XP/recovery) vs 🧰 <b>Repair Station</b> (every 6s cleanses one disabled/webbed/tick-latched tower and grants +25% speed for 4s). Beside a Porch Roomba dock: 🛠️ <b>Handy Helper</b> synergy. Caps +160% XP/recovery, +12% bench speed.</li>
+          <li><b>🧂 Salt Barrel</b> (v1.18.0, Support, <b>650</b> / 900 / 2,300; Tier-4 4,000) — salt support. <b>Salt Gatling</b> and <b>Salt Sniper</b> within <b>2.6 tiles</b> (the sniper's tile must be in the ring) gain level 1 <b>+15% salt damage, +10% salt speed, +15% Salted vulnerability, +5 sniper crit points, +10% salted ground</b>, rising to +30% / +20% / +25% / +12 crit / +20% ground at level 3; <b>Package Cannon</b> benefits only on 🧂 Salt Burst packages. Buffed salt applies <b>🧂 Salted</b>: extra vulnerability to salt, slugs/snails crawl 25% slower, cockroaches cannot revive while Salted. Tier-4: 🌊 <b>Brine Barrel</b> (salt also applies 💧 Wet) vs 🧂 <b>Rock Salt Spreader</b> (spreads rock-salt patches on nearby path tiles every 5s, max 3 per barrel). Beside a Salt Gatling: 🧂 <b>Salt Reserve</b> synergy (🧂 Salt Squad still works). Caps +45% salt damage / +30% salt speed / +35% vulnerability / +16 crit points.</li>
           <li>The <b>Salt Gatling</b> (900) is the one tower that fires in a <b>single aimed direction</b> instead of a radius: a tripod blaster with a salt-shaker hopper that pours a rapid, piercing stream of salt pellets down its long aim cone. It <b>fires by itself for the whole wave</b> — you only set the direction — and spins down to idle between waves. <b>Drag on or near it</b> to rotate the aim, tap it then tap where to aim, or switch on <b>Track finger</b> in its panel and it follows your touch while held. Found the perfect lane? Hit <b>🔒 Lock aim</b> in its panel and the direction is pinned — drags, taps, and track finger can't move it until you unlock (the cone turns gold and a padlock floats over it). It shreds critters lined up on straightaways and struggles on bends. Salt <b>devastates slugs and snails</b> (they fizz), stings soft-bodied critters, pings off armored shells while slowly stripping their armor, and leaves <b>salted ground</b> along the stream that slows ground critters crossing it. Level 2 spins up faster with more pierce; level 3 <b>Salt Storm</b> widens the cone and bursts salt clouds.</li>
           <li><b>Salt Sniper</b> (v1.10.0, 1,400) is the opposite philosophy: one enormous salt slug, fired slowly, at <b>anything, anywhere</b> — <b>no range limit</b>, whole map. Ground, fliers, pale moths (the scope sees them), burrowers the moment they surface, armored shells (the slug <b>pierces armor</b>) — if it is on the porch, the sniper can delete it, and slugs and snails fizz on contact. The catch is the bolt cycle: between shots the swarm walks. Targeting mode is everything — <b>Strong</b> hunts bosses, <b>First</b> catches leaks at the snack table. Upgrades cycle the bolt faster, load heavier slugs, and raise the <b>crit chance</b>.</li>
           <li>On the attacking side, watch for <b>rat packs</b>, darting <b>mice</b>, zigzag <b>squirrels</b>, tower-disabling <b>skunk</b> spray, <b>bats</b> that only anti-air towers hit well, and burrowing <b>moles</b>.</li>
           <li>On two-entrance maps, <b>wave 31 opens the second entrance</b> (bottom-left): some critters enter there, wind through the bottom half, and merge into the main path in the middle. Both entrances are <b>the same distance from the goal</b> — neither is a shortcut. Cover both doors. On the Basement, Roof, Attic, and Fountain Garden, wave 31 is a <b>surge</b> through the single entrance instead.</li>
           <li><b>Seven maps:</b> the <b>Front Porch</b> and <b>Back Deck at Dusk</b> (rug loops around a pond you can't build in) and the <b>Front Yard</b> (stepping stones across the lawn to the front door) each have <b>two entrances</b>, both exactly 31 tiles from the goal — no shortcuts — with the second opening on wave 31. The <b>Basement</b> (everything funnels up the floor drain to the pantry) and <b>The Roof</b> (one eave corner, then across the shingles to the chimney) have <b>one entrance</b> and a longer 39-tile route, and <b>The Attic</b> spirals a full <b>50 tiles</b> from the floor hatch around the rafters to the snack trunk at the center — towers there can cover several passes of the spiral, so attic critters run tougher. On wave 31 the single-entrance maps get a surge instead of a second gate. And <b>The Fountain Garden XL</b> is the long one: 15×40 estate grounds, one iron-gate entrance, a 131-tile winding drive to the front door, pinch-zoom and drag-to-scroll.</li>
-          <li><b>Shop tabs:</b> the 40 towers are sorted into <b>All · Damage · Control · Support · Rare</b> tabs above the shop rail — Damage is your hitters, Control slows/stuns/holds, Support is the Lemonade Stand, Wind Chime, Moon Lamp, and Citronella Candle, and Rare holds all <b>nine Rares</b> (Biscuit, Gnome Exterminator, Porch Roomba, Lemon Tree, Package Cannon, Tesla Coil, Grand Fountain, BBQ Grill, Giant Rooster) with role labels, cheapest first — <b>only one of each Rare on the porch at a time</b> (sell it to free the slot; its card shows “On board”). The tab you pick stays picked while you build, even mid-wave.</li>
-          <li><b>Neighbor synergies (v1.12.0):</b> some towers buff each other when placed on <b>neighboring tiles</b> (diagonals count; Biscuit counts from her bed tile). A ♥ floats between bonded neighbors and the <b>Buffs tab</b> lists every active bond. Each bond counts once per tower, different bonds stack, and the ⓘ sheet for any tower names its partners. The nineteen bonds: 🐾 <b>Pack Pals</b> (Wiener Dog + Biscuit: both +20% damage, wiener runs 25% faster, Biscuit's bark/slam recharge 15% faster) · 🧊 <b>Ice Water</b> (Sprinkler + Cooler: sprinkler +25% damage, cooler pulses 25% faster) · 🔥 <b>Fire Starters</b> (Tiki Torch + Patio Heater: both +25% damage) · 🎵 <b>Lemonade Tunes</b> (Lemonade Stand + Speaker: stand pays +50%, speaker +20% range) · 🪤 <b>Pest Control Duo</b> (Gnome Exterminator + Rat Trap: both +20% damage, trap re-arms 30% faster) · 🧂 <b>Salt Squad</b> (Salt Gatling + Salt Sniper: both +15% damage, sniper cycles 20% faster) · 💡 <b>Light Show</b> (Lantern + String Light Turret: both +20% damage, lantern +15% range) · 🫧 <b>Soapy Suds</b> (Bubble Machine + Sprinkler: bubbles +30% damage, sprinkler +15%) · 🌙 <b>Nap Spot</b> (Cat + Moon Lamp: cat naps 40% shorter, lamp +15% range) · 🌬️ <b>Wind Tunnel</b> (Box Fan + Vacuum: both +18% range and +15% damage) · 🧹 <b>Clean Team</b> (Vacuum + Porch Roomba dock: vacuum +25% damage, Roomba sucks 15% harder and docks 40% faster) · 🍋 <b>Fresh Squeezed</b> (Lemon Tree + Lemonade Stand: both pay +25%) · ⚡ <b>High Voltage</b> (Tesla Coil + Bug Zapper: coil charges 20% faster, zapper +20% damage and 15% faster) · ⛈️ <b>Storm Drain</b> (Grand Fountain + Tesla Coil: jets 15% faster, coil +15% damage and charge) · 🍖 <b>Backyard Cookout</b> (BBQ Grill + Cooler: coals +20% damage, cooler pulses 15% faster) · 🕯️ <b>Campfire Citronella</b> (Citronella Candle + Tiki Torch: candle aura +15% radius, torch +20% damage) · 🍂 <b>Leaf Storm</b> (Box Fan + Leaf Blower: fan +15% range, blower +15% damage and +10% range) · 🎾 <b>Fetch Frenzy</b> (Tennis Ball Machine + Biscuit: machine fires 15% faster for +10% damage, Biscuit's bark/slam recharge 15% faster) · 🐔 <b>Backyard Flock</b> (Chicken Coop + Giant Rooster perch: coop +20% damage and hens peck 15% faster, rooster +15% damage and crows 10% sooner).</li>
+          <li><b>Shop tabs:</b> the 44 towers are sorted into <b>All · Damage · Control · Support · Rare</b> tabs above the shop rail — Damage is your hitters, Control slows/stuns/holds, Support is the Lemonade Stand, Wind Chime, Moon Lamp, Citronella Candle, Dog House, Extension Cord, Tool Bench, and Salt Barrel, and Rare holds all <b>nine Rares</b> (Biscuit, Gnome Exterminator, Porch Roomba, Lemon Tree, Package Cannon, Tesla Coil, Grand Fountain, BBQ Grill, Giant Rooster) with role labels, cheapest first — <b>only one of each Rare on the porch at a time</b> (sell it to free the slot; its card shows “On board”). The tab you pick stays picked while you build, even mid-wave.</li>
+          <li><b>Neighbor synergies (v1.12.0):</b> some towers buff each other when placed on <b>neighboring tiles</b> (diagonals count; Biscuit counts from her bed tile). A ♥ floats between bonded neighbors and the <b>Buffs tab</b> lists every active bond. Each bond counts once per tower, different bonds stack, and the ⓘ sheet for any tower names its partners. The twenty-three bonds: 🐾 <b>Pack Pals</b> (Wiener Dog + Biscuit: both +20% damage, wiener runs 25% faster, Biscuit's bark/slam recharge 15% faster) · 🧊 <b>Ice Water</b> (Sprinkler + Cooler: sprinkler +25% damage, cooler pulses 25% faster) · 🔥 <b>Fire Starters</b> (Tiki Torch + Patio Heater: both +25% damage) · 🎵 <b>Lemonade Tunes</b> (Lemonade Stand + Speaker: stand pays +50%, speaker +20% range) · 🪤 <b>Pest Control Duo</b> (Gnome Exterminator + Rat Trap: both +20% damage, trap re-arms 30% faster) · 🧂 <b>Salt Squad</b> (Salt Gatling + Salt Sniper: both +15% damage, sniper cycles 20% faster) · 💡 <b>Light Show</b> (Lantern + String Light Turret: both +20% damage, lantern +15% range) · 🫧 <b>Soapy Suds</b> (Bubble Machine + Sprinkler: bubbles +30% damage, sprinkler +15%) · 🌙 <b>Nap Spot</b> (Cat + Moon Lamp: cat naps 40% shorter, lamp +15% range) · 🌬️ <b>Wind Tunnel</b> (Box Fan + Vacuum: both +18% range and +15% damage) · 🧹 <b>Clean Team</b> (Vacuum + Porch Roomba dock: vacuum +25% damage, Roomba sucks 15% harder and docks 40% faster) · 🍋 <b>Fresh Squeezed</b> (Lemon Tree + Lemonade Stand: both pay +25%) · ⚡ <b>High Voltage</b> (Tesla Coil + Bug Zapper: coil charges 20% faster, zapper +20% damage and 15% faster) · ⛈️ <b>Storm Drain</b> (Grand Fountain + Tesla Coil: jets 15% faster, coil +15% damage and charge) · 🍖 <b>Backyard Cookout</b> (BBQ Grill + Cooler: coals +20% damage, cooler pulses 15% faster) · 🕯️ <b>Campfire Citronella</b> (Citronella Candle + Tiki Torch: candle aura +15% radius, torch +20% damage) · 🍂 <b>Leaf Storm</b> (Box Fan + Leaf Blower: fan +15% range, blower +15% damage and +10% range) · 🎾 <b>Fetch Frenzy</b> (Tennis Ball Machine + Biscuit: machine fires 15% faster for +10% damage, Biscuit's bark/slam recharge 15% faster) · 🐔 <b>Backyard Flock</b> (Chicken Coop + Giant Rooster perch: coop +20% damage and hens peck 15% faster, rooster +15% damage and crows 10% sooner) · 🏠 <b>Home Sweet Home</b> (Dog House + Biscuit bed: aura +12%, Biscuit +15% damage and bark/slam recharge) · 🔋 <b>Fully Charged</b> (Extension Cord + Tesla Coil: aura +12%, coil +15% damage and charge) · 🛠️ <b>Handy Helper</b> (Tool Bench + Porch Roomba dock: aura +12%, Roomba +15% suction damage, docks 25% faster) · 🧂 <b>Salt Reserve</b> (Salt Barrel + Salt Gatling: aura +12%, gatling +15% damage, pours 10% faster).</li>
           <li><b>Continue your run (v1.12.0):</b> your run <b>autosaves on this device</b> — every wave clear, placement, upgrade, Tier-4 pick, and sale, and whenever you leave the game. The start menu offers <b>Continue run</b> with your map, wave, towers, perks, and mutators restored (a wave in progress resumes from its start). Starting a fresh run over a saved one asks for a confirming second tap; finishing a run clears the save.</li>
           <li><b>Daily Challenge (v1.12.0):</b> every day deals the same porch to everyone — a seeded map, difficulty, and two mutators, shown on the start menu. Your best score for the day is saved on this device; come back tomorrow for a new deal.</li>
           <li><b>Critter preview (v1.12.0):</b> tap the <b>Incoming wave</b> strip above the abilities to see exactly what's coming — icons, counts, boss flags, and what counters each critter — before you spend a single lemonade.</li>
@@ -1166,13 +1171,13 @@
           <li>Your <b>run stats, best waves and scores, achievements, the bestiary, your in-progress run, and daily-challenge bests</b> live in this menu and are <b>saved on this device</b> between visits, along with your sound, music, volume, and haptics settings. Bestiary entries unlock as you meet each critter. <b>Privacy:</b> no data is collected, ever — saves never leave your device, and <b>Reset saved data</b> in this menu wipes them.</li>
           <li><b>Perk draft:</b> after waves 10, 20, 30, and 40 (and every 15 waves in Endless), the game pauses and offers <b>1 of 3 random perks</b> for the rest of the run — damage, range, interest, a permanently zooming wiener dog, and more. Active perks show as chips under the top HUD.</li>
           <li><b>Challenge mutators:</b> optional toggles on the start menu — No Selling, No Abilities, No Lemonade Stands, Speedy Critters, One String Light, No Upgrades, Half Lemonade. Stack them to multiply your <b>score</b> (waves cleared × 100 × mutator multiplier × a lights factor from 0.50 with no lights left to 1.00 with every light lit), shown on the end-of-run report.</li>
-          <li><b>Tower veterancy:</b> towers earn XP from damage and kills, gaining up to <b>3 veteran stars</b> (+5% damage and range each). Tap a tower's <b>ⓘ</b> to see its kills, damage, and XP progress.</li>
+          <li><b>Tower veterancy:</b> towers earn XP from damage and kills (a nearby 🛠️ Tool Bench speeds XP gain), gaining up to <b>3 veteran stars</b> (+5% damage and range each). Tap a tower's <b>ⓘ</b> to see its kills, damage, and XP progress.</li>
           <li><b>Combos:</b> soaked critters zapped, marked critters cat-pounced, frozen critters mortared, bubbled critters lasered, and fume-stripped armor finished off all trigger a <b>Combo!</b> bonus.</li>
           <li><b>Focus fire:</b> tap a critter to mark it — towers in range prioritize it until it falls. Tap it again, or tap elsewhere, to clear the mark. Placed a tower by mistake? Sell it back before its first kill for a full refund (see <b>Selling</b> above). <b>Gesture map:</b> a short tap selects, places, focus-fires, aims the Salt Gatling, or marks Biscuit's destination — tap the ring again to confirm (whichever is selected); dragging empty ground orbits the camera when zoomed out, and scrolls across the map when zoomed in or on The Fountain Garden XL; dragging Biscuit moves her; dragging on or near the Salt Gatling aims it (unless its aim is 🔒 locked — then drags orbit the camera as usual); two fingers pinch-zoom and twist to spin the map left/right (⟲ ⟳ buttons and Q/E keys spin it too). With Biscuit or the gatling selected, taps go to them first — tap the shop rail or another tower to switch back.</li>
           <li>50 waves in five acts. Bosses: the opossum (15), the King Beetle (25), the Stink King (35), a raccoon pair (45), and the <b>Raccoon King</b> on wave 50 — who will grab the snack bowl right off the snack table and carry it back out if you let him — stop the carrier!</li>
         </ul>
       </details>
-      <div class="credits"><b>Porch Defense</b> v1.17.0<br />
+      <div class="credits"><b>Porch Defense</b> v1.18.0<br />
       Made with lemonade, string lights, and one very good dog.<br />
       Privacy: no data is collected, ever. Your bests, achievements, bestiary, and settings are saved only on this device.</div>
     </div>
@@ -1184,7 +1189,7 @@
   <div id="startMenu" class="show" role="dialog" aria-label="Porch Defense start menu">
     <div class="startPanel">
       <h1>Porch Defense</h1>
-      <p class="whatsNew">✨ v1.17.0 — five new normal towers (🪰 Fly Swatter · 🕯️ Citronella Candle · 🍂 Leaf Blower · 🎾 Tennis Ball Machine · 🐔 Chicken Coop) and a new Rare: the roaming 🐓 Giant Rooster. 40 towers, nine Rares!</p>
+      <p class="whatsNew">✨ v1.18.0 — four new Support towers: 🐾 Dog House · 🔌 Extension Cord · 🛠️ Tool Bench · 🧂 Salt Barrel. 44 towers, Support 8, nine Rares!</p>
       <p class="tagline">The garden is coming for the snacks — on the porch, in the basement, across the yard, over the roof, and up through the attic hatch, and through the Fountain Garden. Seven maps, each with its own tune. Hold the string lights through 50 waves, then brave the endless night — or duel another house by challenge link in the ⚔ VS Duel.</p>
       <div class="menuLabel">Map</div>
       <div class="mapSelect" id="startMapBar" role="group" aria-label="Choose a map">
@@ -1257,7 +1262,7 @@
         <button id="startMusicBtn">♫ Background tune</button>
         <button id="startHapticsBtn" class="setToggle" aria-label="Toggle haptic feedback">Haptics on</button>
       </div>
-      <div class="credits"><b>Porch Defense</b> v1.17.0 · No data collected — saves stay on your device.</div>
+      <div class="credits"><b>Porch Defense</b> v1.18.0 · No data collected — saves stay on your device.</div>
     </div>
   </div>
   <!-- VS Duel sheet: create / join / turn intro / sabotage / match code -->
@@ -1308,7 +1313,7 @@ var MAPS = {
     entrances:2, gateLabels:["GARDEN","SIDE GATE"], pathName:"rug", blockedWhat:"that spot",
     goalName:"snack table", winTitle:"The porch stayed cozy", loseTitle:"The porch went dark",
     arrive:"one cozy 3D porch", tuneName:"banjo plucks, music box, and crickets",
-    sub:"Critters follow the winding rug from the garden gate to the snack table — and from wave 31, the side gate opens too. Each one through pops a string light. Hold all 50 waves with 40 towers against a whole garden of critters, then brave the endless night."},
+    sub:"Critters follow the winding rug from the garden gate to the snack table — and from wave 31, the side gate opens too. Each one through pops a string light. Hold all 50 waves with 44 towers against a whole garden of critters, then brave the endless night."},
   back:{name:"Back Deck at Dusk", short:"Back Deck",
     routes:[[[-1,1],[4,1],[4,0],[2,0],[2,3],[3,3],[3,4],[4,4],[4,2],[9,2],[9,6],[11,6],[11,4],[13,4]],
             [[-1,7],[4,7],[4,8],[2,8],[2,5],[3,5],[3,4],[4,4],[4,2],[9,2],[9,6],[11,6],[11,4],[13,4]]],
@@ -1503,7 +1508,15 @@ var TOWERS = {
   chickencoop:{name:"Chicken Coop", cost:800, range:2.7, upCosts:[1100,2800], t4Cost:4800, role:"🐔 Summoner",
     blurb:"<b>Chicken Coop — 800.</b> Staff, like the cat and the dogs — these are your hens. The coop door opens and <b>chickens come out</b>: they wander and <b>peck critters inside the coop's radius</b> (fluttering up at low fliers), then <b>go back into the coop to rest</b> before emerging again. <b>Level 1: 2 chickens. Level 2: 3. Level 3: 4.</b> They never block the path and critters can't hurt them. Level 2: <b>1,100</b>. Level 3: <b>2,800</b>. Tier-4 paths cost <b>4,800</b>. A Giant Rooster nearby makes the whole flock braver. Pale moths still need lantern light first."},
   giantrooster:{name:"Giant Rooster", cost:2800, range:3.0, upCosts:[3800,11000], t4Cost:18000, role:"🐓 Roaming hero",
-    blurb:"<b>Giant Rooster — 2,800. ★ RARE tower — only one on the porch at a time.</b> A huge, proud domestic rooster — staff, like the cat and the dogs. You place his <b>perch</b>, and he <b>roams the track near it</b>: strutting between path-side spots inside his territory ring (shown while placing and when selected), <b>chasing, pecking, and scratching critters</b> that enter, then returning toward his perch when it's quiet. He never leaves his territory. Periodically he <b>crows</b>: a shockwave that stuns and slows non-bosses and slows bosses. <b>Chicken Coops whose tile is within 3.2 tiles of his perch</b> get braver, faster-pecking hens (the buff follows the perch, not wherever he's strutting). Level 2: <b>3,800</b> (wider territory, faster strut). Level 3: <b>11,000</b>. Tier-4 paths cost <b>18,000</b>. Pale moths still need lantern light first. <b>Rare:</b> only one Giant Rooster on the porch at a time — sell him to free the slot."}
+    blurb:"<b>Giant Rooster — 2,800. ★ RARE tower — only one on the porch at a time.</b> A huge, proud domestic rooster — staff, like the cat and the dogs. You place his <b>perch</b>, and he <b>roams the track near it</b>: strutting between path-side spots inside his territory ring (shown while placing and when selected), <b>chasing, pecking, and scratching critters</b> that enter, then returning toward his perch when it's quiet. He never leaves his territory. Periodically he <b>crows</b>: a shockwave that stuns and slows non-bosses and slows bosses. <b>Chicken Coops whose tile is within 3.2 tiles of his perch</b> get braver, faster-pecking hens (the buff follows the perch, not wherever he's strutting). Level 2: <b>3,800</b> (wider territory, faster strut). Level 3: <b>11,000</b>. Tier-4 paths cost <b>18,000</b>. Pale moths still need lantern light first. <b>Rare:</b> only one Giant Rooster on the porch at a time — sell him to free the slot."},
+  doghouse:{name:"Dog House", cost:850, range:2.9, upCosts:[1200,3000], t4Cost:5200, role:"🐾 Animal support",
+    blurb:"<b>Dog House — 850.</b> A cozy communal dog house with a bed, bowls, and a paw-print sign. Its <b>2.9-tile aura</b> (ring shown while placing/selected) buffs only <b>Biscuit, Wiener Dog, Chicken Coop hens, and the Giant Rooster</b> — roamers count from where their bodies are, hens from their coop tile. Level 1: <b>+12% damage, +10% movement/attack/cooldown speed, +4% territory/range</b>. Level 2: <b>1,200</b> (+18% / +15% / +6%). Level 3: <b>3,000</b> (+25% / +20% / +8%). Biscuit's move cooldown and bark/slam recharge, hen rest/emergence, and the rooster's crow/summon/egg cooldowns all speed up. Repeat Dog Houses diminish (100% / 35% / 15% / 5%…) and animal bonuses cap at <b>+45% damage, +32% speed, +14% range</b>. Tier-4 paths cost <b>5,200</b>. Beside Biscuit's bed: 🏠 <b>Home Sweet Home</b> synergy."},
+  extensioncord:{name:"Extension Cord", cost:750, range:2.7, upCosts:[1050,2700], t4Cost:4600, role:"🔌 Electric support",
+    blurb:"<b>Extension Cord — 750.</b> A coiled orange power reel that visibly <b>links the nearest 3 electric towers</b> within <b>2.7 tiles</b>: <b>Zapper Drone, Bug Laser, Bug Zapper, String Light Turret, Tesla Coil</b>, and a <b>Fly Swatter only with Electric Swatter</b> (its chain zap, not the physical slap). Level 1 linked towers gain <b>+10% range, +10% electric damage, +0.25-tile chain/fork/relay jumps, +20% Tesla/laser charge</b>. Level 2: <b>1,050</b> (+15% / +15% / +0.35 / +30%). Level 3: <b>2,700</b> (+20% / +20% / +0.50 / +40%). Extra cords prefer unlinked towers; repeat links diminish (100% / 35% / 15% / 5%…) and cap at <b>+32% range, +30% electric damage, +0.85 chain tiles, +60% charge</b>. Tier-4 paths cost <b>4,600</b>. Beside a Tesla Coil: 🔋 <b>Fully Charged</b> synergy."},
+  toolbench:{name:"Tool Bench", cost:800, range:2.6, upCosts:[1150,2900], t4Cost:5000, role:"🛠️ Workshop support",
+    blurb:"<b>Tool Bench — 800.</b> A workbench with pegboard, lamp, and toolbox. Every other tower within <b>2.6 tiles</b> gains <b>+35% veterancy XP, +35% recovery</b> from disables/webs/tick latching, and <b>+4% attack/cooldown speed</b> at level 1. Level 2: <b>1,150</b> (+55% XP/recovery, +6% speed). Level 3: <b>2,900</b> (+80%, +8%). Recovery shortens stink/skunk/gnaw/sting/chew disables, blunts black-widow webs, and lets a latched tower shake a tick off sooner. No upgrade discount — the bench teaches and repairs, it doesn't print lemonade. Repeat benches diminish (100% / 35% / 15% / 5%…) and cap at <b>+160% XP/recovery</b> and <b>+12% bench speed</b> (all support speed caps at +40%). Tier-4 paths cost <b>5,000</b>. Beside a Porch Roomba dock: 🛠️ <b>Handy Helper</b> synergy."},
+  saltbarrel:{name:"Salt Barrel", cost:650, range:2.6, upCosts:[900,2300], t4Cost:4000, role:"🧂 Salt support",
+    blurb:"<b>Salt Barrel — 650.</b> A wooden barrel overflowing with white salt, scoop ready. Salt towers within <b>2.6 tiles</b> are stocked: <b>Salt Gatling</b> and <b>Salt Sniper</b> gain full benefits (the sniper's tile must be in the ring, even though its slug reaches the whole map), and <b>Package Cannon</b> gains them only on its 🧂 Salt Burst packages. Level 1: <b>+15% salt damage, +10% salt attack speed, +15% Salted vulnerability, +5 points of Salt Sniper crit chance, +10% salted-ground strength/duration</b>. Level 2: <b>900</b> (+22% / +15% / +20% / +8 crit / +15% ground). Level 3: <b>2,300</b> (+30% / +20% / +25% / +12 crit / +20% ground). Buffed salt applies <b>🧂 Salted</b>: extra vulnerability to salt, slugs/snails crawl 25% slower, and cockroaches cannot revive while Salted. Repeat barrels diminish (100% / 35% / 15% / 5%…) and cap at <b>+45% salt damage, +30% salt speed, +35% vulnerability, +16 crit points, +28% ground</b>. Tier-4 paths cost <b>4,000</b>. Beside a Salt Gatling: 🧂 <b>Salt Reserve</b> synergy (Salt Squad still works too)."}
 };
 function isPathTower(type){ return type==="flypaper"; }
 var FLYING={moth:1,pale:1,firefly:1,mosquito:1,dragonfly:1,wasp:1,butterfly:1,bat:1,carpenterbee:1,hornet:1,crow:1,bee:1,queenbee:1};
@@ -1540,7 +1553,9 @@ var TOWER_ORDER = ["stand","flypaper","chime","lantern","sprinkler","fan",
      indices, so existing indices must never move */
   "lemontree","packagecannon","teslacoil","grandfountain","bbqgrill",
   /* v1.17.0 APPEND (indices 34-39): five normal towers + Giant Rooster */
-  "flyswatter","citronella","leafblower","tennismachine","chickencoop","giantrooster"];
+  "flyswatter","citronella","leafblower","tennismachine","chickencoop","giantrooster",
+  /* v1.18.0 APPEND (indices 40-43): four normal Support towers */
+  "doghouse","extensioncord","toolbench","saltbarrel"];
 /* ---- shop categories (v1.12.0): every tower in exactly one tab ---- */
 var SHOP_CATS=[
   {id:"all",    label:"All"},
@@ -1561,7 +1576,8 @@ var TOWER_CAT={
   lemontree:"super", packagecannon:"super", teslacoil:"super",
   grandfountain:"super", bbqgrill:"super",
   flyswatter:"damage", tennismachine:"damage", chickencoop:"damage",
-  leafblower:"control", citronella:"support", giantrooster:"super"};
+  leafblower:"control", citronella:"support", giantrooster:"super",
+  doghouse:"support", extensioncord:"support", toolbench:"support", saltbarrel:"support"};
 var shopCat="all"; /* remembered for the run; saved with the run */
 function catOf(type){ return TOWER_CAT[type]||"damage"; }
 function setShopCat(id){
@@ -1994,7 +2010,7 @@ function getWave(i){
    to an in-memory store and simply lasts for the session. A corrupted
    or foreign save is sanitized field-by-field, never trusted raw. */
 /* === save system start === */
-var GAME_VERSION="1.17.0";
+var GAME_VERSION="1.18.0";
 var SAVE_KEY="porch-defense-save-v1";
 var saveStore=null, storageOK=false;
 try{
@@ -2415,6 +2431,16 @@ function applyBurn(e,dps,dur,src,spread,smoke){
   e.burn=Math.max(e.burn||0,dur);
   e.burnDps=Math.max(e.burnDps||0,dps);
 }
+/* 🧂 Salted status (v1.18.0 Salt Barrel): distinct from e.salted, which
+   is the salted-ground slow timer. Salted critters take extra damage
+   from salt sources, slugs/snails crawl 25% slower, and cockroaches
+   cannot revive while Salted. Brine Barrel also applies Wet. */
+function applySaltedStatus(e,vuln,brine,src){
+  if(!e||e.dead||e.deadTimer>0||!(vuln>0)) return;
+  e.saltStatus=Math.max(e.saltStatus||0,3.5);
+  e.saltVuln=Math.max(e.saltVuln||0,Math.min(0.35,vuln));
+  if(brine){ e.saltBrine=true; applyWet(e,2.5,src||null); }
+}
 function eventForWave(idx){
   if((idx+1)%7!==0) return null;
   var slot=Math.floor((idx+1)/7)-1;
@@ -2528,7 +2554,7 @@ function noteMvp(t){
 function creditTower(t,dealt){
   if(!t||dealt<=0) return;
   t.dmgDealt=(t.dmgDealt||0)+dealt;
-  t.xp=(t.xp||0)+dealt;
+  t.xp=(t.xp||0)+dealt*(t.supXpMul||1); /* Tool Bench: XP only, not damage */
   checkStars(t); noteMvp(t);
 }
 var COMBO_LABEL={soakzap:"Soaked + zapped!",markcat:"Marked + pounced!",
@@ -2591,6 +2617,7 @@ function tRange(t){
     * (1+0.10*perkCount("range")) * (1+0.05*(t.stars||0));
   if(t.path&&TIER4[t.type]&&TIER4[t.type][t.path].rng) r*=TIER4[t.type][t.path].rng;
   if(t.synRng&&t.synRng!==1) r*=t.synRng; /* neighbor synergy range */
+  if(t.type!=="saltsniper"&&t.supRangeMul&&t.supRangeMul!==1) r*=t.supRangeMul; /* v1.18.0 support range (sniper scope is already whole-map) */
   if(t.type==="moonlamp"&&eventIs("moon")) r*=1.15; /* full moon: moon lamps shine wider */
   if(S){ t._rng=r; t._rngTick=S._tick; }
   return r;
@@ -2701,7 +2728,15 @@ var TIER4={
   chickencoop:{A:{icon:"🏡",name:"Henhouse Deluxe",desc:"7 chickens, faster to emerge and quicker to return — and the hens sometimes lay a bonus-lemonade egg at wave clear."},
                B:{icon:"🛡️",name:"Battle Hens",desc:"5 armored battle hens: tougher pecks, faster pecking, and a scratch attack that hits everything around them."}},
   giantrooster:{A:{icon:"🌅",name:"Dawn Herald",desc:"His crow becomes a dawn blast: bigger radius, real damage, reveals pale moths, and nearby towers fire faster for a few seconds."},
-                B:{icon:"👑",name:"King of the Coop",desc:"He summons temporary battle hens from wherever he's strutting, rolls explosive eggs at critters, and buffs nearby coops far more."}}
+                B:{icon:"👑",name:"King of the Coop",desc:"He summons temporary battle hens from wherever he's strutting, rolls explosive eggs at critters, and buffs nearby coops far more."}},
+  doghouse:{A:{icon:"🏡",name:"Deluxe Doghouse",desc:"+38% animal damage, +30% movement/attack/cooldown speed, +12% territory — hens rest and emerge much faster, Biscuit repositions sooner, and the Giant Rooster crows/summons sooner."},
+            B:{icon:"🛡️",name:"Guard Dog Post",desc:"+42% animal damage, +22% speed, +8% territory — plus a guard-bark pulse every 7s that damages critters in the aura, briefly stunning/slowing non-bosses (bosses only slow; mantises resist)."}},
+  extensioncord:{A:{icon:"🔌",name:"Power Strip",desc:"Links 6 electric towers instead of 3, with +30% range, +28% electric damage, +0.75-tile chain jumps, and +55% charge."},
+                 B:{icon:"🛡️",name:"Surge Protector",desc:"+24% range/damage, +0.60 chain tiles, +45% charge; linked towers take 55% shorter disables, resist tick latching, and every 4.5s each linked tower zaps a nearby critter."}},
+  toolbench:{A:{icon:"🏭",name:"Master Workshop",desc:"+140% veterancy XP and recovery, +10% attack/cooldown speed for nearby towers. Veterans and repairs, fast."},
+             B:{icon:"🧰",name:"Repair Station",desc:"+95% XP/recovery and +8% speed; every 6s it cleanses one nearby disabled, webbed, or tick-latched tower and grants it +25% speed for 4s."}},
+  saltbarrel:{A:{icon:"🌊",name:"Brine Barrel",desc:"+38% salt damage, +24% salt speed, +32% Salted vulnerability, +14 Salt Sniper crit points, +25% salted ground — and buffed salt also applies 💧 Wet brine for Tesla conduction and steam pops."},
+              B:{icon:"🧂",name:"Rock Salt Spreader",desc:"+34% salt damage, +22% salt speed, +28% Salted vulnerability, +12 crit points, +22% ground — plus it spreads a rock-salt patch on a nearby path tile every 5s (max 3 per barrel) that slows and Salts critters crossing."}}
 };
 /* ---- Lemon Tree (v1.16.0 Rare): harvest lands at wave clear only,
    so waiting between waves can never farm it. Adjacent stands (any
@@ -2799,7 +2834,19 @@ var SYNERGIES=[
    ea:{rate:1.15,dmg:1.1}, eb:{rate:1.15}},
   {id:"backyardflock", icon:"🐓", name:"Backyard Flock", a:"chickencoop", b:"giantrooster",
    desc:"Chicken Coop +20% damage and hens peck 15% faster · Giant Rooster +15% damage and crows 10% sooner (coop beside his perch)",
-   ea:{dmg:1.2,rate:1.15}, eb:{dmg:1.15,rate:1.1}}
+   ea:{dmg:1.2,rate:1.15}, eb:{dmg:1.15,rate:1.1}},
+  {id:"homesweethome", icon:"🏠", name:"Home Sweet Home", a:"doghouse", b:"iris",
+   desc:"Dog House aura +12% · Biscuit +15% damage and bark/slam recharge 15% faster (beside her bed)",
+   ea:{rng:1.12}, eb:{dmg:1.15,rate:1.15}},
+  {id:"fullycharged", icon:"🔋", name:"Fully Charged", a:"extensioncord", b:"teslacoil",
+   desc:"Extension Cord aura +12% · Tesla Coil +15% damage and charges 15% faster",
+   ea:{rng:1.12}, eb:{dmg:1.15,rate:1.15}},
+  {id:"handyhelper", icon:"🛠️", name:"Handy Helper", a:"toolbench", b:"roomba",
+   desc:"Tool Bench aura +12% · Porch Roomba +15% suction damage and docks 25% faster (bench beside the dock)",
+   ea:{rng:1.12}, eb:{dmg:1.15,dock:0.75}},
+  {id:"saltreserve", icon:"🧂", name:"Salt Reserve", a:"saltbarrel", b:"saltgatling",
+   desc:"Salt Barrel aura +12% · Salt Gatling +15% damage and pours 10% faster",
+   ea:{rng:1.12}, eb:{dmg:1.15,rate:1.10}}
 ];
 function synergyPartners(type){
   var out=[];
@@ -2843,6 +2890,7 @@ function recomputeSynergies(quiet){
   });
   S.synergyPairs=pairs;
   invalidateRanges();
+  computeSupportBuffs();
   var prev=S._synKeys||{};
   if(!quiet){
     pairs.forEach(function(pr){
@@ -2863,6 +2911,389 @@ function recomputeSynergies(quiet){
   }
   S._synKeys=keys;
 }
+/* ---- v1.18.0 support towers: Dog House / Extension Cord / Tool Bench /
+   Salt Barrel. Buffs are transient and recomputed from the placed
+   towers (never saved), so selling a support removes its buffs and
+   save/load can never double-count them. Repeated copies of the same
+   support diminish per recipient (100% / 35% / 15% / 5%...), different
+   support types combine, and every metric has a hard cap. Roaming
+   recipients count from their body; the Zapper Drone from its body too;
+   Chicken Coop hens from the coop tile; Salt Sniper from its tile. */
+var SUPPORT_TYPES={doghouse:1,extensioncord:1,toolbench:1,saltbarrel:1};
+var SUPPORT_ICON={doghouse:"🐾",extensioncord:"🔌",toolbench:"🛠️",saltbarrel:"🧂"};
+var SUPPORT_CAPS={dmg:0.45,rate:0.40,move:0.32,range:0.32,xp:1.60,recovery:1.60,
+  chain:0.85,charge:0.60,saltVuln:0.35,saltCrit:0.16,saltGround:0.28,protect:0.65};
+function isSupportTowerType(type){ return !!SUPPORT_TYPES[type]; }
+function supportStats(t){
+  var lvl=Math.max(1,Math.min(3,t.lvl||1))-1;
+  if(t.type==="doghouse"){
+    if(t.path==="A") return {dmg:0.38,rate:0.30,move:0.30,range:0.12};
+    if(t.path==="B") return {dmg:0.42,rate:0.22,move:0.22,range:0.08};
+    return {dmg:[0.12,0.18,0.25][lvl],rate:[0.10,0.15,0.20][lvl],
+      move:[0.10,0.15,0.20][lvl],range:[0.04,0.06,0.08][lvl]};
+  }
+  if(t.type==="extensioncord"){
+    if(t.path==="A") return {range:0.30,dmg:0.28,chain:0.75,charge:0.55,links:6,protect:0};
+    if(t.path==="B") return {range:0.24,dmg:0.24,chain:0.60,charge:0.45,links:3,protect:0.55};
+    return {range:[0.10,0.15,0.20][lvl],dmg:[0.10,0.15,0.20][lvl],
+      chain:[0.25,0.35,0.50][lvl],charge:[0.20,0.30,0.40][lvl],links:3,protect:0};
+  }
+  if(t.type==="toolbench"){
+    if(t.path==="A") return {xp:1.40,recovery:1.40,rate:0.10};
+    if(t.path==="B") return {xp:0.95,recovery:0.95,rate:0.08};
+    return {xp:[0.35,0.55,0.80][lvl],recovery:[0.35,0.55,0.80][lvl],
+      rate:[0.04,0.06,0.08][lvl]};
+  }
+  if(t.type==="saltbarrel"){
+    if(t.path==="A") return {dmg:0.38,rate:0.24,saltVuln:0.32,saltCrit:0.14,saltGround:0.25,brine:true};
+    if(t.path==="B") return {dmg:0.34,rate:0.22,saltVuln:0.28,saltCrit:0.12,saltGround:0.22,brine:false};
+    return {dmg:[0.15,0.22,0.30][lvl],rate:[0.10,0.15,0.20][lvl],
+      saltVuln:[0.15,0.20,0.25][lvl],saltCrit:[0.05,0.08,0.12][lvl],
+      saltGround:[0.10,0.15,0.20][lvl],brine:false};
+  }
+  return {};
+}
+function supportAnchor(t){
+  if(t.type==="iris"||t.type==="wienerdog"||t.type==="roomba"||
+     t.type==="giantrooster"||t.type==="drone")
+    return {x:(t.dx==null?t.x:t.dx),y:(t.dy==null?t.y:t.dy)};
+  return {x:t.x,y:t.y};
+}
+function isAnimalSupportTarget(t){
+  return t.type==="iris"||t.type==="wienerdog"||t.type==="chickencoop"||t.type==="giantrooster";
+}
+function isElectricSupportTarget(t){
+  return t.type==="drone"||t.type==="laser"||t.type==="zapper"||
+    t.type==="stringlight"||t.type==="teslacoil"||
+    (t.type==="flyswatter"&&t.path==="A");
+}
+function isSaltSupportTarget(t){
+  return t.type==="saltgatling"||t.type==="saltsniper"||t.type==="packagecannon";
+}
+function supportEligible(src,t){
+  if(!src||!t||src===t) return false;
+  if(src.type==="doghouse") return isAnimalSupportTarget(t);
+  if(src.type==="extensioncord") return isElectricSupportTarget(t);
+  if(src.type==="toolbench") return true; /* every other tower */
+  if(src.type==="saltbarrel") return isSaltSupportTarget(t);
+  return false;
+}
+function pctText(v){ return "+"+Math.round(v*100)+"%"; }
+function supportSummaryText(t){
+  var st=supportStats(t);
+  if(t.type==="doghouse") return pctText(st.dmg)+" animal damage · "+pctText(st.rate)
+    +" movement/attack/cooldown speed · "+pctText(st.range)+" territory";
+  if(t.type==="extensioncord") return "links "+st.links+" · "+pctText(st.range)+" range · "
+    +pctText(st.dmg)+" electric damage · +"+st.chain.toFixed(2)+" chain tiles · "
+    +pctText(st.charge)+" charge"+(st.protect?" · disables "+Math.round(st.protect*100)+"% shorter":"");
+  if(t.type==="toolbench") return pctText(st.xp)+" XP · "+pctText(st.recovery)
+    +" recovery · "+pctText(st.rate)+" attack/cooldown speed";
+  if(t.type==="saltbarrel") return pctText(st.dmg)+" salt damage · "+pctText(st.rate)
+    +" salt speed · "+pctText(st.saltVuln)+" Salted vulnerability · +"
+    +Math.round(st.saltCrit*100)+" sniper crit points · "+pctText(st.saltGround)+" salted ground"
+    +(st.brine?" · 💧 brine Wet":"");
+  return "";
+}
+function supportRecipientText(t){
+  if(!t.supSources||!t.supSources.length) return "";
+  var bits=[];
+  if(t.supDmgMul>1.001) bits.push(pctText(t.supDmgMul-1)+" damage");
+  if(t.supRateMul>1.001) bits.push(pctText(t.supRateMul-1)+" speed");
+  if(t.supMoveMul>1.001) bits.push(pctText(t.supMoveMul-1)+" movement");
+  if(t.supRangeMul>1.001&&t.type!=="saltsniper") bits.push(pctText(t.supRangeMul-1)+" range");
+  if(t.supXpMul>1.001) bits.push(pctText(t.supXpMul-1)+" XP");
+  if(t.supRecoveryMul>1.001) bits.push(pctText(t.supRecoveryMul-1)+" recovery");
+  if(t.supChainBonus>0.001) bits.push("+"+t.supChainBonus.toFixed(2)+" chain tiles");
+  if(t.supChargeMul>1.001) bits.push(pctText(t.supChargeMul-1)+" charge");
+  if(t.supSaltVuln>0.001) bits.push(pctText(t.supSaltVuln)+" Salted vulnerability");
+  if(t.supSaltCrit>0.001) bits.push("+"+Math.round(t.supSaltCrit*100)+" crit points");
+  if(t.supSaltGround>0.001) bits.push(pctText(t.supSaltGround)+" salted ground");
+  if(t.supProtect>0.001) bits.push("disables "+Math.round(t.supProtect*100)+"% shorter");
+  if(t.supBrine) bits.push("💧 brine Wet");
+  if(t.repairBuffT>0) bits.push("🔧 repaired +25% speed");
+  var names=t.supSources.map(function(src){
+    return SUPPORT_ICON[src.type]+" "+TOWERS[src.type].name; }).join(", ");
+  return names+(bits.length?" — "+bits.join(" · "):"");
+}
+function computeSupportBuffs(){
+  if(!S||!S.towers) return;
+  S.towers.forEach(function(t){
+    t.supDmgMul=1; t.supRateMul=1; t.supMoveMul=1; t.supRangeMul=1;
+    t.supXpMul=1; t.supRecoveryMul=1; t.supChargeMul=1;
+    t.supChainBonus=0; t.supSaltVuln=0; t.supSaltCrit=0; t.supSaltGround=0;
+    t.supProtect=0; t.supBrine=false; t.supSources=[]; t._supParts=[];
+    t.supBuffedCount=0; t.supLinked=[];
+  });
+  function add(src,rec,metric,value){
+    if(!value||value<=0) return;
+    rec._supParts.push({srcType:src.type,metric:metric,value:value,src:src});
+    if(rec.supSources.indexOf(src)<0) rec.supSources.push(src);
+  }
+  /* Extension Cords first: link caps + spread links across cords.
+     Stronger cords (Power Strip, then higher level) choose first;
+     candidates already linked by another cord are deprioritized. */
+  var linkCounts={};
+  var cords=S.towers.filter(function(t){
+    return t.type==="extensioncord"&&t.disabled<=0; }).sort(function(a,b){
+      var pa=a.path==="A"?0:1, pb=b.path==="A"?0:1;
+      if(pa!==pb) return pa-pb;
+      if((b.lvl||1)!==(a.lvl||1)) return (b.lvl||1)-(a.lvl||1);
+      return (a.r-b.r)||(a.c-b.c);
+    });
+  cords.forEach(function(src){
+    var st=supportStats(src), range=tRange(src);
+    var cands=S.towers.filter(function(t){ return supportEligible(src,t); })
+      .map(function(t){ var a=supportAnchor(t);
+        return {t:t,d:dist(a.x,a.y,src.x,src.y)}; })
+      .filter(function(o){ return o.d<=range; })
+      .sort(function(a,b){
+        var ka=a.t.c+","+a.t.r, kb=b.t.c+","+b.t.r;
+        var sa=(linkCounts[ka]||0)*10+a.d, sb=(linkCounts[kb]||0)*10+b.d;
+        if(Math.abs(sa-sb)>0.0001) return sa-sb;
+        return (a.t.r-b.t.r)||(a.t.c-b.t.c)||
+          (TOWER_ORDER.indexOf(a.t.type)-TOWER_ORDER.indexOf(b.t.type));
+      }).slice(0,st.links);
+    src.supLinked=cands.map(function(o){ return o.t; });
+    src.supBuffedCount=src.supLinked.length;
+    src.supLinked.forEach(function(rec){
+      var k=rec.c+","+rec.r; linkCounts[k]=(linkCounts[k]||0)+1;
+      add(src,rec,"range",st.range); add(src,rec,"dmg",st.dmg);
+      add(src,rec,"chain",st.chain); add(src,rec,"charge",st.charge);
+      add(src,rec,"protect",st.protect);
+    });
+  });
+  /* Aura supports: Dog House / Tool Bench / Salt Barrel. */
+  S.towers.forEach(function(src){
+    if(src.type==="extensioncord"||!isSupportTowerType(src.type)||src.disabled>0) return;
+    var st=supportStats(src), range=tRange(src), count=0;
+    S.towers.forEach(function(rec){
+      if(!supportEligible(src,rec)) return;
+      var a=supportAnchor(rec);
+      if(dist(a.x,a.y,src.x,src.y)>range) return;
+      count++;
+      if(src.type==="doghouse"){
+        add(src,rec,"dmg",st.dmg); add(src,rec,"rate",st.rate);
+        add(src,rec,"move",st.move); add(src,rec,"range",st.range);
+      }else if(src.type==="toolbench"){
+        add(src,rec,"xp",st.xp); add(src,rec,"recovery",st.recovery);
+        add(src,rec,"rate",st.rate);
+      }else if(src.type==="saltbarrel"){
+        add(src,rec,"dmg",st.dmg);
+        if(rec.type!=="packagecannon") add(src,rec,"rate",st.rate);
+        add(src,rec,"saltVuln",st.saltVuln);
+        if(rec.type==="saltsniper") add(src,rec,"saltCrit",st.saltCrit);
+        add(src,rec,"saltGround",st.saltGround);
+        if(st.brine) add(src,rec,"brine",1);
+      }
+    });
+    src.supBuffedCount=count;
+  });
+  /* Aggregate with diminishing returns per support type + hard caps. */
+  var weights=[1,0.35,0.15,0.05];
+  S.towers.forEach(function(t){
+    var groups={}, totals={};
+    t._supParts.forEach(function(part){
+      var k=part.srcType+"|"+part.metric;
+      if(!groups[k]) groups[k]=[];
+      groups[k].push(part.value);
+    });
+    Object.keys(groups).forEach(function(k){
+      var metric=k.split("|")[1];
+      var vals=groups[k].slice().sort(function(a,b){ return b-a; });
+      var sum=0;
+      vals.forEach(function(v,i){ sum+=v*(weights[i]==null?0.05:weights[i]); });
+      totals[metric]=(totals[metric]||0)+sum;
+    });
+    function capped(metric){
+      var cap=SUPPORT_CAPS[metric]==null?999:SUPPORT_CAPS[metric];
+      if(metric==="range"&&isAnimalSupportTarget(t)) cap=0.14;
+      if(metric==="dmg"&&isElectricSupportTarget(t)&&
+         !isSaltSupportTarget(t)&&!isAnimalSupportTarget(t)) cap=0.30;
+      if(metric==="rate"&&(t.type==="saltgatling"||t.type==="saltsniper")&&
+         !groups["toolbench|rate"]) cap=0.30;
+      if(metric==="rate"&&groups["toolbench|rate"]&&
+         !groups["doghouse|rate"]&&!groups["saltbarrel|rate"]) cap=0.12;
+      return Math.min(cap,totals[metric]||0);
+    }
+    t.supDmgMul=1+capped("dmg");
+    t.supRateMul=1+capped("rate");
+    t.supMoveMul=1+capped("move");
+    t.supRangeMul=1+capped("range");
+    t.supXpMul=1+capped("xp");
+    t.supRecoveryMul=1+capped("recovery");
+    t.supChargeMul=1+capped("charge");
+    t.supChainBonus=capped("chain");
+    t.supSaltVuln=capped("saltVuln");
+    t.supSaltCrit=capped("saltCrit");
+    t.supSaltGround=capped("saltGround");
+    t.supProtect=capped("protect");
+    t.supBrine=(totals.brine||0)>0;
+    t.supSources.sort(function(a,b){
+      return TOWER_ORDER.indexOf(a.type)-TOWER_ORDER.indexOf(b.type)||
+        (a.r-b.r)||(a.c-b.c); });
+  });
+  invalidateRanges();
+}
+function creditSupport(t,amount){
+  if(!t||amount<=0) return;
+  t.xp=(t.xp||0)+amount*(t.supXpMul||1);
+  checkStars(t);
+}
+function disableTower(t,dur,kind){
+  if(!t||dur<=0) return 0;
+  var cit=t.citProtect||0, mul=1;
+  if(kind==="stink"||kind==="skunk"){
+    if(cit>=1) return 0;
+    mul=1-0.65*cit;
+  }else if(kind==="chew"){
+    if(cit>=1) return 0;
+    mul=1-0.6*cit;
+  }else if(kind==="gnaw"){
+    mul=cit>=1?0.3:1-0.5*cit;
+  }else if(kind==="sting"){
+    mul=cit>=1?0.35:1-0.5*cit;
+  }
+  mul*=1-Math.max(0,Math.min(0.65,t.supProtect||0)); /* Surge Protector */
+  var applied=dur*mul;
+  t.disabled=Math.max(t.disabled||0,applied);
+  return applied;
+}
+function detachTick(t){
+  if(!t||!t._latchedBy) return false;
+  var e=t._latchedBy;
+  e.latchTower=null; e.latchCd=Math.max(e.latchCd||0,3);
+  t._latchedBy=null; t._tickRepair=0;
+  t.disabled=Math.min(t.disabled||0,0.25);
+  return true;
+}
+function supportPulseInterval(t){
+  if(t.type==="doghouse"&&t.path==="B") return 7;
+  if(t.type==="extensioncord"&&t.path==="B") return 4.5;
+  if(t.type==="toolbench"&&t.path==="B") return 6;
+  if(t.type==="saltbarrel"&&t.path==="B") return 5;
+  return 0;
+}
+function updateSupportTower(t,dt){
+  t.active=(t.supBuffedCount||0)>0;
+  /* capped activity veterancy while actually helping someone */
+  if(t.supXpT==null)
+    t.supXpT=0.35+0.65*hash01(S.runSeed||1,tileKeyOf(t),991);
+  t.supXpT-=dt;
+  if(S.phase==="wave"&&t.active&&t.supXpT<=0){
+    creditSupport(t,Math.min(24,4+4*(t.supBuffedCount||0)));
+    t.supXpT=1;
+  }else if(t.supXpT<=0) t.supXpT=0.5;
+  var interval=supportPulseInterval(t);
+  if(!interval) return;
+  if(t.supPulseT==null)
+    t.supPulseT=interval*(0.35+0.5*hash01(S.runSeed||1,tileKeyOf(t),
+      TOWER_ORDER.indexOf(t.type)*31+7));
+  t.supPulseT-=dt*surgeMul()*(t.supRateMul||1);
+  if(t.supPulseT>0) return;
+  if(S.phase!=="wave"){ t.supPulseT=Math.min(t.supPulseT,0.5); return; }
+  if(t.type==="doghouse"){ /* Guard Dog Post bark pulse */
+    var range=tRange(t);
+    var targets=enemiesNear(t.x,t.y,range).filter(function(e){
+      return !e.dead&&e.revealed&&e.deadTimer<=0&&!e.burrowed&&!e.airborne&&
+        dist(e.x,e.y,t.x,t.y)<=range; });
+    if(!targets.length){ t.supPulseT=0.5; return; }
+    t.supPulseT=interval; t.flash=0.4;
+    S.floaters.push({x:t.x,y:t.y-0.85,txt:"🐾 GUARD WOOF!",t:0,color:"#ffe9a0"});
+    S.zaps.push({x1:t.x,y1:t.y,x2:t.x,y2:t.y,t:0,life:0.5,color:"#ffe9a0",splash:range});
+    burst(t.x,t.y,"#ffe9a0",18); sfx("grab");
+    targets.slice().forEach(function(e){
+      damage(e,tDmg(t,34),"doghouse");
+      if(e.dead||e.type==="mantis") return;
+      if(isBoss(e)){
+        e.draft=Math.max(e.draft||0,1.6);
+        e.draftFactor=Math.min(e.draftFactor||0.6,0.72);
+      }else{
+        e.stunned=Math.max(e.stunned||0,0.55);
+        e.draft=Math.max(e.draft||0,1.8);
+        e.draftFactor=Math.min(e.draftFactor||0.6,0.55);
+      }
+    });
+  }else if(t.type==="extensioncord"){ /* Surge Protector defensive zaps */
+    var zapped=0;
+    (t.supLinked||[]).forEach(function(rec){
+      var a=supportAnchor(rec), best=null,bd=1.8;
+      enemiesNear(a.x,a.y,1.8).forEach(function(e){
+        if(e.dead||!e.revealed||e.deadTimer>0||e.burrowed||e.airborne) return;
+        var d=dist(e.x,e.y,a.x,a.y);
+        if(d<bd-0.001||(Math.abs(d-bd)<=0.001&&best&&e.progress>best.progress)){
+          bd=d; best=e; }
+      });
+      if(!best) return;
+      zapped++;
+      S.zaps.push({x1:a.x,y1:a.y,x2:best.x,y2:best.y,t:0,color:"#aee6ff"});
+      burst(best.x,best.y,"#aee6ff",8);
+      damage(best,tDmg(t,26),"extensioncord");
+      if(!best.dead&&best.type!=="mantis"){
+        if(isBoss(best)){
+          best.draft=Math.max(best.draft||0,1.0);
+          best.draftFactor=Math.min(best.draftFactor||0.6,0.75);
+        }else best.stunned=Math.max(best.stunned||0,0.35);
+      }
+    });
+    if(zapped){ t.supPulseT=interval; t.flash=0.3; sfx("zapper"); }
+    else t.supPulseT=0.7;
+  }else if(t.type==="toolbench"){ /* Repair Station cleanse */
+    var range2=tRange(t), bestT=null,bestScore=-1;
+    S.towers.forEach(function(o){
+      if(o===t) return;
+      var a=supportAnchor(o);
+      if(dist(a.x,a.y,t.x,t.y)>range2) return;
+      var score=(o._latchedBy?100:0)+(o.disabled||0)*10+(o.webbed||0)*4;
+      if(score<=0) return;
+      if(score>bestScore+0.001||
+         (Math.abs(score-bestScore)<=0.001&&bestT&&
+          (o.r<bestT.r||(o.r===bestT.r&&o.c<bestT.c)))){
+        bestScore=score; bestT=o; }
+    });
+    if(!bestT){ t.supPulseT=1; return; }
+    t.supPulseT=interval; t.flash=0.35;
+    detachTick(bestT);
+    bestT.disabled=0; bestT.webbed=0; bestT.repairBuffT=4;
+    var ba=supportAnchor(bestT);
+    S.floaters.push({x:ba.x,y:ba.y-0.85,txt:"🔧 repaired!",t:0,color:"#8fe3c0"});
+    S.zaps.push({x1:t.x,y1:t.y,x2:ba.x,y2:ba.y,t:0,color:"#8fe3c0"});
+    burst(ba.x,ba.y,"#8fe3c0",14); sfx("upgrade");
+    creditSupport(t,35);
+  }else if(t.type==="saltbarrel"){ /* Rock Salt Spreader patches */
+    var mine=0,total=0;
+    S.saltZones.forEach(function(z){ if(z.rock){ total++; if(z.src===t) mine++; } });
+    if(mine>=3||total>=18){ t.supPulseT=2; return; }
+    var reach=tRange(t)+0.9, cands=[];
+    Object.keys(pathCells).forEach(function(k){
+      var pp=k.split(","), cx=+pp[0]+0.5, cy=+pp[1]+0.5;
+      if(dist(cx,cy,t.x,t.y)<=reach) cands.push([cx,cy,+pp[0],+pp[1]]);
+    });
+    if(!cands.length){ t.supPulseT=2; return; }
+    var n=t.supPatchN||0;
+    cands.sort(function(a,b){
+      var ha=hash01(S.runSeed||1,tileKeyOf(t),n*97+a[2]*13+a[3]*7);
+      var hb=hash01(S.runSeed||1,tileKeyOf(t),n*97+b[2]*13+b[3]*7);
+      return ha-hb||(a[3]-b[3])||(a[2]-b[2]);
+    });
+    var pick=cands[0];
+    for(var ci=0;ci<cands.length;ci++){
+      var clear=true;
+      for(var zi=0;zi<S.saltZones.length;zi++){
+        var zz=S.saltZones[zi];
+        if(zz.rock&&dist(zz.x,zz.y,cands[ci][0],cands[ci][1])<0.7){ clear=false; break; }
+      }
+      if(clear){ pick=cands[ci]; break; }
+    }
+    var st=supportStats(t);
+    if(S.saltZones.length>=42) S.saltZones.shift();
+    S.saltZones.push({x:pick[0],y:pick[1],t:0,life:6,r:0.75,factor:0.55,
+      src:t,rock:true,vuln:st.saltVuln,brine:false});
+    t.supPatchN=n+1; t.supPulseT=interval; t.flash=0.3;
+    S.floaters.push({x:pick[0],y:pick[1]-0.7,txt:"🧂 rock salt!",t:0,color:"#ffffff"});
+    burst(pick[0],pick[1],"#ffffff",14); sfx("sticky");
+  }
+}
+
 function tier4Cost(t){
   if(!t||t.lvl<3||t.path||mut("noupgrades")) return null;
   var def=TOWERS[t.type];
@@ -3366,6 +3797,10 @@ function sfx(name,opt){
       else if(opt==="tennismachine"){ T(300,150,0.1,"triangle",0.12,0.03); arp([880,1175],0.06,0.04,"triangle"); }
       else if(opt==="chickencoop") arp([659,784,659],0.08,0.06,"triangle");
       else if(opt==="giantrooster"){ arp([523,784,1046,1319],0.09,0.08,"triangle"); T(392,784,0.3,"sawtooth",0.05,0.05,{filter:"bandpass",filterF:1200,q:2}); }
+      else if(opt==="doghouse"){ T(220,160,0.18,"triangle",0.12,0.03); arp([659,784],0.08,0.05,"triangle"); }
+      else if(opt==="extensioncord"){ N(0.1,0.05,"highpass",2600,null,0.03); arp([880,1319],0.07,0.045,"square"); }
+      else if(opt==="toolbench"){ T(520,380,0.08,"square",0.05,0.03); T(780,560,0.08,"square",0.045,0.12); N(0.06,0.04,"bandpass",1800,900,0.05,1.2); }
+      else if(opt==="saltbarrel"){ N(0.28,0.06,"highpass",3200,4600,0.03); T(330,220,0.14,"triangle",0.08,0.02); }
       break;
     case "irisBark": /* opt = super (level 3): deeper, golden-edged */
       T(opt?96:112,opt?40:50,0.46,"triangle",0.42,0,{filter:"lowpass",filterF:640});
@@ -3698,6 +4133,10 @@ var ICONS={
   tennismachine:'<svg viewBox="0 0 48 48"><rect x="8" y="24" width="24" height="16" rx="4" fill="#3d6b4f"/><rect x="12" y="14" width="16" height="12" rx="3" fill="#5a8a6a"/><circle cx="17" cy="19" r="4" fill="#d8e64d"/><circle cx="24" cy="17" r="4" fill="#d8e64d"/><circle cx="20" cy="22" r="3.4" fill="#c8d63e"/><path d="M32 28 L42 24 l2 5 L34 34 Z" fill="#2c4a38"/><circle cx="45" cy="18" r="4.2" fill="#d8e64d"/><path d="M42 15 q3 3 6 0 M42 21 q3-3 6 0" stroke="#ffffff" stroke-width="1.6" fill="none"/><circle cx="14" cy="43" r="3.4" fill="#2c2c38"/><circle cx="28" cy="43" r="3.4" fill="#2c2c38"/></svg>',
   chickencoop:'<svg viewBox="0 0 48 48"><path d="M6 20 L24 6 L42 20 Z" fill="#a84a3e"/><rect x="10" y="20" width="28" height="18" fill="#c98a5a"/><path d="M10 26 h28 M10 32 h28" stroke="#a86a3e" stroke-width="2.4"/><rect x="20" y="26" width="9" height="12" rx="4" fill="#5a3d2e"/><path d="M18 38 L31 38 L34 44 L15 44 Z" fill="#8a5a33"/><ellipse cx="13" cy="40" rx="6" ry="4.6" fill="#ffffff"/><circle cx="18" cy="36" r="3.4" fill="#ffffff"/><path d="M16 33 q1-3 3-2 q0 2 2 1 q1 2-1 3" fill="#e84a4a"/><path d="M21 37 l4 1.4 l-4 1.6Z" fill="#ffb84d"/><circle cx="18.6" cy="36" r="0.9" fill="#2c1a10"/></svg>',
   giantrooster:'<svg viewBox="0 0 48 48"><path d="M14 26 q-10-2-12-14 q7 2 10 8 q-1-8 3-13 q4 6 3 13 q3-6 8-8 q-1 9-6 13Z" fill="#2e7a8a"/><path d="M16 24 q-7-4-8-12 q6 3 8 8Z" fill="#e87a3e"/><ellipse cx="26" cy="30" rx="13" ry="10" fill="#f2e8d8"/><path d="M18 26 q8-6 16 0 q-2 8-8 9 q-6-1-8-9Z" fill="#c95e3e"/><circle cx="38" cy="17" r="7" fill="#f2e8d8"/><path d="M33 12 q0-6 4-6 q1 3 3 2 q3-2 4 1 q2 3-2 5 q-5 2-9-2Z" fill="#e84a4a"/><path d="M44 18 l5 2 l-5 2.6Z" fill="#ffb84d"/><circle cx="39.5" cy="16.5" r="1.5" fill="#2c1a10"/><path d="M40 23 q2 4-1 6 q-3-2-1-6Z" fill="#e84a4a"/><path d="M22 39 v6 M30 39 v6 M19 45 h6 M27 45 h6" stroke="#e8a83e" stroke-width="2.6" stroke-linecap="round"/></svg>',
+  doghouse:'<svg viewBox="0 0 48 48"><path d="M6 22 L24 7 L42 22 Z" fill="#a84a3e"/><rect x="10" y="21" width="28" height="20" rx="2" fill="#c98a5a"/><path d="M10 28h28M10 35h28" stroke="#a86a3e" stroke-width="2.2"/><path d="M18 41v-9a6 6 0 0 1 12 0v9Z" fill="#4a3220"/><ellipse cx="24" cy="39" rx="7" ry="3" fill="#ff8fab"/><rect x="31" y="12" width="11" height="8" rx="2" fill="#fff6e0" transform="rotate(8 36 16)"/><g fill="#8a5a33"><ellipse cx="36.5" cy="17.5" rx="2.2" ry="1.7"/><circle cx="33.8" cy="14.8" r="1.1"/><circle cx="36.2" cy="13.9" r="1.1"/><circle cx="38.6" cy="14.8" r="1.1"/></g><ellipse cx="10" cy="43" rx="6" ry="2.6" fill="#4a90c2"/><ellipse cx="39" cy="43" rx="6" ry="2.6" fill="#e84a4a"/><path d="M7 42h6M36 42h6" stroke="#d8f2ff" stroke-width="1.8"/></svg>',
+  extensioncord:'<svg viewBox="0 0 48 48"><circle cx="22" cy="27" r="15" fill="#33455f"/><circle cx="22" cy="27" r="11.5" fill="none" stroke="#ff7a2e" stroke-width="4.5"/><circle cx="22" cy="27" r="6.5" fill="none" stroke="#ff9d45" stroke-width="4"/><circle cx="22" cy="27" r="3.4" fill="#ffd97a"/><path d="M33 18q10-8 9-14" stroke="#ff7a2e" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="37" y="2" width="8" height="8" rx="2" fill="#2c2c38" transform="rotate(24 41 6)"/><path d="M42 1v-1M46 3l1-1" stroke="#d8dee8" stroke-width="2.4" stroke-linecap="round"/><path d="M12 39q-7 4-4 7" stroke="#ff7a2e" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="2" y="42" width="10" height="6" rx="2" fill="#2c2c38"/><circle cx="5" cy="45" r="1.2" fill="#8fe3c0"/><circle cx="9" cy="45" r="1.2" fill="#ffd97a"/><path d="M27 20l-5 8h4l-3 7 8-9h-4Z" fill="#d8ff7a"/></svg>',
+  toolbench:'<svg viewBox="0 0 48 48"><rect x="7" y="6" width="34" height="20" rx="2" fill="#7a5a44"/><g fill="#5a4030"><circle cx="13" cy="12" r="1.3"/><circle cx="21" cy="12" r="1.3"/><circle cx="29" cy="12" r="1.3"/><circle cx="37" cy="12" r="1.3"/><circle cx="13" cy="19" r="1.3"/><circle cx="21" cy="19" r="1.3"/><circle cx="29" cy="19" r="1.3"/><circle cx="37" cy="19" r="1.3"/></g><path d="M13 10v11M10 21h6" stroke="#d8dee8" stroke-width="3" stroke-linecap="round"/><path d="M24 9l3 7-3 3-3-3Z" fill="#ffc95e"/><path d="M35 10l4 8M32 20l7-3" stroke="#8fd0ff" stroke-width="3" stroke-linecap="round"/><rect x="4" y="27" width="40" height="6" rx="2" fill="#c98a4b"/><rect x="8" y="33" width="13" height="11" rx="2" fill="#8a5a33"/><rect x="27" y="33" width="13" height="11" rx="2" fill="#8a5a33"/><path d="M12 38h5M31 38h5" stroke="#ffd97a" stroke-width="2.6" stroke-linecap="round"/><path d="M39 27l4-9" stroke="#5b6b80" stroke-width="3" stroke-linecap="round"/><circle cx="44" cy="16" r="4" fill="#ffe9a0"/></svg>',
+  saltbarrel:'<svg viewBox="0 0 48 48"><path d="M11 17h26l-3 27H14Z" fill="#a86a3e"/><path d="M17 17l1 27M24 17v27M31 17l-1 27" stroke="#7a4a2c" stroke-width="2.4"/><path d="M10 24h28M12 36h24" stroke="#5b6b80" stroke-width="3.4"/><path d="M10 18q4-9 14-10q10 1 14 10q-14 4-28 0Z" fill="#ffffff"/><circle cx="18" cy="12" r="2.2" fill="#eef6ff"/><circle cx="27" cy="10" r="2.6" fill="#ffffff"/><circle cx="33" cy="14" r="1.8" fill="#e8f2ff"/><rect x="15" y="27" width="18" height="8" rx="2" fill="#fff6e0"/><text x="24" y="33.5" font-size="7" font-weight="bold" text-anchor="middle" fill="#5a4632">SALT</text><path d="M36 12l7-6 3 4-7 6Z" fill="#c9a24d"/><ellipse cx="45" cy="8" rx="3.4" ry="2.4" fill="#ffffff" transform="rotate(-38 45 8)"/></svg>',
 };
 
 var panelOpen=false; /* slim selection strip: shows on shop/placed-tower tap */
@@ -3707,8 +4146,8 @@ function shopInfoHTML(key){
   var up=TOWERS[key].upCosts
     ? " Upgrades: <b>"+fmt(TOWERS[key].upCosts[0])+"</b>, then <b>"+fmt(TOWERS[key].upCosts[1])+"</b>"+(key==="iris"?" (Super Biscuit outfit)":key==="gnome"?" (Total Fumigation gear)":key==="roomba"?" (Turbo Suction gear)":key==="lemontree"?" (mature tree, gold-tinted lemons)":"")+"."
     : "";
-  var elemental=(key==="teslacoil"||key==="grandfountain"||key==="bbqgrill"||key==="hose"||key==="tiki"||key==="patioheater"||key==="citronella")
-    ? "<br><b>Elemental legend:</b> 💧 <b>Wet</b> critters take +50% from electric towers and conduct Tesla arcs farther · 🔥 <b>Burning</b> critters take damage over time · 💧+🔥 together = 💨 <b>steam pop</b> (bonus damage, both statuses clear)."
+  var elemental=(key==="teslacoil"||key==="grandfountain"||key==="bbqgrill"||key==="hose"||key==="tiki"||key==="patioheater"||key==="citronella"||key==="extensioncord"||key==="saltbarrel")
+    ? "<br><b>Elemental legend:</b> 💧 <b>Wet</b> critters take +50% from electric towers and conduct Tesla arcs farther · 🔥 <b>Burning</b> critters take damage over time · 💧+🔥 together = 💨 <b>steam pop</b> (bonus damage, both statuses clear) · 🧂 <b>Salted</b> (from buffed salt) takes extra salt damage, slows slugs/snails further, and stops cockroach revives."
     : "";
   var t4s=TIER4[key];
   var syns=synergyPartners(key).map(function(sp){
@@ -4097,6 +4536,19 @@ function refreshUI(){
       +(t.path==="A"?" Dawn Herald: crow reveals pale moths, blasts, and speeds nearby towers."
         :t.path==="B"?" King of the Coop: summons battle hens, rolls explosive eggs.":"")
       +" Tap him wherever he's strutting, or tap the perch, to select him.";
+    if(isSupportTowerType(t.type)){
+      var supEligible=t.type==="doghouse"?"Biscuit, Wiener Dog, Chicken Coop hens, Giant Rooster"
+        :t.type==="extensioncord"?"Zapper Drone, Bug Laser, Bug Zapper, String Light Turret, Tesla Coil, Electric Swatter"
+        :t.type==="toolbench"?"every other tower"
+        :"Salt Gatling, Salt Sniper, Package Cannon (Salt Burst only)";
+      extra+=" <b>"+(t.type==="extensioncord"?"Linked":"Buffing")+" "
+        +(t.supBuffedCount||0)+" tower"+((t.supBuffedCount||0)===1?"":"s")+"</b> in "
+        +tRange(t).toFixed(1)+" tiles: "+supportSummaryText(t)+". Helps: "+supEligible+"."
+        +(supportPulseInterval(t)?" Pulse "+(t.supPulseT>0?"in "+t.supPulseT.toFixed(1)+"s":"ready")+".":"")
+        +(t.disabled>0?" <b>Disabled — aura off.</b>":"");
+    }
+    if(t.supSources&&t.supSources.length)
+      extra+=" <b>Support:</b> "+supportRecipientText(t)+".";
     if(t.buffed) extra+=" Moon-lit: +range, faster fire.";
     if(t.lemonBuff) extra+=" 🍋 Lemonade-spritzed: faster fire.";
     if(t.royalBuff) extra+=" 👑 Royal mist: faster fire.";
@@ -4162,6 +4614,9 @@ function refreshUI(){
     else if(t.type==="tennismachine") status="ricocheting tennis balls 🎾";
     else if(t.type==="chickencoop") status=henCountFor(t)+" chickens · "
       +(t.hens||[]).filter(function(h){return h.state!=="rest";}).length+" out pecking";
+    else if(isSupportTowerType(t.type)) status=SUPPORT_ICON[t.type]+" "
+      +(t.type==="extensioncord"?"linked ":"buffing ")+(t.supBuffedCount||0)
+      +" tower"+((t.supBuffedCount||0)===1?"":"s")+" · "+supportSummaryText(t);
     else if(t.type==="giantrooster") status=(t.roamMode==="chase"?"chasing a critter!"
       :t.roamMode==="patrol"?"strutting his territory":"by his perch")
       +" · crow "+(t.crowCd>0?t.crowCd.toFixed(0)+"s":"ready");
@@ -4213,6 +4668,13 @@ function refreshUI(){
       $("targetBtn").textContent="Scent aura";
       $("targetBtn").disabled=true;
       $("targetBtn").title="The Citronella Candle scents the whole aura — no targeting needed.";
+    }else if(isSupportTowerType(t.type)){
+      $("targetBtn").textContent=t.type==="doghouse"?"Animal aura"
+        :t.type==="extensioncord"?"Electric links"
+        :t.type==="toolbench"?"Workshop aura":"Salt aura";
+      $("targetBtn").disabled=true;
+      $("targetBtn").title=TOWERS[t.type].name+" support is automatic — "
+        +supportSummaryText(t)+". No targeting needed.";
     }else if(t.type==="saltgatling"||t.type==="leafblower"){
       $("targetBtn").textContent="Track finger: "+(t.trackPointer?"On":"Off");
       $("targetBtn").setAttribute("aria-pressed",t.trackPointer?"true":"false");
@@ -4565,6 +5027,7 @@ function upgradeSelected(){
   var uc=upgradeCost(t); if(!uc) return;
   if(S.lemonade<uc){ toast("Not enough lemonade to upgrade ("+fmt(uc)+")."); sfx("error"); return; }
   S.lemonade-=uc; S.stats.spent+=uc; t.invested=(t.invested||t.paid||0)+uc; t.lvl++; invalidateRanges();
+  computeSupportBuffs();
   if(t.type==="flypaper") t.wear=[16,26,40][t.lvl-1];
   t.meshDirty=true;
   if(t.type==="gnome"&&t.lvl>=3){
@@ -4616,7 +5079,7 @@ function choosePath(which){
   if(S.lemonade<cost){ toast("Not enough lemonade for Tier-4 ("+fmt(cost)+")."); sfx("error"); return false; }
   var pd=TIER4[t.type][which];
   S.lemonade-=cost; S.stats.spent+=cost; t.invested=(t.invested||t.paid||0)+cost;
-  t.path=which; invalidateRanges();
+  t.path=which; invalidateRanges(); computeSupportBuffs();
   if(t.type==="flypaper"&&which==="B") t.wear=(t.wear||0)+20; /* honey trap: fresh stickiness */
   t.meshDirty=true;
   var col=which==="A"?"#ff8a5e":"#7ad0ff";
@@ -4667,6 +5130,15 @@ function cycleTarget(){
   if(t.type==="roomba"){ toast("🌀 The <b>Porch Roomba</b> roams at random — no targeting, it cleans where it wants. You only choose the dock."); sfx("click"); return; }
   if(t.type==="lemontree"){ toast("🍋 The <b>Lemon Tree</b> just grows lemons — harvest at wave clear, neighboring stands boosted. No targeting needed."); sfx("click"); return; }
   if(t.type==="citronella"){ toast("🕯️ The <b>Citronella Candle</b> scents its whole aura — insects slow, ticks can't latch onto towers inside. No targeting needed."); sfx("click"); return; }
+  if(isSupportTowerType(t.type)){
+    var supWho=t.type==="doghouse"?"Biscuit, Wiener Dog, Chicken Coop hens, and the Giant Rooster"
+      :t.type==="extensioncord"?"the nearest electric towers (Zapper Drone, Bug Laser, Bug Zapper, String Light Turret, Tesla Coil, Electric Swatter)"
+      :t.type==="toolbench"?"every other tower"
+      :"Salt Gatling, Salt Sniper, and Package Cannon Salt Bursts";
+    toast(SUPPORT_ICON[t.type]+" The <b>"+TOWERS[t.type].name+"</b> automatically helps "
+      +supWho+" in its ring: "+supportSummaryText(t)+". No targeting needed.");
+    sfx("click"); return;
+  }
   if(t.type==="saltgatling"||t.type==="leafblower"){ /* aim replaces targeting */
     t.trackPointer=!t.trackPointer;
     var aimName=TOWERS[t.type].name, aimIcon=t.type==="leafblower"?"🍂":"🧂";
@@ -4737,6 +5209,34 @@ function renderPerkBar(){
         +'<span class="bdesc">'+pr.def.desc+'</span></span></div>');
     });
   }
+  /* v1.18.0 support towers: one row per placed support type */
+  ["doghouse","extensioncord","toolbench","saltbarrel"].forEach(function(type){
+    var placed=S.towers.filter(function(t){ return t.type===type; });
+    if(!placed.length) return;
+    count++;
+    var recipients=S.towers.filter(function(t){
+      return t.supSources&&t.supSources.some(function(src){ return src.type===type; });
+    }).length;
+    var strongest=placed.slice().sort(function(a,b){
+      return ((b.path?4:b.lvl)-(a.path?4:a.lvl))||(b.lvl-a.lvl); })[0];
+    var summaries=[];
+    placed.forEach(function(t){
+      var txt=(t.path?TIER4[type][t.path].icon+" "+TIER4[type][t.path].name
+        :"Lv"+t.lvl)+": "+supportSummaryText(t);
+      if(summaries.indexOf(txt)<0) summaries.push(txt);
+    });
+    var caps=type==="doghouse"?"Caps +45% damage / +32% speed / +14% range."
+      :type==="extensioncord"?"Caps +32% range / +30% electric damage / +0.85 chain / +60% charge."
+      :type==="toolbench"?"Caps +160% XP/recovery / +12% bench speed."
+      :"Caps +45% salt damage / +30% salt speed / +35% Salted vulnerability.";
+    rows.push('<div class="buffRow"><span class="bicon">'+SUPPORT_ICON[type]+'</span><span>'
+      +'<span class="bname">'+TOWERS[type].name
+      +(placed.length>1?" ×"+placed.length:"")+' — '
+      +(type==="extensioncord"?"linked ":"buffing ")+recipients
+      +' tower'+(recipients===1?"":"s")+'</span><br>'
+      +'<span class="bdesc">'+summaries.join(" · ")
+      +'. Repeat copies diminish (100% / 35% / 15% / 5%…). '+caps+'</span></span></div>');
+  });
   /* Sprinkler Surge 2x window (v1.14.7) */
   if(S.surgeT>0){ count++;
     rows.push('<div class="buffRow event"><span class="bicon">≋</span><span>'
@@ -4757,7 +5257,7 @@ function renderPerkBar(){
       +'<span class="bname">'+evNext.name+" — next wave</span><br>"
       +'<span class="bdesc">'+evNext.desc+'</span></span></div>');
   }
-  var html=rows.length?rows.join(""):'<div class="buffEmpty">No buffs yet — perk drafts arrive after waves 10, 20, 30, and 40, and neighbor synergies (♥) appear here when bonded towers sit side by side.</div>';
+  var html=rows.length?rows.join(""):'<div class="buffEmpty">No buffs yet — perk drafts arrive after waves 10, 20, 30, and 40, neighbor synergies (♥) appear here when bonded towers sit side by side, and Support towers (🐾 Dog House · 🔌 Extension Cord · 🛠️ Tool Bench · 🧂 Salt Barrel) list who they are helping.</div>';
   if(list._html!==html){ list._html=html; list.innerHTML=html; }
   $("buffCount").textContent=count;
   tab.classList.toggle("show",count>0||rows.length>0);
@@ -4835,7 +5335,12 @@ function newTowerObj(type,c,r,paid){
     battery:0,bin:0,dockT:0,spiralT:0,spiralA:0,spiralX:0,spiralY:0,bumpCd:0,route:null,routeI:0,humT:0,
     slapN:0,slapT:0,manualAimT:0,debrisT:0,auraT:0,citProtect:0,dawnBuffT:0,
     hens:null,tempHens:null,doorT:0,heading:0,crowCd:5,scratchCd:0,eggCd:6,summonCd:8,
-    patrolIdx:0,patrolTX:c+0.5,patrolTY:r+0.5,patrolWait:0,roamMode:"perch"};
+    patrolIdx:0,patrolTX:c+0.5,patrolTY:r+0.5,patrolWait:0,roamMode:"perch",
+    supDmgMul:1,supRateMul:1,supMoveMul:1,supRangeMul:1,supXpMul:1,
+    supRecoveryMul:1,supChargeMul:1,supChainBonus:0,supSaltVuln:0,
+    supSaltCrit:0,supSaltGround:0,supProtect:0,supBrine:false,
+    supSources:[],supLinked:[],supBuffedCount:0,repairBuffT:0,
+    supXpT:null,supPulseT:null,supPatchN:0};
 }
 function grantFreeFlypaper(){ /* Sticky Welcome perk */
   var cells=[];
@@ -5044,10 +5549,10 @@ function updateFlock(t,dt){
   var doorWant=0;
   hens.forEach(function(h){
     if(h.peckT>0) h.peckT-=dt;
-    if(h.peckCd>0) h.peckCd-=dt;
+    if(h.peckCd>0) h.peckCd-=dt*(t.supRateMul||1);
     if(h.state==="rest"){
       h.x=t.x; h.y=t.y; h.moving=false;
-      h.t-=dt;
+      h.t-=dt*(t.supRateMul||1); /* Dog House: faster rest/emergence */
       if(h.t<=0){
         if(activeHenCount()>=HEN_CAP){ h.t=0.8; return; } /* board cap */
         h.sortie++;
@@ -5062,7 +5567,7 @@ function updateFlock(t,dt){
       }
     }else if(h.state==="emerge"){
       doorWant=1;
-      if(staffStep(h,h.tx,h.ty,t.path==="A"?2.3:1.8,dt)) h.state="hunt";
+      if(staffStep(h,h.tx,h.ty,(t.path==="A"?2.3:1.8)*(t.supMoveMul||1),dt)) h.state="hunt";
     }else if(h.state==="hunt"){
       h.outT-=dt;
       if(h.outT<=0){ h.state="return"; return; }
@@ -5070,7 +5575,7 @@ function updateFlock(t,dt){
       if(prey){
         var pd=dist(h.x,h.y,prey.x,prey.y);
         if(pd>0.6){
-          staffStep(h,prey.x,prey.y,(t.path==="B"?2.4:2.05),dt);
+          staffStep(h,prey.x,prey.y,(t.path==="B"?2.4:2.05)*(t.supMoveMul||1),dt);
           /* leash: hens work inside the coop ring */
           var ld=dist(h.x,h.y,t.x,t.y);
           if(ld>R){ h.x=t.x+(h.x-t.x)/ld*R; h.y=t.y+(h.y-t.y)/ld*R; }
@@ -5078,7 +5583,7 @@ function updateFlock(t,dt){
           h.moving=false; h.angle=Math.atan2(prey.y-h.y,prey.x-h.x);
           if(h.peckCd<=0){
             h.peckCd=(t.path==="B"?0.55:[0.85,0.8,0.75][t.lvl-1])
-              /((t.synRate||1)*buff.rate*surgeMul());
+              /((t.synRate||1)*buff.rate*surgeMul()*(t.supRateMul||1));
             h.peckT=0.28;
             var peckDmg=tDmg(t,26)*(t.path==="B"?1.5:1)*buff.dmg;
             burst(prey.x,prey.y,"#ffffff",3);
@@ -5102,14 +5607,15 @@ function updateFlock(t,dt){
           h.tx=Math.max(0.4,Math.min(COLS-0.4,t.x+Math.cos(wa)*wr));
           h.ty=Math.max(0.4,Math.min(ROWS-0.4,t.y+Math.sin(wa)*wr));
         }
-        staffStep(h,h.tx,h.ty,1.15,dt);
+        staffStep(h,h.tx,h.ty,1.15*(t.supMoveMul||1),dt);
         if(Math.random()<dt*0.25) h.peckT=0.28; /* ground pecks */
       }
     }else if(h.state==="return"){
       doorWant=1;
-      if(staffStep(h,doorX,doorY,t.path==="A"?2.3:1.9,dt)){
+      if(staffStep(h,doorX,doorY,(t.path==="A"?2.3:1.9)*(t.supMoveMul||1),dt)){
         h.state="rest";
-        h.t=(t.path==="A"?1.4:t.path==="B"?2.0:[2.6,2.4,2.2][t.lvl-1])+h.i*0.18;
+        h.t=((t.path==="A"?1.4:t.path==="B"?2.0:[2.6,2.4,2.2][t.lvl-1])+h.i*0.18)
+          /(t.supRateMul||1);
         h.x=t.x; h.y=t.y;
       }
     }
@@ -5173,11 +5679,11 @@ function roosterCrow(t){
 function updateRooster(t,dt){
   var R=tRange(t);
   var body={x:t.dx,y:t.dy,angle:t.heading,moving:false};
-  var speed=[1.35,1.55,1.75][t.lvl-1]*(t.path==="A"?1.12:1);
+  var speed=[1.35,1.55,1.75][t.lvl-1]*(t.path==="A"?1.12:1)*(t.supMoveMul||1);
   var prey=bestTarget(t,R,true,false,t.x,t.y); /* territory = perch ring */
   t.active=!!prey;
-  if(t.peckCd>0) t.peckCd-=dt;
-  if(t.scratchCd>0) t.scratchCd-=dt;
+  if(t.peckCd>0) t.peckCd-=dt*(t.supRateMul||1);
+  if(t.scratchCd>0) t.scratchCd-=dt*(t.supRateMul||1);
   if(prey){
     t.roamMode="chase";
     var pd=dist(t.dx,t.dy,prey.x,prey.y);
@@ -5189,7 +5695,8 @@ function updateRooster(t,dt){
     }else{
       body.angle=Math.atan2(prey.y-t.dy,prey.x-t.dx);
       if(t.peckCd<=0){
-        t.peckCd=0.8/((t.synRate||1)*surgeMul()); t.swipe=0.32; t.flash=0.2;
+        t.peckCd=0.8/((t.synRate||1)*surgeMul()*(t.supRateMul||1));
+        t.swipe=0.32; t.flash=0.2;
         burst(prey.x,prey.y,"#ffd97a",6);
         sfx("cluck");
         damage(prey,tDmg(t,60),"rooster");
@@ -5201,7 +5708,7 @@ function updateRooster(t,dt){
         return !e.dead&&e.revealed&&e.deadTimer<=0&&!e.burrowed
           &&dist(e.x,e.y,t.dx,t.dy)<=1.15; });
       if(near.length>=2){
-        t.scratchCd=3.5; t.swipe=0.4;
+        t.scratchCd=3.5/(t.supRateMul||1); t.swipe=0.4;
         burst(t.dx,t.dy,"#e8d3a8",12);
         sfx("scratch");
         near.slice().forEach(function(e){
@@ -5214,7 +5721,7 @@ function updateRooster(t,dt){
   }else{
     /* patrol path-side spots inside the ring; return toward perch */
     if(t.patrolWait>0){
-      t.patrolWait-=dt; t.roamMode="perch";
+      t.patrolWait-=dt*(t.supRateMul||1); t.roamMode="perch";
       if(Math.random()<dt*0.4) t.swipe=Math.max(t.swipe,0.25); /* ground peck */
     }else{
       t.roamMode="patrol";
@@ -5229,7 +5736,7 @@ function updateRooster(t,dt){
   }
   t.dx=body.x; t.dy=body.y; t.heading=body.angle; t._moving=body.moving;
   /* crow on a timer, from wherever he currently is */
-  t.crowCd-=dt*(t.synRate||1)*surgeMul();
+  t.crowCd-=dt*(t.synRate||1)*surgeMul()*(t.supRateMul||1);
   if(t.crowCd<=0){
     var crowd=enemiesNear(t.dx,t.dy,3.0).some(function(e){
       return !e.dead&&e.deadTimer<=0&&dist(e.x,e.y,t.dx,t.dy)<=3.0; });
@@ -5240,7 +5747,7 @@ function updateRooster(t,dt){
   }
   if(t.path==="B"){ /* King of the Coop: temp hens + explosive eggs */
     if(!t.tempHens) t.tempHens=[];
-    t.summonCd-=dt*surgeMul();
+    t.summonCd-=dt*surgeMul()*(t.supRateMul||1);
     if(t.summonCd<=0){
       if(t.tempHens.length<3&&activeHenCount()<HEN_CAP&&prey){
         t.tempHens.push({x:t.dx,y:t.dy,state:"hunt",life:12,peckCd:0,
@@ -5255,22 +5762,23 @@ function updateRooster(t,dt){
       h.life-=dt;
       if(h.life<=0){ burst(h.x,h.y,"#ffffff",8); return false; }
       if(h.peckT>0) h.peckT-=dt;
-      if(h.peckCd>0) h.peckCd-=dt;
+      if(h.peckCd>0) h.peckCd-=dt*(t.supRateMul||1);
       var hp2=henPickTarget(t,h);
       if(hp2){
-        if(dist(h.x,h.y,hp2.x,hp2.y)>0.6) staffStep(h,hp2.x,hp2.y,2.4,dt);
+        if(dist(h.x,h.y,hp2.x,hp2.y)>0.6)
+          staffStep(h,hp2.x,hp2.y,2.4*(t.supMoveMul||1),dt);
         else{
           h.moving=false; h.angle=Math.atan2(hp2.y-h.y,hp2.x-h.x);
           if(h.peckCd<=0){
-            h.peckCd=0.55/surgeMul(); h.peckT=0.28;
+            h.peckCd=0.55/(surgeMul()*(t.supRateMul||1)); h.peckT=0.28;
             burst(hp2.x,hp2.y,"#ffffff",3); sfx("cluck");
             damage(hp2,tDmg(t,30),"chicken");
           }
         }
-      }else staffStep(h,t.dx,t.dy,1.8,dt); /* rally to the king */
+      }else staffStep(h,t.dx,t.dy,1.8*(t.supMoveMul||1),dt); /* rally to the king */
       return true;
     });
-    t.eggCd-=dt*surgeMul();
+    t.eggCd-=dt*surgeMul()*(t.supRateMul||1);
     if(t.eggCd<=0){
       var eggT=bestTarget(t,R+0.8,true,false,t.dx,t.dy);
       if(eggT&&S.shells.length<40){
@@ -5421,6 +5929,14 @@ function placeTower(c,r){
     toast("🐔 <b>Chicken Coop</b> built — the hens will come out to peck critters in the ring, then head back inside to rest. Level it up for more chickens (2 → 3 → 4)."); }
   if(nt.type==="giantrooster"){
     toast("🐓 <b>Giant Rooster</b> has claimed his perch — he roams the track inside his territory ring, chasing and pecking critters, and crows shockwaves. Coops near his perch get braver hens. Tap him wherever he's strutting to select him."); }
+  if(nt.type==="doghouse"){
+    toast("🐾 <b>Dog House</b> built — Biscuit, Wiener Dog, Chicken Coop hens, and the Giant Rooster inside its ring hit harder and move/attack faster. Beside Biscuit's bed: 🏠 Home Sweet Home."); }
+  if(nt.type==="extensioncord"){
+    toast("🔌 <b>Extension Cord</b> plugged in — it links the nearest 3 electric towers for +range, +electric damage, longer chain jumps, and faster charge. Beside a Tesla Coil: 🔋 Fully Charged."); }
+  if(nt.type==="toolbench"){
+    toast("🛠️ <b>Tool Bench</b> set up — nearby towers earn veterancy XP faster, recover from disables/webs/ticks sooner, and cycle a little quicker. Beside a Roomba dock: 🛠️ Handy Helper."); }
+  if(nt.type==="saltbarrel"){
+    toast("🧂 <b>Salt Barrel</b> stocked — Salt Gatling and Salt Sniper in its ring hit harder and faster, and buffed salt leaves critters 🧂 Salted. Beside a Salt Gatling: 🧂 Salt Reserve."); }
   S.towers.push(nt);
   recomputeSynergies(false);
   S.stats.built++; SESSION.built++;
@@ -5444,20 +5960,25 @@ var SALT_SOFT={moth:1,pale:1,mosquito:1,aphid:1,ant:1,centipede:1,spider:1,
 var SALT_ARMOR={beetle:1,kingbeetle:1,junebug:1,ladybug:1,ladybuglet:1,
   rolypoly:1,stinkbug:1,stinkking:1,tarantula:1,carpenterbee:1,scorpion:1,tarantulaking:1,termiteking:1,wildboar:1,dam:1};
 function saltFactorFor(t,e){
-  if(e.type==="slug"||e.type==="snail") return 0.55; /* fizzing, dissolving */
-  return [0.84,0.78,0.70][t.lvl-1];
+  var f=(e.type==="slug"||e.type==="snail")?0.55:[0.84,0.78,0.70][t.lvl-1];
+  if(t.supSaltGround) f=Math.max(0.35,1-(1-f)*(1+t.supSaltGround)); /* Salt Barrel ground */
+  return f;
 }
 function applySalted(t,e){
   if(isFlying(e)) return; /* salted ground only slows ground critters */
-  var dur=[1.2,1.6,2.2][t.lvl-1]*((e.type==="slug"||e.type==="snail")?1.5:1);
+  var dur=[1.2,1.6,2.2][t.lvl-1]*((e.type==="slug"||e.type==="snail")?1.5:1)
+    *(1+(t.supSaltGround||0));
   e.salted=Math.max(e.salted||0,dur);
   e.saltFactor=Math.min(e.saltFactor||1,saltFactorFor(t,e));
 }
 function dropSaltZone(t,x,y){
   if(x<0||x>COLS||y<0||y>ROWS) return;
   if(S.saltZones.length>=42) S.saltZones.shift();
-  S.saltZones.push({x:x,y:y,t:0,life:[1.6,2.2,3.0][t.lvl-1],
-    r:[0.50,0.58,0.70][t.lvl-1],factor:[0.84,0.78,0.70][t.lvl-1],src:t});
+  var ground=1+(t.supSaltGround||0);
+  var factor=Math.max(0.35,1-(1-[0.84,0.78,0.70][t.lvl-1])*ground);
+  S.saltZones.push({x:x,y:y,t:0,life:[1.6,2.2,3.0][t.lvl-1]*ground,
+    r:[0.50,0.58,0.70][t.lvl-1]*(1+(t.supSaltGround||0)*0.5),
+    factor:factor,src:t,vuln:t.supSaltVuln||0,brine:!!t.supBrine});
 }
 function fireSaltPellet(t,sRange){
   if(S.pellets.length>=220) return;
@@ -5541,7 +6062,13 @@ function updatePellets(dt){
       if(ge.dead||ge.deadTimer>0||ge.burrowed||isFlying(ge)) continue;
       if(dist(ge.x,ge.y,zone.x,zone.y)<=zone.r){
         ge.salted=Math.max(ge.salted||0,0.5);
-        ge.saltFactor=Math.min(ge.saltFactor||1,zone.factor);
+        ge.saltFactor=Math.min(ge.saltFactor||1,
+          isBoss(ge)?Math.max(zone.factor,0.80):zone.factor);
+        /* salted ground also applies 🧂 Salted when stocked by a barrel;
+           rock-salt patches keep working after spreading */
+        if(zone.rock) applySaltedStatus(ge,zone.vuln||0,zone.brine,zone.src);
+        else if(zone.src&&S.towers.indexOf(zone.src)>=0&&(zone.src.supSaltVuln||0)>0)
+          applySaltedStatus(ge,zone.src.supSaltVuln,zone.src.supBrine,zone.src);
       }
     }
   }
@@ -5564,7 +6091,7 @@ function orderBiscuitMove(t,gx,gy){
     toast(goingHome?"🐾 Biscuit is already on her bed.":"🐾 Biscuit is already guarding there.");
     return false;
   }
-  t.guardX=gx; t.guardY=gy;
+  t.guardX=gx; t.guardY=gy; computeSupportBuffs();
   t.moveCd=[4,3.5,3][t.lvl-1]*(hasPerk("zoomies")?0.7:1)*(t.path==="A"?0.45:1); /* Zoomies Boots */
   if(t.irisState==="lounge") t.irisState="trot";
   /* destination marker ring where she's headed */
@@ -5919,6 +6446,7 @@ function spawnEnemy(type,hpMul,atProgress,scaleWave,route){
     markMul:1.5, revealTimer:0, mesh:null, route:route||0,
     burn:0, burnDps:0, soaked:0, steamCd:0, stunned:0, fearFactor:1,
     bubbled:0, bubbleDmg:0, draft:0, draftFactor:0.6, armorStripped:0, salted:0, saltFactor:1,
+    saltStatus:0, saltVuln:0, saltBrine:false,
     burrowed:false, curled:false, curlTimer:0, enraged:false, chewCd:0, leapCd:2.2,
     auraBoost:1, slimeBoost:1, sting:0, segShown:5,
     revived:false, reviveFx:0, alertT:0, latchTower:null, latchCd:0.6,
@@ -5986,7 +6514,7 @@ function addChem(e,n,src){
   e.chemT=0; e.chemSrc=src;
   e.chemDps=tDmg(src,4)*(src.path==="A"?1.6:1); /* Concentrate eats faster */
 }
-var ANTI_AIR={drone:1,zapper:1,laser:1,patioheater:1,burn:1,stringlight:1,blast:1,bubble:1,iris:1,salt:1,gnome:1,chem:1,saltsniper:1,roomba:1,tesla:1,flyswatter:1,tennismachine:1,chicken:1,rooster:1,leafblower:1,egg:1};
+var ANTI_AIR={drone:1,zapper:1,laser:1,patioheater:1,burn:1,stringlight:1,blast:1,bubble:1,iris:1,salt:1,gnome:1,chem:1,saltsniper:1,roomba:1,tesla:1,flyswatter:1,tennismachine:1,chicken:1,rooster:1,leafblower:1,egg:1,extensioncord:1,doghouse:1,saltbarrel:1,flyswatterchain:1};
 function damage(e,amount,source){
   if(e.dead||e.deadTimer>0) return false;                   /* playing dead / reviving */
   if(e.airborne && !(e.type==="flea"&&ANTI_AIR[source])) return false; /* mid-hop: only anti-air catches a flea */
@@ -6016,7 +6544,7 @@ function damage(e,amount,source){
   var actor=S._actor||null;
   /* combo synergies: setup + payoff in one hit */
   var combo=null;
-  if(e.soaked>0&&(source==="zapper"||source==="drone"||source==="laser"||source==="tesla")) combo="soakzap";
+  if(e.soaked>0&&(source==="zapper"||source==="drone"||source==="laser"||source==="tesla"||source==="extensioncord")) combo="soakzap";
   else if(e.marked>0&&source==="cat") combo="markcat";
   else if(e.frozen>0&&source==="mortar") combo="frozeboom";
   else if(e.bubbled>0&&source==="laser") combo="bubblelaser";
@@ -6025,6 +6553,16 @@ function damage(e,amount,source){
   if(isBoss(e)) amt*=1+0.20*perkCount("bossdmg");
   if(actor&&actor.stars) amt*=1+0.05*actor.stars;
   if(actor&&actor.synDmg&&actor.synDmg!==1) amt*=actor.synDmg; /* neighbor synergy */
+  if(actor&&actor.supDmgMul&&actor.supDmgMul!==1){
+    var supMul=actor.supDmgMul;
+    /* Extension Cord boosts only the Electric Swatter chain zap, not
+       the physical slap; Salt Barrel boosts only Salt Burst packages. */
+    if(actor.type==="flyswatter"&&source!=="flyswatterchain") supMul=1;
+    if(actor.type==="packagecannon"&&source!=="salt") supMul=1;
+    amt*=supMul;
+  }
+  if(e.saltStatus>0&&(source==="salt"||source==="saltsniper"||source==="saltbarrel"))
+    amt*=1+(e.saltVuln||0); /* 🧂 Salted vulnerability to salt */
   if((e.type==="bat"||e.type==="carpenterbee"||e.type==="crow"||e.type==="bee"||e.type==="queenbee") && !ANTI_AIR[source])
     amt*=0.25; /* fliers: only anti-air towers hit them well */
   /* ---- new-boss armor / vulnerability windows ---- */
@@ -6038,11 +6576,16 @@ function damage(e,amount,source){
   if(e.type==="carpenterbee"&&e.drilling&&e.armorStripped<=0&&e.marked<=0&&source!=="saltsniper")
     amt*=0.35; /* drilling carpenter bee: armored shell down (sniper pierces) */
   if(e.bubbled>0 && source!=="bubble"){ e.bubbled=0; amt+=e.bubbleDmg*0.6; burst(e.x,e.y,"#bfe6ff",8); } /* pop! */
-  if(e.soaked>0&&(source==="zapper"||source==="drone"||source==="laser"||source==="tesla")) amt*=(e.soakMul||1.5); /* hose synergy (Pressure Jet: 1.9) */
+  if(e.soaked>0&&(source==="zapper"||source==="drone"||source==="laser"||source==="tesla"||source==="extensioncord")) amt*=(e.soakMul||1.5); /* hose synergy (Pressure Jet: 1.9) */
   creditTower(actor,Math.min(amt,Math.max(0,e.hp)));
   e._lastHitBy=actor;
   if(combo) triggerCombo(combo,e);
   e.hp-=amt; e.flash=0.12;
+  /* Buffed salt applies 🧂 Salted after the hit lands, so the
+     vulnerability mainly rewards follow-up salt. Brine also Wets. */
+  if(e.hp>0&&actor&&(actor.supSaltVuln||0)>0&&
+     (source==="salt"||source==="saltsniper"))
+    applySaltedStatus(e,actor.supSaltVuln,actor.supBrine,actor);
   if(e.type==="tarantulaking"&&e.hp>0){
     var wantPhase=e.hp<=e.maxHp/3?2:e.hp<=e.maxHp*2/3?1:0;
     if(wantPhase>(e.bossPhase||0)){ e.bossPhase=wantPhase; e.alertT=1.2;
@@ -6071,8 +6614,10 @@ function damage(e,amount,source){
     S.floaters.push({x:e.x,y:e.y-0.5,txt:"enraged!",t:0,color:"#f2c94c"});
     sfx("buzz");
   }
-  if(e.hp<=0&&e.type==="cockroach"&&!e.revived&&
-     source!=="salt"&&source!=="burn"&&source!=="mortar"){
+  if(e.hp<=0&&!e.dead&&e.type==="cockroach"&&!e.revived&&
+     !(e.saltStatus>0)&&
+     source!=="salt"&&source!=="saltsniper"&&source!=="saltbarrel"&&
+     source!=="burn"&&source!=="mortar"){
     /* cockroach: revives once at half health unless finished with
        salt, fire, or fireworks — shown loudly so it never feels cheap */
     e.revived=true; e.hp=e.maxHp*0.5; e.deadTimer=0.85; e.reviveFx=1.1; e.alertT=1.1;
@@ -6084,7 +6629,7 @@ function damage(e,amount,source){
       toast("🪳 The cockroach <b>revived</b> at half health! Finish cockroaches with <b>salt, tiki fire, or fireworks</b> to keep them down."); }
     sfx("playDead");
   }
-  else if(e.hp<=0) killEnemy(e);
+  else if(e.hp<=0&&!e.dead) killEnemy(e);
   else if(e.type==="opossum"&&!e.playedDead&&e.hp<=e.maxHp*0.5){
     e.playedDead=true; e.deadTimer=1.6;
     S.floaters.push({x:e.x,y:e.y-0.55,txt:"plays dead!",t:0,color:"#f2c9d8"});
@@ -6629,7 +7174,8 @@ function killEnemy(e){
   if(S.focusEnemy===e) S.focusEnemy=null;
   var killer=e._lastHitBy;
   if(killer&&S.towers.indexOf(killer)>=0){
-    killer.kills=(killer.kills||0)+1; killer.xp=(killer.xp||0)+20;
+    killer.kills=(killer.kills||0)+1;
+    killer.xp=(killer.xp||0)+20*(killer.supXpMul||1); /* Tool Bench kill XP */
     checkStars(killer); noteMvp(killer);
     if(killer.type==="saltgatling"&&killer.kills>=500) unlockAchievement("saltstorm");
   }
@@ -6668,8 +7214,8 @@ function killEnemy(e){
     S.towers.forEach(function(t){
       if(t.type==="stand"||isPathTower(t.type)) return;
       var bp=towerBodyPos(t);
-      if(dist(bp.x,bp.y,e.x,e.y)<=cr&&(t.citProtect||0)<1){
-        t.disabled=Math.max(t.disabled,cd*(1-0.65*(t.citProtect||0))); silenced++; }
+      if(dist(bp.x,bp.y,e.x,e.y)<=cr){
+        if(disableTower(t,cd,"stink")>0) silenced++; }
     });
     burst(e.x,e.y,"#8fbf4d",18);
     sfx("stink");
@@ -6684,8 +7230,8 @@ function killEnemy(e){
     S.towers.forEach(function(t){
       if(t.type==="stand"||isPathTower(t.type)) return;
       var bp2=towerBodyPos(t);
-      if(dist(bp2.x,bp2.y,e.x,e.y)<=1.7&&(t.citProtect||0)<1){
-        t.disabled=Math.max(t.disabled,1.8*(1-0.65*(t.citProtect||0))); sprayed++; }
+      if(dist(bp2.x,bp2.y,e.x,e.y)<=1.7){
+        if(disableTower(t,1.8,"skunk")>0) sprayed++; }
     });
     burst(e.x,e.y,"#d8d8e2",18); sfx("stink");
     if(sprayed) toast("Skunk spray! "+sprayed+" tower"+(sprayed===1?"":"s")+" disabled briefly.");
@@ -7103,7 +7649,7 @@ function teslaDischarge(t,first){
     }
     burst(cur.x,cur.y,"#d8ff7a",7);
     if(hop===maxHops) break;
-    var hopR=wasWet?2.2:1.5; /* wet critters conduct the arc farther */
+    var hopR=(wasWet?2.2:1.5)+(t.supChainBonus||0); /* wet + Extension Cord conduct farther */
     var nxt=null,nd=hopR;
     enemiesNear(cur.x,cur.y,hopR).forEach(function(e){
       if(e.dead||!e.revealed||e.airborne||e.deadTimer>0||e.burrowed||hit.indexOf(e)>=0) return;
@@ -7113,7 +7659,7 @@ function teslaDischarge(t,first){
     from={x:cur.x,y:cur.y};
     if(!nxt&&t.path==="B"){
       /* Tesla Network: arc through a nearby electric tower, overcharging it */
-      var relay=null,rd=2.3;
+      var relay=null,rd=2.3+(t.supChainBonus||0);
       S.towers.forEach(function(o){
         if(o===t||!ELECTRIC_TOWERS[o.type]||usedTowers.indexOf(o)>=0||o.disabled>0) return;
         var bp=towerBodyPos(o), dd=dist(bp.x,bp.y,cur.x,cur.y);
@@ -7127,7 +7673,7 @@ function teslaDischarge(t,first){
         if(S.floaters.length<24)
           S.floaters.push({x:rp.x,y:rp.y-0.7,txt:"🔌 overcharged!",t:0,color:"#aee6ff"});
         from={x:rp.x,y:rp.y};
-        var nd2=2.3; /* the relay extends the chain's reach */
+        var nd2=2.3+(t.supChainBonus||0); /* the relay extends the chain's reach */
         enemiesNear(rp.x,rp.y,nd2).forEach(function(e){
           if(e.dead||!e.revealed||e.airborne||e.deadTimer>0||e.burrowed||hit.indexOf(e)>=0) return;
           var dd=dist(e.x,e.y,rp.x,rp.y);
@@ -7233,6 +7779,7 @@ function update(dt){
         t.citProtect=Math.max(t.citProtect||0,prot);
     });
   });
+  computeSupportBuffs(); /* v1.18.0: refresh support buffs before anyone acts */
   var citronellas=S.towers.filter(function(t){return t.type==="citronella"&&t.disabled<=0;});
   var chimes=S.towers.filter(function(t){return t.type==="chime"&&t.disabled<=0;});
 
@@ -7274,6 +7821,8 @@ function update(dt){
     if(e.draft>0) e.draft-=dt;
     if(e.armorStripped>0) e.armorStripped-=dt;
     if(e.salted>0){ e.salted-=dt; if(e.salted<=0) e.saltFactor=1; }
+    if(e.saltStatus>0){ e.saltStatus-=dt;
+      if(e.saltStatus<=0){ e.saltVuln=0; e.saltBrine=false; } }
     if(e.bubbled>0){ e.bubbled-=dt*(e.waveIdx>=50?1+Math.min(1.2,(e.waveIdx-49)*0.03):1);
       if(e.bubbled<=0&&!e.dead){ burst(e.x,e.y,"#bfe6ff",10); S._actor=e.bubbleSrc||null; damage(e,e.bubbleDmg,"bubble"); S._actor=null; } }
     if(e.stunned>0) e.stunned-=dt*(e.waveIdx>=50?1+Math.min(1.2,(e.waveIdx-49)*0.03):1);
@@ -7378,7 +7927,8 @@ function update(dt){
       if(t.type==="stand"||isPathTower(t.type)) return;
       var wp=towerBodyPos(t);
       if(dist2(e.x,e.y,wp.x,wp.y)<=wr*wr&&(t.citProtect||0)<1)
-        t.webbed=Math.max(t.webbed||0,0.25*(1-(t.citProtect||0)*0.7));
+        t.webbed=Math.max(t.webbed||0,
+          0.25*(1-(t.citProtect||0)*0.7)*(1-(t.supProtect||0)));
     });
   });
   /* coyote howl: everything behind it surges */
@@ -7420,8 +7970,7 @@ function update(dt){
           if(t.type==="stand"||isPathTower(t.type)) return;
           var gp=towerBodyPos(t);
           var d=dist(e.x,e.y,gp.x,gp.y); if(d<bestD){bestD=d;bestT=t;} });
-        if(bestT){ var gnawProt=bestT.citProtect||0;
-          bestT.disabled=Math.max(bestT.disabled,2.2*(gnawProt>=1?0.3:1-0.5*gnawProt)); e.alertT=1.1;
+        if(bestT){ disableTower(bestT,2.2,"gnaw"); e.alertT=1.1;
           S.floaters.push({x:bestT.x,y:bestT.y-0.7,txt:"gnawed!",t:0,color:"#e8dcc0"});
           burst(bestT.x,bestT.y,"#e8dcc0",10); sfx("clank");
           if(S.time-(S.gnawToastAt||-99)>14){ S.gnawToastAt=S.time;
@@ -7443,8 +7992,7 @@ function update(dt){
           if(t.type==="iris"&&d<=4.2) hero=t;
           if(d<nearD){nearD=d;nearT=t;} });
         var victim=hero||nearT;
-        if(victim){ var stingProt=victim.citProtect||0;
-          victim.disabled=Math.max(victim.disabled,(victim.type==="iris"?2.5:2.0)*(stingProt>=1?0.35:1-0.5*stingProt)); e.alertT=1.2;
+        if(victim){ disableTower(victim,victim.type==="iris"?2.5:2.0,"sting"); e.alertT=1.2;
           var vp=towerBodyPos(victim), vx=vp.x, vy=vp.y;
           S.floaters.push({x:vx,y:vy-0.8,txt:"🦂 STUNG!",t:0,color:"#ffb84d"});
           S.zaps.push({x1:e.x,y1:e.y,x2:vx,y2:vy,t:0,life:0.45,color:"#ffb84d",splash:0.5});
@@ -7463,7 +8011,7 @@ function update(dt){
         var cp=towerBodyPos(tt);
         if(dist(e.x,e.y,cp.x,cp.y)<=0.85){
           if((tt.citProtect||0)>=1){ e.chewCd=2; break; } /* Bug-Free Zone: no chewing */
-          tt.disabled=Math.max(tt.disabled,1.1*(1-0.6*(tt.citProtect||0))); e.chewCd=4;
+          disableTower(tt,1.1,"chew"); e.chewCd=4;
           S.floaters.push({x:tt.x,y:tt.y-0.55,txt:"chewed!",t:0,color:"#e8dcc0"});
           sfx("clank");
           break;
@@ -7484,12 +8032,22 @@ function update(dt){
         lt.disabled=Math.max(lt.disabled,0.25);
         var ap=towerBodyPos(lt), ax=ap.x, ay=ap.y;
         e.x=ax+0.32; e.y=ay-0.18; e.angle=Math.sin(S.time*7+e.wob)*0.5;
+        /* Tool Bench recovery: shake the tick off sooner */
+        if((lt.supRecoveryMul||1)>1){
+          lt._tickRepair=(lt._tickRepair||0)+dt*(lt.supRecoveryMul-1);
+          if(lt._tickRepair>=2){
+            detachTick(lt);
+            S.floaters.push({x:ax,y:ay-0.85,txt:"🔧 tick shaken off!",t:0,color:"#8fe3c0"});
+            burst(ax,ay,"#8fe3c0",10); sfx("clank");
+          }
+        }
         return;
       }
     }
     if(e.deadTimer>0||e.frozen>0) return; /* playing dead / frozen solid */
     var slowF=(e.slowFactor||1)*e.fanFactor*(e.chilled?(e.chillFactor||0.78):1)*(e.sticky?(e.stickyFactor||0.4):1)
       *(e.fearFactor||1)*(e.draft>0?(e.draftFactor||0.6):1)*(e.salted>0?(e.saltFactor||1):1)
+      *(e.saltStatus>0&&(e.type==="slug"||e.type==="snail")?0.75:1) /* 🧂 Salted slugs/snails */
       *(e.lured?0.55:1); /* Cheese Wheel: distracted, sniffing */
     if(slowZoneCells&&!isFlying(e)) slowF*=mapSlowFactor(e.x,e.y); /* sprinkler-wet patches (Driveway) */
     if(e.type==="spider") slowF=1; /* web-walker: ignores every slow */
@@ -7631,6 +8189,7 @@ function update(dt){
         var tk=S.towers[tki];
         if(tk.type==="stand"||isPathTower(tk.type)||tk._latchedBy) continue;
         if((tk.citProtect||0)>=0.5) continue; /* citronella scent: ticks won't latch */
+        if((tk.supProtect||0)>=0.5) continue; /* Surge Protector: ticks won't latch */
         var tp=towerBodyPos(tk), tax=tp.x, tay=tp.y;
         if(dist(e.x,e.y,tax,tay)<=0.95){
           e.latchTower=tk; tk._latchedBy=e; e.alertT=1.2;
@@ -7699,16 +8258,22 @@ function update(dt){
     S._actor=t; /* damage attribution: veterancy + kill credit */
     if(t.flash>0)t.flash-=dt;
     if(t.swipe>0)t.swipe-=dt;
-    if(t.disabled>0){ t.disabled-=dt; t.beam=null; t.active=false; t.charge=Math.max(0,t.charge-dt*2); t.ramp=0; return; }
+    if(t.repairBuffT>0) t.repairBuffT-=dt;
+    if(t.disabled>0){ t.disabled-=dt*(t.supRecoveryMul||1); /* Tool Bench recovery */
+      t.beam=null; t.active=false; t.charge=Math.max(0,t.charge-dt*2); t.ramp=0; return; }
     if(t.webbed>0){ /* black widow web: cooldowns crawl — fire rate roughly halved */
-      t.cool+=dt*0.55; t.barkCd+=dt*0.4; t.slamCd+=dt*0.4;
-      if(t.type==="laser") t.charge=Math.max(0,t.charge-dt*0.35);
+      var webMul=1/(t.supRecoveryMul||1); /* Tool Bench blunts webs */
+      t.cool+=dt*0.55*webMul; t.barkCd+=dt*0.4*webMul; t.slamCd+=dt*0.4*webMul;
+      if(t.type==="laser") t.charge=Math.max(0,t.charge-dt*0.35*webMul);
     }
     if(t.buffed&&t.cool>0) t.cool-=dt*(t.buffStrong?0.6:eventIs("moon")?0.55:0.3); /* moon-lit: fires sooner */
     if(t.synRate&&t.synRate>1&&t.cool>0) t.cool-=dt*(t.synRate-1); /* neighbor synergy: quicker cycle */
     if(t.netBuffT>0) t.netBuffT-=dt; /* Tesla Network overcharge */
     var auraRate=(t.lemonBuff?0.18:0)+(t.royalBuff?0.15:0)+(t.netBuffT>0?0.3:0)+(t.dawnBuffT>0?0.25:0);
     if(auraRate&&t.cool>0) t.cool-=dt*auraRate; /* spritz / mist / overcharge */
+    var supRate=((t.supRateMul||1)-1)+(t.repairBuffT>0?0.25:0);
+    if(supRate>0&&t.cool>0&&t.type!=="saltgatling")
+      t.cool-=dt*supRate; /* v1.18.0 support speed + repair boost */
     if(S.surgeT>0&&t.type!=="saltgatling") t.cool-=dt; /* Surge: cooldowns cycle 2x (gatling stream rate doubles below) */
     var def=TOWERS[t.type];
     if(t.type==="lantern"){
@@ -7796,7 +8361,7 @@ function update(dt){
         t.dx+=(gx-t.dx)/gd*step; t.dy+=(gy-t.dy)/gd*step;
       }
       t.cool-=dt;
-      if(quarry&&t.cool<=0&&dist(t.dx,t.dy,quarry.x,quarry.y)<=1.6){
+      if(quarry&&t.cool<=0&&dist(t.dx,t.dy,quarry.x,quarry.y)<=1.6+(t.supChainBonus||0)){
         t.cool=[0.28,0.24,0.20][t.lvl-1]*(t.path==="A"?0.74:1); t.flash=0.12;
         var armoredQ=(quarry.type==="beetle"||quarry.type==="kingbeetle"||quarry.type==="junebug"||quarry.type==="snail")&&quarry.armorStripped<=0;
         var amt=tDmg(t,(armoredQ&&t.path!=="B")?1.2:4.5); /* armor shrugs off the taser (Hunter Drone: no) */
@@ -7805,9 +8370,10 @@ function update(dt){
         S.zaps.push({x1:t.dx,y1:t.dy,x2:quarry.x,y2:quarry.y,t:0,color:"#aee6ff"});
         if(t.path==="A"){ /* Swarm Drone: mini-drone zaps a neighbor too */
           var chained=false;
-          enemiesNear(quarry.x,quarry.y,1.3).slice().forEach(function(e){
+          var miniR=1.3+(t.supChainBonus||0);
+          enemiesNear(quarry.x,quarry.y,miniR).slice().forEach(function(e){
             if(chained||e===quarry||e.dead||!e.revealed||e.deadTimer>0||e.burrowed) return;
-            if(dist(e.x,e.y,quarry.x,quarry.y)<=1.3){ chained=true;
+            if(dist(e.x,e.y,quarry.x,quarry.y)<=miniR){ chained=true;
               S.zaps.push({x1:quarry.x,y1:quarry.y,x2:e.x,y2:e.y,t:0,color:"#aee6ff"});
               damage(e,amt*0.7,"drone"); }
           });
@@ -7829,17 +8395,22 @@ function update(dt){
       t.beam=null;
       if(lt){
         t.aim=Math.atan2(lt.y-t.y,lt.x-t.x);
-        if(t.charge<(t.path==="B"?0.3:0.7)){ t.charge+=dt*surgeMul(); } /* Overcharge: near-instant; Surge charges 2x */
+        if(t.charge<(t.path==="B"?0.3:0.7)){
+          t.charge+=dt*surgeMul()*(t.supChargeMul||1)*(t.supRateMul||1);
+        } /* Overcharge + Extension Cord charge + Tool Bench speed */
         else{
           var rampCap=t.path==="B"?5.2:3.2;
-          t.ramp=Math.min(rampCap,t.ramp+dt*(t.path==="B"?1.6:1)*surgeMul());
-          var dps=(14+t.ramp*13)*[1,1.65,2.6][t.lvl-1]*(t.path?1.18:1)*surgeMul(); /* ramps on one target; Surge doubles the beam */
+          t.ramp=Math.min(rampCap,t.ramp+dt*(t.path==="B"?1.6:1)*surgeMul()
+            *(t.supChargeMul||1)*(t.supRateMul||1));
+          var dps=(14+t.ramp*13)*[1,1.65,2.6][t.lvl-1]*(t.path?1.18:1)*surgeMul()
+            *(t.supRateMul||1)*(t.repairBuffT>0?1.25:1); /* support speed feeds the beam */
           damage(lt,dps*dt,"laser");
           if(t.path==="A"){ /* Prism Splitter: beam forks to 2 neighbors */
             var forked=0;
-            enemiesNear(lt.x,lt.y,1.6).slice().forEach(function(e){
+            var forkR=1.6+(t.supChainBonus||0);
+            enemiesNear(lt.x,lt.y,forkR).slice().forEach(function(e){
               if(forked>=2||e===lt||e.dead||!e.revealed||e.airborne||e.deadTimer>0||e.burrowed) return;
-              if(dist(e.x,e.y,lt.x,lt.y)<=1.6){ forked++;
+              if(dist(e.x,e.y,lt.x,lt.y)<=forkR){ forked++;
                 S.zaps.push({x1:lt.x,y1:lt.y,x2:e.x,y2:e.y,t:0,color:"#ff8fab"});
                 damage(e,dps*0.45*dt,"laser"); }
             });
@@ -7864,7 +8435,7 @@ function update(dt){
           if(t.path==="B"&&!first.dead&&first.type!=="mantis") /* Storm Jar stun */
             first.stunned=Math.max(first.stunned,isBoss(first)?0.15:0.4);
           S.zaps.push({x1:t.x,y1:t.y-0.2,x2:first.x,y2:first.y,t:0,color:"#d8ff7a"});
-          var hopR=t.path==="A"?1.7:1.3;
+          var hopR=(t.path==="A"?1.7:1.3)+(t.supChainBonus||0); /* Extension Cord */
           for(var hop=1;hop<3+t.lvl+(t.path==="A"?3:0);hop++){
             var nxt=null,nd=hopR;
             enemiesNear(from.x,from.y,hopR).forEach(function(e){
@@ -7890,7 +8461,8 @@ function update(dt){
         var da=wantA-t.aim;
         while(da>Math.PI)da-=Math.PI*2;
         while(da<-Math.PI)da+=Math.PI*2;
-        t.aim+=Math.max(-dt*3.2*surgeMul(),Math.min(dt*3.2*surgeMul(),da));
+        t.aim+=Math.max(-dt*3.2*surgeMul()*(t.supRateMul||1),
+          Math.min(dt*3.2*surgeMul()*(t.supRateMul||1),da));
         var fanHalf=FAN_HALF_ARC+(t.path==="A"?0.25:0); /* Hurricane cone */
         spawnWindStreaks(t,dt,fanHalf,false);
         enemiesNear(t.x,t.y,tRange(t)).forEach(function(e){
@@ -7909,7 +8481,7 @@ function update(dt){
           e.fanFactor=Math.min(e.fanFactor,fanF);
           if(!e.airborne&&e.mode==="path"&&e.frozen<=0)
             e.progress=Math.max(0,e.progress-dt*(light?0.07:(heavy?0:0.02))
-              *(t.path==="A"?3:1)*(eventIs("wind")?1.7:1)*surgeMul());
+              *(t.path==="A"?3:1)*(eventIs("wind")?1.7:1)*surgeMul()*(t.supRateMul||1));
         });
       }
     }else if(t.type==="cooler"){
@@ -8019,10 +8591,11 @@ function update(dt){
         if(t.path==="B") ht.soakMul=1.9; /* Pressure Jet */
         if(t.path==="A") enemiesNear(ht.x,ht.y,0.9).forEach(function(e){ /* Fire Hose spray */
           if(!e.dead&&dist(e.x,e.y,ht.x,ht.y)<=0.9) e.soaked=Math.max(e.soaked,3); });
-        damage(ht,tDmg(t,23)*(t.path==="A"?1.8:1)*dt*surgeMul(),"hose");
+        damage(ht,tDmg(t,23)*(t.path==="A"?1.8:1)*dt*surgeMul()
+          *(t.supRateMul||1)*(t.repairBuffT>0?1.25:1),"hose");
         if(!ht.dead&&ht.mode==="path"&&ht.frozen<=0)
           ht.progress=Math.max(0,ht.progress-dt*0.16*ENEMIES[ht.type].kb
-            *(t.path==="A"?2:1)*(isBoss(ht)?0.3:1)*surgeMul());
+            *(t.path==="A"?2:1)*(isBoss(ht)?0.3:1)*surgeMul()*(t.supRateMul||1));
         t.beam={x:ht.x,y:ht.y,power:0.55};
         droplets(t.x,t.y-0.2,ht.x,ht.y,2);
         sfx("spray");
@@ -8033,7 +8606,7 @@ function update(dt){
           e.fearFactor=Math.min(e.fearFactor,t.path==="A"?0.45:[0.74,0.68,0.6][t.lvl-1]); /* Nightmare */
       });
       if(t.path==="B"){ /* Crow Friend: the crow pecks for real damage */
-        t.peckCd-=dt*surgeMul();
+        t.peckCd-=dt*surgeMul()*(t.supRateMul||1);
         if(t.peckCd<=0){
           var peckT=bestTarget(t,tRange(t),true);
           if(peckT){ t.peckCd=1.2; t.flash=0.2;
@@ -8064,7 +8637,8 @@ function update(dt){
         var wantV=Math.atan2(vt.y-t.y,vt.x-t.x), dv=wantV-t.aim;
         while(dv>Math.PI)dv-=Math.PI*2;
         while(dv<-Math.PI)dv+=Math.PI*2;
-        t.aim+=Math.max(-dt*3.4*surgeMul(),Math.min(dt*3.4*surgeMul(),dv));
+        t.aim+=Math.max(-dt*3.4*surgeMul()*(t.supRateMul||1),
+          Math.min(dt*3.4*surgeMul()*(t.supRateMul||1),dv));
         var vacHalf=VACUUM_HALF_ARC+(t.path==="B"?0.3:0); /* Dust Devil cone */
         spawnWindStreaks(t,dt,vacHalf,true);
         enemiesNear(t.x,t.y,tRange(t)).slice().forEach(function(e){
@@ -8078,8 +8652,10 @@ function update(dt){
           if((!e.airborne||t.path==="B")&&e.mode==="path"&&e.frozen<=0) /* Dust Devil drags fliers */
             e.progress=Math.max(0,e.progress-dt
               *(lightE?0.34:ENEMIES[e.type].kb===0||isBoss(e)?(t.path==="A"?0.08:0):0.1)
-              *(t.path==="A"?2.2:1)*(eventIs("wind")?1.6:1)*surgeMul()); /* Black Hole pull; Surge sucks 2x */
-          if(lightE||t.path==="A") damage(e,tDmg(t,t.path==="A"?9:5)*dt*surgeMul(),"vacuum");
+              *(t.path==="A"?2.2:1)*(eventIs("wind")?1.6:1)*surgeMul()*(t.supRateMul||1));
+          if(lightE||t.path==="A")
+            damage(e,tDmg(t,t.path==="A"?9:5)*dt*surgeMul()*(t.supRateMul||1)
+              *(t.repairBuffT>0?1.25:1),"vacuum");
         });
       }
     }else if(t.type==="bubble"){
@@ -8132,7 +8708,8 @@ function update(dt){
         var wantH=Math.atan2(ht2.y-t.y,ht2.x-t.x), dh=wantH-t.aim;
         while(dh>Math.PI)dh-=Math.PI*2;
         while(dh<-Math.PI)dh+=Math.PI*2;
-        t.aim+=Math.max(-dt*3.0*surgeMul(),Math.min(dt*3.0*surgeMul(),dh));
+        t.aim+=Math.max(-dt*3.0*surgeMul()*(t.supRateMul||1),
+          Math.min(dt*3.0*surgeMul()*(t.supRateMul||1),dh));
       }
       var heatHalf=HEATER_HALF_ARC+(t.path==="A"?0.22:0);
       if(t.active) spawnHeaterFlames(t,dt,heatHalf,dome?"dome":"cone");
@@ -8155,7 +8732,8 @@ function update(dt){
             if(diff>heatHalf) return;
           }
           var fly=isFlying(e);
-          var dps=tDmg(t,15)*(fly?1.6:1)*(t.path==="A"?1.5:dome?0.85:1);
+          var dps=tDmg(t,15)*(fly?1.6:1)*(t.path==="A"?1.5:dome?0.85:1)
+            *(t.supRateMul||1)*(t.repairBuffT>0?1.25:1);
           if(dps>=(e.burnDps||0)||e.burn<=0) e.burnSrc=t;
           e.burn=Math.max(e.burn,[1.6,2.0,2.6][t.lvl-1]*(dome?1.4:1)); /* lingering burn */
           e.burnDps=Math.max(e.burnDps||0,dps);
@@ -8167,7 +8745,8 @@ function update(dt){
             var push=(isBoss(e)||kbv===0)?0
               :kbv>=0.9?[0.28,0.34,0.42][t.lvl-1]  /* light critters blow back */
               :kbv>=0.5?0.10:0.03;                  /* heavy critters barely budge */
-            if(push>0) e.progress=Math.max(0,e.progress-dt*push*(t.path==="A"?2.2:1)*surgeMul());
+            if(push>0) e.progress=Math.max(0,e.progress-dt*push
+              *(t.path==="A"?2.2:1)*surgeMul()*(t.supRateMul||1));
           }
           if(burstNow){ /* Inferno Blast: burn burst + shove */
             damage(e,tDmg(t,45)*(fly?1.4:1),"patioheater");
@@ -8229,15 +8808,17 @@ function update(dt){
       /* hero defender: patrols his leash, chases, bites, barks */
       if(t.zoom>0)t.zoom-=dt;
       if(hasPerk("zoomies")) t.zoom=Math.max(t.zoom,1); /* Permanent Zoomies perk */
-      if(t.lvl>=3){ t.zoomCd-=dt*surgeMul();
+      if(t.lvl>=3){ t.zoomCd-=dt*surgeMul()*(t.supRateMul||1);
         if(t.zoomCd<=0){ t.zoomCd=t.path==="A"?4:9; t.zoom=t.path==="A"?4:2.5; /* Turbo zoomies */
           S.floaters.push({x:t.dx,y:t.dy-0.5,txt:"zoomies!",t:0,color:"#ffb84d"}); } }
       var quarry=bestTarget(t,tRange(t));
       var gx,gy;
       if(quarry){ gx=quarry.x; gy=quarry.y; }
-      else{ t.patrol+=dt*0.9; gx=t.x+Math.cos(t.patrol)*1.05; gy=t.y+Math.sin(t.patrol)*0.8; }
+      else{ t.patrol+=dt*0.9*(t.supMoveMul||1);
+        gx=t.x+Math.cos(t.patrol)*1.05; gy=t.y+Math.sin(t.patrol)*0.8; }
       var gd=dist(t.dx,t.dy,gx,gy), wantD=quarry?0.55:0.05;
-      var dogSpeed=([2.5,3.1,3.4][t.lvl-1])*(t.zoom>0?1.8:1)*(t.path==="A"?1.6:1)*(t.synSpeed||1); /* Turbo Legs + Pack Pals */
+      var dogSpeed=([2.5,3.1,3.4][t.lvl-1])*(t.zoom>0?1.8:1)*(t.path==="A"?1.6:1)
+        *(t.synSpeed||1)*(t.supMoveMul||1); /* Turbo Legs + Pack Pals + Dog House */
       if(gd>wantD){
         var step=Math.min(gd-wantD,dogSpeed*dt);
         t.dx+=(gx-t.dx)/gd*step; t.dy+=(gy-t.dy)/gd*step;
@@ -8250,9 +8831,9 @@ function update(dt){
         damage(quarry,tDmg(t,40),"wienerdog");
         sfx("catPounce");
       }
-      t.barkCd-=dt*surgeMul();
+      t.barkCd-=dt*surgeMul()*(t.supRateMul||1);
       if(t.barkCd<=0){
-        var barkR=t.path==="B"?3.0:[1.5,1.7,2.1][t.lvl-1]; /* Mega Bark */
+        var barkR=(t.path==="B"?3.0:[1.5,1.7,2.1][t.lvl-1])*(t.supRangeMul||1); /* Mega Bark + Dog House */
         var nearDog=enemiesNear(t.dx,t.dy,barkR).filter(function(e){
           return !e.dead&&dist(e.x,e.y,t.dx,t.dy)<=barkR; });
         if(nearDog.length>=2||(nearDog.length&&isBoss(nearDog[0]))){
@@ -8364,7 +8945,8 @@ function update(dt){
       else t.aim=-0.6+Math.sin(S.time*0.45+t.c)*0.7; /* slow scope scan */
       if(st&&t.cool<=0){
         t.cool=[2.6,2.2,1.8][t.lvl-1]; t.flash=0.4; t.swipe=0.5;
-        var critChance=t.path==="A"?0.40:[0.10,0.15,0.20][t.lvl-1];
+        var critChance=Math.min(0.85,(t.path==="A"?0.40:[0.10,0.15,0.20][t.lvl-1])
+          +(t.supSaltCrit||0)); /* Salt Barrel crit points */
         var crit=Math.random()<critChance;
         var slug=tDmg(t,240);
         if(isBoss(st)&&t.path==="A") slug*=1.6; /* Deadeye boss bonus */
@@ -8422,8 +9004,9 @@ function update(dt){
         var sprayable=!gt.airborne||gt.type==="flea";
         if(sprayable){
           var bossMul=t.path==="A"?2.2:1.8;
-          damage(gt,tDmg(t,36)*dt*(isBoss(gt)?bossMul:1)*surgeMul(),"gnome");
-          t.stackT=(t.stackT||0)+dt*surgeMul(); /* Surge: chemical stacks 2x */
+          damage(gt,tDmg(t,36)*dt*(isBoss(gt)?bossMul:1)*surgeMul()
+            *(t.supRateMul||1)*(t.repairBuffT>0?1.25:1),"gnome");
+          t.stackT=(t.stackT||0)+dt*surgeMul()*(t.supRateMul||1);
           var stackEvery=t.path==="A"?0.28:0.55; /* Concentrate stacks twice as fast */
           while(t.stackT>=stackEvery){ t.stackT-=stackEvery; addChem(gt,1,t); }
           t.beam={x:gt.x,y:gt.y,power:Math.min(1,(gt.chemStacks||0)/chemCap(t))};
@@ -8435,7 +9018,7 @@ function update(dt){
         t.stackT=0;
       }
       /* fumigation bomb */
-      t.bombCd-=dt*surgeMul();
+      t.bombCd-=dt*surgeMul()*(t.supRateMul||1);
       if(t.bombCd<=0){
         if(gt&&(!gt.airborne||gt.type==="flea")){
           t.bombCd=[9.5,8.5,7.5][t.lvl-1]*(t.path==="B"?0.8:1);
@@ -8447,7 +9030,7 @@ function update(dt){
       }
       /* Fog Machine: periodic chemical fog around his corner */
       if(t.path==="B"){
-        t.fogCd-=dt*surgeMul();
+        t.fogCd-=dt*surgeMul()*(t.supRateMul||1);
         if(t.fogCd<=0){
           var fogAny=false;
           enemiesNear(t.x,t.y,2.3).forEach(function(e){
@@ -8484,7 +9067,7 @@ function update(dt){
         t.active=false;
         if(S.phase==="wave"){
           if(t.dockT>0){
-            t.dockT-=dt*surgeMul(); /* Surge: empties/charges 2x */
+            t.dockT-=dt*surgeMul()*(t.supRateMul||1); /* Surge + Tool Bench dock speed */
             var dTot=t.dockTotal||roombaDockTime(t);
             t.bin=Math.max(0,(t.dockBin0||0)*Math.max(0,t.dockT)/dTot);
             t.battery=roombaBatteryMax(t)*(1-Math.max(0,t.dockT)/dTot);
@@ -8586,7 +9169,7 @@ function update(dt){
               var pull=[0.30,0.36,0.44][t.lvl-1]*(t.path==="A"?1.6:1)*fall
                 *(lightE?1:heavyE?(isBoss(e)?0.10:0.28):0.55)
                 *(1-(e.kbFatigue||0)*0.5);
-              e.progress=Math.max(0,e.progress-dt*pull*surgeMul()); /* Surge: suction drag 2x */
+              e.progress=Math.max(0,e.progress-dt*pull*surgeMul()*(t.supRateMul||1));
               if(isRaccoon(e)) e.kbFatigue=Math.min(0.93,(e.kbFatigue||0)+dt*0.02);
             }
             e.draft=Math.max(e.draft,0.3);
@@ -8597,7 +9180,8 @@ function update(dt){
               dps+=tDmg(t,60); /* at the brushes: into the bin it goes */
               t.bin+=dt*0.5; inhaledAny=true;
             }
-            damage(e,dps*dt*surgeMul(),"roomba");
+            damage(e,dps*dt*surgeMul()*(t.supRateMul||1)
+              *(t.repairBuffT>0?1.25:1),"roomba");
             if(e.dead){
               t.bin+=isBoss(e)?4:heavyE?2:1;
               if(inhaling&&S.floaters.length<20&&Math.random()<0.5)
@@ -8628,10 +9212,11 @@ function update(dt){
          everything around the impact, then trots back to her bed.
          Level 3 is Super Biscuit: golden bark, bigger numbers, faster slam. */
       var superIris=t.lvl>=3, iRange=tRange(t);
-      var cdMul=(t.buffed?1.3:1)*(t.synRate||1)*surgeMul(); /* moon-lamp + Pack Pals + Surge: quicker to react */
+      var cdMul=(t.buffed?1.3:1)*(t.synRate||1)*surgeMul()
+        *(t.supRateMul||1)*(t.repairBuffT>0?1.25:1); /* moon-lamp + Pack Pals + Dog House */
       if(t.barkFx>0)t.barkFx-=dt;
       if(t.superFx>0)t.superFx-=dt;
-      if(t.moveCd>0)t.moveCd-=dt;
+      if(t.moveCd>0)t.moveCd-=dt*(t.supRateMul||1); /* Dog House move recovery */
       t.barkCd-=dt*cdMul*(t.path==="B"?1.25:1); /* Mega BOOF recharges sooner */
       t.slamCd-=dt*cdMul*(hasPerk("zoomies")?1.35:1)*(t.path==="A"?1.45:1); /* Zoomies Boots */
       var inRadius=enemiesNear(t.dx,t.dy,iRange).filter(function(e){
@@ -8639,7 +9224,7 @@ function update(dt){
           &&dist(e.x,e.y,t.dx,t.dy)<=iRange; /* radius follows Biscuit */
       });
       if(t.irisState==="charge"){
-        t.irisT+=dt*surgeMul(); /* Surge: charges 2x */
+        t.irisT+=dt*surgeMul()*(t.supMoveMul||1); /* Surge + Dog House charge speed */
         var tgt=t.irisTarget;
         if(tgt&&!tgt.dead){ t.irisTX=tgt.x; t.irisTY=tgt.y; }
         var f=Math.min(1,t.irisT/Math.max(0.2,t.irisDur));
@@ -8679,7 +9264,8 @@ function update(dt){
         var gx2=t.guardX==null?t.x:t.guardX, gy2=t.guardY==null?t.y:t.guardY;
         var rd=dist(t.dx,t.dy,gx2,gy2);
         var rSpeed=(t.irisState==="return"?(superIris?4.6:3.4)
-          :[2.6,3.0,3.8][t.lvl-1]*(hasPerk("zoomies")?1.35:1))*(t.path==="A"?1.7:1);
+          :[2.6,3.0,3.8][t.lvl-1]*(hasPerk("zoomies")?1.35:1))
+          *(t.path==="A"?1.7:1)*(t.supMoveMul||1);
         if(rd<=0.08){
           t.dx=gx2; t.dy=gy2; t.irisState="lounge";
           burst(t.dx,t.dy,"#e8d3a8",8);
@@ -8699,8 +9285,8 @@ function update(dt){
       }else{
         /* lounging at her guard spot: ease into place, watch the strongest */
         var gx3=t.guardX==null?t.x:t.guardX, gy3=t.guardY==null?t.y:t.guardY;
-        t.dx+=(gx3-t.dx)*Math.min(1,dt*5);
-        t.dy+=(gy3-t.dy)*Math.min(1,dt*5);
+        t.dx+=(gx3-t.dx)*Math.min(1,dt*5*(t.supMoveMul||1));
+        t.dy+=(gy3-t.dy)*Math.min(1,dt*5*(t.supMoveMul||1));
         var watch=bestTarget(t,iRange,false,false,t.dx,t.dy);
         if(watch){
           var wantA=Math.atan2(watch.y-t.dy,watch.x-t.dx), dA=wantA-t.dogAngle;
@@ -8750,7 +9336,8 @@ function update(dt){
             t.irisFromX=t.dx; t.irisFromY=t.dy;
             t.irisTX=quarry.x; t.irisTY=quarry.y;
             var chargeDist=dist(t.dx,t.dy,quarry.x,quarry.y);
-            t.irisDur=Math.max(0.35,Math.min(1.15,chargeDist/[5.5,6.5,8.5][t.lvl-1]));
+            t.irisDur=Math.max(0.35,Math.min(1.15,
+              chargeDist/([5.5,6.5,8.5][t.lvl-1]*(t.supMoveMul||1))));
             sfx("irisBark",superIris?1:0);
           }else t.slamCd=0.5;
         }
@@ -8775,17 +9362,19 @@ function update(dt){
         var wantAim=(t.aimWant==null?t.aim:t.aimWant), dAim=wantAim-t.aim;
         while(dAim>Math.PI)dAim-=Math.PI*2;
         while(dAim<-Math.PI)dAim+=Math.PI*2;
-        var turnRate=[2.3,3.0,4.4][t.lvl-1]*(t.buffed?1.2:1);
+        var turnRate=[2.3,3.0,4.4][t.lvl-1]*(t.buffed?1.2:1)*(t.supRateMul||1);
         t.aim+=Math.max(-turnRate*dt,Math.min(turnRate*dt,dAim));
       }
       var spinning=S.phase==="wave";
-      if(spinning) t.spinUp=Math.min(1,(t.spinUp||0)+dt*surgeMul()/([1.1,0.65,0.45][t.lvl-1]*(t.path==="A"?0.6:1)));
+      if(spinning) t.spinUp=Math.min(1,(t.spinUp||0)+dt*surgeMul()*(t.supRateMul||1)
+        /([1.1,0.65,0.45][t.lvl-1]*(t.path==="A"?0.6:1)));
       else t.spinUp=Math.max(0,(t.spinUp||0)-dt/1.4); /* idle between waves */
       t.spin=(t.spin||0)+dt*(2+(t.spinUp||0)*38); /* barrel cluster rotation */
       t.active=spinning&&(t.spinUp||0)>0.2;
       if(t.active){
         var maxRate=[6.5,8,9][t.lvl-1]*(t.path==="A"?1.45:1); /* Twin Barrels */
-        var rate=(1.5+(maxRate-1.5)*Math.pow(t.spinUp,1.3))*surgeMul(); /* Surge: stream pours 2x */
+        var rate=(1.5+(maxRate-1.5)*Math.pow(t.spinUp,1.3))*surgeMul()
+          *(t.supRateMul||1)*(t.repairBuffT>0?1.25:1); /* Salt Barrel stream speed */
         t.cool-=dt;
         var guard=0;
         while(t.cool<=0&&guard++<6){
@@ -8794,7 +9383,7 @@ function update(dt){
         }
         if(t.cool<-0.1)t.cool=0;
         /* salted trail: the stream salts the ground along its whole length */
-        t.saltTrailT=(t.saltTrailT||0)-dt*surgeMul();
+        t.saltTrailT=(t.saltTrailT||0)-dt*surgeMul()*(t.supRateMul||1);
         if(t.saltTrailT<=0){
           t.saltTrailT=0.22;
           t.saltTrailStep=((t.saltTrailStep||0)+1)%4;
@@ -8853,7 +9442,7 @@ function update(dt){
       });
       var chargeRate=[0.16,0.20,0.25][t.lvl-1]
         *(1+Math.min(0.45,nearElectric*0.15))*(t.synRate||1)*surgeMul()
-        *(t.buffed?1.25:1);
+        *(t.buffed?1.25:1)*(t.supChargeMul||1)*(t.supRateMul||1);
       t.teslaCharge=Math.min(1,(t.teslaCharge||0)+dt*chargeRate);
       t.active=t.teslaCharge>=1;
       if(t.teslaCharge>=1){
@@ -8865,7 +9454,7 @@ function update(dt){
         }
       }
       if(t.path==="A"){ /* Gigavolt */
-        t.gigaCd-=dt*surgeMul();
+        t.gigaCd-=dt*surgeMul()*(t.supRateMul||1);
         if(t.gigaCd<=0){
           var gt2=null;
           enemiesNear(t.x,t.y,tRange(t)*1.15).forEach(function(e){
@@ -9041,16 +9630,17 @@ function update(dt){
           });
           if(t.path==="A"){ /* Electric Swatter chain zap */
             var zFrom=swT, zHit=[swT], zDmg=tDmg(t,32)*0.55;
+            var zR=1.5+(t.supChainBonus||0); /* Extension Cord chain reach */
             for(var zh=0;zh<3;zh++){
-              var zNxt=null,zNd=1.5;
-              enemiesNear(zFrom.x,zFrom.y,1.5).forEach(function(e){
+              var zNxt=null,zNd=zR;
+              enemiesNear(zFrom.x,zFrom.y,zR).forEach(function(e){
                 if(e.dead||!e.revealed||e.deadTimer>0||e.burrowed||zHit.indexOf(e)>=0) return;
                 var dd=dist(e.x,e.y,zFrom.x,zFrom.y);
                 if(dd<zNd){ zNd=dd; zNxt=e; }
               });
               if(!zNxt) break;
               S.zaps.push({x1:zFrom.x,y1:zFrom.y,x2:zNxt.x,y2:zNxt.y,t:0,color:"#d8ff7a"});
-              damage(zNxt,zDmg,"flyswatter");
+              damage(zNxt,zDmg,"flyswatterchain");
               zHit.push(zNxt); zFrom=zNxt; zDmg*=0.7;
             }
             sfx("zapper");
@@ -9066,7 +9656,7 @@ function update(dt){
           vy:(Math.random()-0.5)*0.3,vz:0.5+Math.random()*0.5,t:0,
           life:0.9+Math.random()*0.6,color:"#8fe3c0",r:0.03,
           grav:-0.4,drag:0.8,twinkle:true,seed:Math.random()*10});
-      t.auraT-=dt;
+      t.auraT-=dt*(t.supRateMul||1);
       if(t.auraT<=0){
         t.auraT=0.5;
         var inAura=0;
@@ -9093,9 +9683,10 @@ function update(dt){
         var lda=t.aimWant-t.aim;
         while(lda>Math.PI)lda-=Math.PI*2;
         while(lda<-Math.PI)lda+=Math.PI*2;
-        t.aim+=Math.max(-dt*4.5*surgeMul(),Math.min(dt*4.5*surgeMul(),lda));
+        t.aim+=Math.max(-dt*4.5*surgeMul()*(t.supRateMul||1),
+          Math.min(dt*4.5*surgeMul()*(t.supRateMul||1),lda));
       }
-      t.debrisT-=dt;
+      t.debrisT-=dt*(t.supRateMul||1)*(t.repairBuffT>0?1.25:1);
       var debrisTick=t.debrisT<=0;
       if(debrisTick) t.debrisT=0.25;
       var leafHits=0;
@@ -9111,7 +9702,7 @@ function update(dt){
           var kbF=isBoss(e)?(t.path==="A"?0.3:0.18)
             :(ENEMIES[e.type].kb<0.6?0.55:ENEMIES[e.type].kb);
           var push=[0.7,0.8,0.9][t.lvl-1]*(t.path==="A"?1.9:1);
-          e.progress=Math.max(0,e.progress-dt*push*kbF*surgeMul());
+          e.progress=Math.max(0,e.progress-dt*push*kbF*surgeMul()*(t.supRateMul||1));
         }
         if(debrisTick){
           if(t.path==="B") e.armorStripped=Math.max(e.armorStripped,2.5); /* Mulcher shreds */
@@ -9159,6 +9750,8 @@ function update(dt){
       updateFlock(t,dt);
     }else if(t.type==="giantrooster"){
       updateRooster(t,dt);
+    }else if(isSupportTowerType(t.type)){
+      updateSupportTower(t,dt);
     }else if(t.type==="chime"){
       if(t.path==="B"){ /* Storm Chimes: periodic gust shoves marked critters */
         t.gustCd-=dt*surgeMul();
@@ -9419,6 +10012,18 @@ function update(dt){
         if(dist(e.x,e.y,c.x,c.y)<=c.r){
           e.draft=Math.max(e.draft,0.3);
           e.draftFactor=Math.min(e.draftFactor||0.6,0.45);
+        }
+      });
+    }
+    if(c.kind==="salt"&&c.src){ /* Salt Shrapnel cloud: salted ground + 🧂 Salted */
+      enemiesNear(c.x,c.y,c.r).forEach(function(e){
+        if(e.dead||e.deadTimer>0||e.burrowed||isFlying(e)) return;
+        if(dist(e.x,e.y,c.x,c.y)<=c.r){
+          e.salted=Math.max(e.salted||0,0.5);
+          e.saltFactor=Math.min(e.saltFactor||1,
+            isBoss(e)?0.85:saltFactorFor(c.src,e));
+          if(S.towers.indexOf(c.src)>=0&&(c.src.supSaltVuln||0)>0)
+            applySaltedStatus(e,c.src.supSaltVuln,c.src.supBrine,c.src);
         }
       });
     }
@@ -11900,7 +12505,8 @@ function buildPathVisual(t,g,parts){
     zapper:1.9,fan:1.7,cooler:1.4,mortar:1.5,flypaper:0.6,scarecrow:2.25,
     speaker:1.65,tiki:2.2,moonlamp:2.2,vacuum:1.5,hose:1.55,bubble:1.75,
     patioheater:2.15,stringlight:2.0,mothball:1.6,saltgatling:2.25,rattrap:1.15,gnome:2.35,saltsniper:1.95,roomba:1.1,
-    flyswatter:1.75,citronella:1.5,leafblower:1.5,tennismachine:1.6,chickencoop:1.65,giantrooster:1.9}[t.type];
+    flyswatter:1.75,citronella:1.5,leafblower:1.5,tennismachine:1.6,chickencoop:1.65,giantrooster:1.9,
+    doghouse:1.6,extensioncord:1.5,toolbench:1.85,saltbarrel:1.55}[t.type];
   var icon=textSprite(TIER4[t.type][t.path].icon,A?"#ffab85":"#a8dcff",0.52);
   if(t.type==="drone") icon.position.set(0,0.62,0);
   else if(t.type==="iris") icon.position.set(0,1.5,0);
@@ -13675,6 +14281,262 @@ function buildTowerMesh(t){
       var thm=buildHenMesh(th,true);
       thm.visible=false; tempG.add(thm); parts.tempHenMeshes.push(thm);
     }
+  }else if(t.type==="doghouse"){
+    /* communal dog house: bigger than the wiener dog's, with bed,
+       bowls, bone, and a paw-print sign. Deluxe (A) = flowers + lamp;
+       Guard Post (B) = bell post + shield + flag. */
+    box(0.92,0.08,0.82,0x8a5a33,0,0.04,0,g,0.9);
+    box(0.74,0.58,0.62,0xc98a5a,0,0.37,-0.05,g,0.9);
+    [-0.16,0,0.16].forEach(function(off){
+      box(0.76,0.03,0.64,0xa86a3e,0,0.37+off,-0.05,g,0.9).castShadow=false;
+    });
+    var dhRoof=cone(0.64,0.44,t.path==="A"?0xc95e6e:0xa84a3e,0,0.88,-0.05,g,0.85,4);
+    dhRoof.rotation.y=Math.PI/4; dhRoof.scale.z=0.84;
+    sph(0.06,0xffc95e,0,1.13,-0.05,g,0.5);
+    box(0.36,0.42,0.04,0x4a3220,-0.1,0.3,0.27,g,0.95);
+    var dhArch=cyl(0.18,0.18,0.04,0x4a3220,-0.1,0.51,0.27,g,0.95,18);
+    dhArch.rotation.x=Math.PI/2;
+    ell(0.27,0.07,0.19,t.path==="A"?0xff8fab:0xe87a9e,-0.1,0.12,0.36,g,0.95);
+    ell(0.2,0.045,0.13,0xffe9c9,-0.1,0.16,0.36,g,0.95);
+    /* bone */
+    var bone=cyl(0.035,0.035,0.3,0xfff6e0,0.3,0.1,0.42,g,0.8,10);
+    bone.rotation.z=Math.PI/2; bone.rotation.y=0.5;
+    [[0.18,0.48],[0.18,0.36],[0.42,0.48],[0.42,0.36]].forEach(function(pp){
+      sph(0.055,0xfff6e0,pp[0],0.1,pp[1],g,0.8);
+    });
+    /* bowls: water + food */
+    cyl(0.14,0.1,0.09,0x4a90c2,-0.42,0.09,0.34,g,0.55,16);
+    cyl(0.115,0.115,0.02,0x8fd0ff,-0.42,0.14,0.34,g,0.3,16).castShadow=false;
+    cyl(0.14,0.1,0.09,0xe84a4a,0.42,0.09,0.08,g,0.55,16);
+    sph(0.05,0x8a5a33,0.38,0.15,0.05,g,0.9);
+    sph(0.045,0xa86a3e,0.47,0.15,0.12,g,0.9);
+    /* paw-print sign */
+    var sign=box(0.32,0.24,0.03,0xfff6e0,0.27,0.68,0.28,g,0.85);
+    sign.rotation.z=-0.08;
+    ell(0.07,0.055,0.02,0x8a5a33,0.27,0.64,0.31,g,0.9).castShadow=false;
+    [[-0.07,0.06],[0,0.09],[0.07,0.06]].forEach(function(pp){
+      ell(0.032,0.04,0.02,0x8a5a33,0.27+pp[0],0.68+pp[1],0.31,g,0.9).castShadow=false;
+    });
+    if(t.path==="A"){
+      box(0.6,0.1,0.14,0x7a4a5e,-0.1,0.72,0.3,g,0.9);
+      [-0.3,-0.1,0.1].forEach(function(off){
+        sph(0.055,0xff8fab,off,0.8,0.32,g,0.8);
+        sph(0.04,0x5fb86a,off+0.07,0.78,0.32,g,0.8);
+      });
+      cyl(0.03,0.04,0.5,0x5b6b80,0.44,0.32,-0.3,g,0.5,8);
+      sph(0.09,ME(0xffe9a0,0xffc95e,1.6,0.3),0.44,0.62,-0.3,g).castShadow=false;
+      parts.glow=glowSprite(0xffe9a0,0.85,0.45);
+      parts.glow.position.set(0.44,0.62,-0.3); g.add(parts.glow);
+      box(0.5,0.03,0.24,0xc95e6e,-0.1,0.09,0.52,g,0.95);
+    }
+    if(t.path==="B"){
+      cyl(0.04,0.05,0.95,0x6b4423,-0.44,0.52,0.3,g,0.9,10);
+      cone(0.11,0.2,ME(0xffc95e,0xe8a83e,0.8,0.3),-0.44,1.08,0.3,g,0.3,12);
+      sph(0.045,0x8a5a33,-0.44,0.96,0.3,g,0.7);
+      var dhShield=cyl(0.17,0.17,0.04,0x7ad0ff,0.3,0.42,0.3,g,0.4,18);
+      dhShield.rotation.x=Math.PI/2;
+      sph(0.055,0xffffff,0.3,0.42,0.33,g,0.5);
+      var flag=box(0.3,0.18,0.02,0x4a90c2,-0.28,0.92,0.3,g,0.85);
+      flag.rotation.z=0.06;
+      parts.glow=glowSprite(0xffe9a0,0.7,0.35);
+      parts.glow.position.set(-0.44,1.08,0.3); g.add(parts.glow);
+    }
+    parts.gauge=box(0.5,0.06,0.05,ME(0xff8fab,0xe85a8a,0.9,0.4),0,0.14,0.44,g);
+    parts.gauge.castShadow=false;
+  }else if(t.type==="extensioncord"){
+    /* orange power reel: coiled cord, plug, socket, indicator lights.
+       Power Strip (A) = long strip with 6 sockets; Surge Protector
+       (B) = protector box with shield bolt + green light. */
+    box(0.8,0.08,0.7,0x33455f,0,0.04,0,g,0.7);
+    [-0.28,0.28].forEach(function(off){
+      var leg=box(0.08,0.5,0.08,0x2c2c38,off,0.3,-0.12,g,0.6);
+      leg.rotation.z=off>0?-0.18:0.18;
+    });
+    var reel=new THREE.Group(); reel.position.set(-0.05,0.52,0); g.add(reel);
+    parts.reel=reel;
+    [-0.17,0.17].forEach(function(off){
+      var disc=cyl(0.38,0.38,0.06,0x33455f,0,0,off,reel,0.55,24);
+      disc.rotation.x=Math.PI/2;
+    });
+    [0.3,0.24,0.18].forEach(function(rr,i){
+      var coil=mesh(torusGeo(rr,0.045),M(i%2?0xff9d45:0xff7a2e,0.6),0,0,0.02,reel);
+      coil.castShadow=false;
+    });
+    var hub=cyl(0.09,0.09,0.42,0xffd97a,0,0,0,reel,0.45,14);
+    hub.rotation.x=Math.PI/2;
+    sph(0.05,ME(0xd8ff7a,0xa8e63e,1.6,0.3),0,0,0.24,reel).castShadow=false;
+    var handle=mesh(torusGeo(0.2,0.03),M(0x2c2c38,0.6),-0.05,1.0,0,g);
+    handle.rotation.z=0;
+    /* plug on a cord stub, top right */
+    var stub=cyl(0.03,0.03,0.42,0xff7a2e,0.34,0.78,0.12,g,0.6,8);
+    stub.rotation.z=-0.7;
+    var plug=box(0.14,0.18,0.12,0x2c2c38,0.48,0.95,0.12,g,0.55);
+    plug.rotation.z=-0.35;
+    [-0.04,0.04].forEach(function(off){
+      box(0.025,0.12,0.02,0xd8dee8,0.53+off,1.08,0.12,g,0.35);
+    });
+    /* socket box bottom left */
+    box(0.3,0.2,0.18,0x2c2c38,-0.38,0.18,0.32,g,0.55);
+    [-0.07,0.07].forEach(function(off){
+      sph(0.032,ME(0x8fe3c0,0x4aa87e,1.4,0.3),-0.38+off,0.22,0.42,g).castShadow=false;
+    });
+    sph(0.032,ME(0xffd97a,0xffb84d,1.4,0.3),-0.38,0.13,0.42,g).castShadow=false;
+    parts.glow=glowSprite(0xff9d45,0.9,0.35);
+    parts.glow.position.set(-0.05,0.52,0.25); g.add(parts.glow);
+    if(t.path==="A"){
+      box(0.9,0.14,0.28,0xe8ecf4,0,0.15,0.42,g,0.5);
+      for(var si2=0;si2<6;si2++){
+        box(0.1,0.05,0.16,0x33455f,-0.36+si2*0.145,0.24,0.42,g,0.55);
+        sph(0.025,ME(0x8fe3c0,0x4aa87e,1.5,0.3),-0.36+si2*0.145,0.28,0.42,g).castShadow=false;
+      }
+      var stripCord=cyl(0.028,0.028,0.5,0xff7a2e,0.3,0.3,0.3,g,0.6,8);
+      stripCord.rotation.z=0.8; stripCord.rotation.x=0.4;
+    }
+    if(t.path==="B"){
+      box(0.56,0.44,0.22,0x2e4a6e,0.18,0.32,0.38,g,0.5);
+      box(0.6,0.07,0.26,0x7ad0ff,0.18,0.57,0.38,g,0.45);
+      var bolt=textSprite("⚡","#d8ff7a",0.42);
+      bolt.position.set(0.18,0.34,0.52); g.add(bolt);
+      sph(0.04,ME(0x8fe3c0,0x4aa87e,1.8,0.3),0.38,0.5,0.5,g).castShadow=false;
+      sph(0.04,ME(0xff5f7a,0xff2e4d,1.2,0.3),-0.02,0.5,0.5,g).castShadow=false;
+    }
+    parts.gauge=box(0.5,0.06,0.05,ME(0xff9d45,0xf27a28,0.9,0.4),0,0.14,0.38,g);
+    parts.gauge.castShadow=false;
+  }else if(t.type==="toolbench"){
+    /* workbench: pegboard + hanging tools, lamp, drawers, toolbox.
+       Master Workshop (A) = taller board + blueprint; Repair Station
+       (B) = cross sign, diagnostic screen, repair arm. */
+    box(0.9,0.1,0.56,0xc98a4b,0,0.56,0.05,g,0.85);
+    box(0.94,0.05,0.6,0xa86a3e,0,0.63,0.05,g,0.85);
+    [-0.38,0.38].forEach(function(off){
+      box(0.09,0.52,0.09,0x6b4423,off,0.28,0.28,g,0.9);
+      box(0.09,0.52,0.09,0x6b4423,off,0.28,-0.18,g,0.9);
+    });
+    [-0.22,0.22].forEach(function(off){
+      box(0.38,0.34,0.06,0x8a5a33,off,0.32,0.34,g,0.9);
+      box(0.16,0.04,0.04,0xffd97a,off,0.32,0.39,g,0.45);
+    });
+    var boardH=t.path==="A"?0.78:0.62;
+    box(0.86,boardH,0.06,0x7a5a44,0,0.66+boardH/2,-0.24,g,0.9);
+    for(var px2=-2;px2<=2;px2++)for(var py2=0;py2<3;py2++)
+      sph(0.018,0x4a3220,px2*0.17,0.82+py2*0.2,-0.2,g,0.9).castShadow=false;
+    /* hammer */
+    var ham=cyl(0.025,0.025,0.34,0xc98a4b,-0.3,0.92,-0.17,g,0.85,8);
+    ham.rotation.z=0.15;
+    box(0.16,0.07,0.06,0x9fb4cc,-0.32,1.1,-0.17,g,0.4);
+    /* wrench */
+    var wr3=cyl(0.022,0.022,0.32,0xd8dee8,-0.08,0.9,-0.17,g,0.35,8);
+    wr3.rotation.z=-0.12;
+    var wrHead=mesh(torusGeo(0.055,0.022),M(0xd8dee8,0.35),-0.06,1.08,-0.17,g);
+    wrHead.castShadow=false;
+    /* screwdriver */
+    cyl(0.035,0.04,0.16,0xe84a4a,0.14,1.02,-0.17,g,0.6,10);
+    cyl(0.014,0.014,0.2,0xd8dee8,0.14,0.84,-0.17,g,0.35,6);
+    /* saw */
+    var saw=cone(0.16,0.42,0xc8d2e2,0.34,0.92,-0.17,g,0.4,4);
+    saw.rotation.z=Math.PI/2+0.25; saw.scale.z=0.18;
+    box(0.1,0.14,0.05,0x8a5a33,0.44,1.06,-0.17,g,0.9);
+    /* lamp */
+    var lampArm=cyl(0.022,0.022,0.5,0x5b6b80,-0.42,0.88,0.18,g,0.5,8);
+    lampArm.rotation.z=0.55;
+    var shade=cone(0.13,0.18,0x3d6b4f,-0.3,1.12,0.18,g,0.55,14);
+    shade.rotation.z=0.5;
+    sph(0.05,ME(0xffe9a0,0xffc95e,1.8,0.3),-0.27,1.06,0.18,g).castShadow=false;
+    parts.glow=glowSprite(0xffe9a0,0.8,0.4);
+    parts.glow.position.set(-0.27,1.06,0.18); g.add(parts.glow);
+    /* toolbox on the bench */
+    box(0.34,0.18,0.2,0xc92e4d,0.26,0.75,0.22,g,0.6);
+    var tbHandle=mesh(torusGeo(0.11,0.022),M(0x8a1e36,0.6),0.26,0.86,0.22,g);
+    tbHandle.rotation.y=0;
+    box(0.36,0.04,0.22,0xe84a6e,0.26,0.85,0.22,g,0.6);
+    /* mug + small parts */
+    cyl(0.05,0.045,0.1,0x4a90c2,-0.34,0.71,0.3,g,0.55,12);
+    sph(0.04,0xffc95e,0.02,0.69,0.3,g,0.45);
+    sph(0.035,0x9fb4cc,0.1,0.69,0.26,g,0.4);
+    if(t.path==="A"){
+      var blueprint=box(0.44,0.02,0.3,0x4a7ab8,-0.08,0.67,0.28,g,0.7);
+      blueprint.rotation.y=0.25;
+      box(0.36,0.025,0.05,0xd8ecff,-0.08,0.69,0.28,g,0.6).rotation.y=0.25;
+      sph(0.06,ME(0xffc95e,0xe8a83e,1.0,0.3),0.42,1.32,-0.2,g).castShadow=false;
+      cyl(0.03,0.03,0.3,0xc9a24d,0.42,1.14,-0.2,g,0.4,8);
+    }
+    if(t.path==="B"){
+      box(0.3,0.3,0.04,0xffffff,0.34,1.18,-0.18,g,0.7);
+      box(0.08,0.22,0.05,0xe84a4a,0.34,1.18,-0.16,g,0.6);
+      box(0.22,0.08,0.05,0xe84a4a,0.34,1.18,-0.16,g,0.6);
+      box(0.34,0.24,0.05,0x2c2c38,-0.28,0.8,0.36,g,0.5);
+      box(0.28,0.17,0.055,ME(0x8fe3c0,0x4aa87e,1.1,0.3),-0.28,0.8,0.37,g).castShadow=false;
+      var arm1=cyl(0.03,0.03,0.44,0x9fb4cc,0.44,0.86,-0.05,g,0.4,8);
+      arm1.rotation.z=-0.6;
+      var arm2=cyl(0.025,0.025,0.36,0x7ad0ff,0.34,1.08,0.05,g,0.4,8);
+      arm2.rotation.z=0.9; arm2.rotation.x=0.4;
+      cone(0.045,0.14,0xd8dee8,0.22,0.96,0.14,g,0.35,8).rotation.z=2.4;
+      cone(0.045,0.14,0xd8dee8,0.28,0.92,0.2,g,0.35,8).rotation.z=2.0;
+    }
+    parts.gauge=box(0.5,0.06,0.05,ME(0x8fe3c0,0x4aa87e,0.9,0.4),0,0.14,0.4,g);
+    parts.gauge.castShadow=false;
+  }else if(t.type==="saltbarrel"){
+    /* wooden barrel overflowing with white salt, scoop, SALT label.
+       Brine (A) = blue brine surface + drips; Spreader (B) = hopper,
+       chute, wheels, rock-salt chunks. */
+    cyl(0.35,0.3,0.72,0xa86a3e,0,0.4,0,g,0.9,20);
+    for(var sti=0;sti<8;sti++){
+      var sta=sti/8*Math.PI*2;
+      var stave=box(0.05,0.7,0.03,0x7a4a2c,
+        Math.sin(sta)*0.335,0.4,Math.cos(sta)*0.335,g,0.9);
+      stave.rotation.y=sta;
+    }
+    [0.16,0.42,0.68].forEach(function(hy){
+      var hoop=mesh(torusGeo(0.345-(0.68-hy)*0.04,0.028),M(0x5b6b80,0.45),0,hy,0,g);
+      hoop.rotation.x=Math.PI/2; hoop.castShadow=false;
+    });
+    ell(0.34,0.17,0.34,t.path==="A"?0xbfe6ff:0xffffff,0,0.8,0,g,0.95);
+    ell(0.22,0.12,0.22,0xffffff,-0.08,0.9,0.05,g,0.95);
+    [[0.18,0.88,0.12],[-0.2,0.86,-0.1],[0.05,0.95,-0.16]].forEach(function(pp){
+      sph(0.06,0xffffff,pp[0],pp[1],pp[2],g,0.9);
+    });
+    /* scoop */
+    var scoopHandle=cyl(0.025,0.025,0.42,0xc9a24d,0.3,0.98,0.14,g,0.7,8);
+    scoopHandle.rotation.z=-0.8;
+    var scoopCup=cyl(0.09,0.06,0.1,0xe8b84d,0.16,0.88,0.14,g,0.45,12);
+    scoopCup.rotation.z=0.5;
+    sph(0.055,0xffffff,0.16,0.94,0.14,g,0.9);
+    /* SALT label */
+    box(0.46,0.22,0.03,0xfff6e0,0,0.42,0.345,g,0.85);
+    var saltLabel=textSprite("SALT","#5a4632",0.5);
+    saltLabel.position.set(0,0.42,0.42); g.add(saltLabel);
+    ell(0.3,0.03,0.18,0xffffff,0.1,0.06,0.46,g,0.95).castShadow=false;
+    sph(0.045,0xffffff,-0.3,0.08,0.4,g,0.9);
+    sph(0.04,0xeef6ff,0.42,0.07,0.34,g,0.9);
+    if(t.path==="A"){
+      ell(0.3,0.06,0.3,ME(0x8fd0ff,0x4a90c2,0.7,0.25),0,0.86,0,g).castShadow=false;
+      [-0.16,0.02,0.18].forEach(function(off,i){
+        var drip=cyl(0.028,0.04,0.3+i*0.08,0x8fd0ff,off,0.62-i*0.04,0.34,g,0.3,8);
+        drip.castShadow=false;
+        sph(0.04,0xbfe6ff,off,0.45-i*0.08,0.35,g,0.3).castShadow=false;
+      });
+      var pipe=cyl(0.05,0.05,0.5,0x5b8ab8,-0.42,0.55,0,g,0.45,10);
+      pipe.rotation.z=0.25;
+      parts.glow=glowSprite(0x8fd0ff,0.9,0.4);
+      parts.glow.position.set(0,0.92,0.1); g.add(parts.glow);
+    }
+    if(t.path==="B"){
+      var hopper2=cone(0.3,0.36,0x8a94a4,0,1.08,0,g,0.5,16);
+      hopper2.rotation.x=Math.PI;
+      ell(0.24,0.09,0.24,0xffffff,0,1.24,0,g,0.95);
+      var chute=box(0.2,0.06,0.44,0x6e7a8c,0,0.32,0.5,g,0.5);
+      chute.rotation.x=0.45;
+      [-0.4,0.4].forEach(function(off){
+        var wheel3=cyl(0.16,0.16,0.07,0x2c2c38,off,0.16,0.18,g,0.8,16);
+        wheel3.rotation.z=Math.PI/2;
+        sph(0.05,0xc9a24d,off,0.16,0.18,g,0.45);
+      });
+      [[-0.24,0.5],[0.26,0.56],[0.05,0.62]].forEach(function(pp){
+        sph(0.055,0xffffff,pp[0],0.08,pp[1],g,0.9);
+      });
+    }
+    parts.gauge=box(0.5,0.06,0.05,ME(0xffffff,0xd8e2f2,0.9,0.4),0,0.14,0.4,g);
+    parts.gauge.castShadow=false;
   }
   /* footprint outline: reads through critter piles so towers stay
      findable/selectable in late Endless */
@@ -14780,6 +15642,8 @@ function buildEnemyMesh(e){
   parts.wetIcon.position.set(-0.34,0.95,0); parts.wetIcon.visible=false; g.add(parts.wetIcon);
   parts.burnIcon=textSprite("🔥","#ffb84d",0.5);
   parts.burnIcon.position.set(0.34,0.95,0); parts.burnIcon.visible=false; g.add(parts.burnIcon);
+  parts.saltIcon=textSprite("🧂","#ffffff",0.5);
+  parts.saltIcon.position.set(0,1.28,0); parts.saltIcon.visible=false; g.add(parts.saltIcon);
   /* hp bar (billboarded in sync) */
   var hp=new THREE.Group(); hp.position.y=isBoss(e)?1.65:0.95; g.add(hp); parts.hp=hp;
   var hpW=isBoss(e)?1.15:0.62;
@@ -15472,6 +16336,20 @@ function syncTowers(dt){
       if(S.selectedTower===t) syncAura(t,0xffb84d,0.08);
       else if(p.aura) p.aura.visible=false;
     }
+    if(isSupportTowerType(t.type)){
+      var supColor=t.type==="doghouse"?0xff8fab:t.type==="extensioncord"?0xff9d45
+        :t.type==="toolbench"?0x8fe3c0:0xeef6ff;
+      syncAura(t,supColor,S.selectedTower===t?0.14:0.045);
+      if(p.reel) p.reel.rotation.z+=dt*(t.active?0.7:0.15);
+      if(p.glow) p.glow.material.opacity=t.disabled>0?0.05
+        :0.32+Math.sin(S.time*5+t.c)*0.08+(t.flash>0?0.35:0);
+      if(p.gauge){
+        var supF=Math.min(1,(t.supBuffedCount||0)/
+          (t.type==="extensioncord"?supportStats(t).links:4));
+        p.gauge.scale.x=Math.max(0.02,0.5*supF);
+        p.gauge.position.x=-0.25+0.25*supF;
+      }
+    }
     if(t.type==="flypaper"){
       var wearMax=[16,26,40][t.lvl-1], wearF=Math.max(0,Math.min(1,t.wear/wearMax));
       if(p.paperMat) p.paperMat.opacity=0.45+wearF*0.55;
@@ -15501,7 +16379,86 @@ function syncTowers(dt){
       if(ref) ref.mesh=null;
     }
   }
+  syncSupportVisuals();
 }
+/* v1.18.0 support visuals: orange Extension Cord links (capped at 24)
+   and floating support badges over buffed towers (capped at 48), so
+   buffs read by icon + line, never by color alone. Pooled. */
+var supportLinkGroup=null, supportBadgeGroup=null, supportBadgeTex={};
+function supportBadgeTexture(type){
+  if(!supportBadgeTex[type])
+    supportBadgeTex[type]=canvasTex(96,96,function(g){
+      g.font="62px system-ui"; g.textAlign="center"; g.textBaseline="middle";
+      g.strokeStyle="rgba(20,10,36,0.9)"; g.lineWidth=8;
+      g.strokeText(SUPPORT_ICON[type],48,52);
+      g.fillText(SUPPORT_ICON[type],48,52);
+    });
+  return supportBadgeTex[type];
+}
+function syncSupportVisuals(){
+  if(!scene||!S||!S.towers) return;
+  if(!supportLinkGroup||supportLinkGroup.parent!==scene){
+    supportLinkGroup=new THREE.Group(); scene.add(supportLinkGroup);
+  }
+  if(!supportBadgeGroup||supportBadgeGroup.parent!==scene){
+    supportBadgeGroup=new THREE.Group(); scene.add(supportBadgeGroup);
+  }
+  var links=[];
+  S.towers.forEach(function(src){
+    if(src.type!=="extensioncord"||src.disabled>0) return;
+    (src.supLinked||[]).forEach(function(rec){
+      if(S.towers.indexOf(rec)>=0) links.push([src,rec]);
+    });
+  });
+  links=links.slice(0,24);
+  while(supportLinkGroup.children.length<links.length){
+    var cord=new THREE.Mesh(cylGeo(0.028,0.028,8),
+      new THREE.MeshBasicMaterial({color:0xff7a2e,transparent:true,
+        opacity:0.92,depthWrite:false}));
+    cord.castShadow=false; cord.renderOrder=4;
+    supportLinkGroup.add(cord);
+  }
+  var up=new THREE.Vector3(0,1,0);
+  supportLinkGroup.children.forEach(function(cord,i){
+    if(i>=links.length){ cord.visible=false; return; }
+    var src=links[i][0], rec=links[i][1], a=supportAnchor(rec);
+    var from=new THREE.Vector3(wx(src.x),0.55,wz(src.y));
+    var to=new THREE.Vector3(wx(a.x),0.72,wz(a.y));
+    var dir=to.clone().sub(from), len=Math.max(0.05,dir.length());
+    cord.visible=true;
+    cord.position.copy(from).add(to).multiplyScalar(0.5);
+    cord.scale.set(1,len,1);
+    cord.quaternion.setFromUnitVectors(up,dir.normalize());
+  });
+  var badges=[];
+  S.towers.forEach(function(rec){
+    if(!rec.supSources||!rec.supSources.length) return;
+    var types=[];
+    rec.supSources.forEach(function(src){
+      if(types.indexOf(src.type)<0) types.push(src.type);
+    });
+    types.slice(0,3).forEach(function(type,i){
+      badges.push({rec:rec,type:type,i:i,n:Math.min(3,types.length)});
+    });
+  });
+  badges=badges.slice(0,48);
+  while(supportBadgeGroup.children.length<badges.length){
+    var badge=new THREE.Sprite(new THREE.SpriteMaterial({
+      transparent:true,depthWrite:false}));
+    badge.scale.set(0.36,0.36,1); badge.renderOrder=9;
+    supportBadgeGroup.add(badge);
+  }
+  supportBadgeGroup.children.forEach(function(badge,i){
+    if(i>=badges.length){ badge.visible=false; return; }
+    var b=badges[i], a=supportAnchor(b.rec);
+    badge.visible=true;
+    badge.material.map=supportBadgeTexture(b.type);
+    badge.material.needsUpdate=true;
+    badge.position.set(wx(a.x)+(b.i-(b.n-1)/2)*0.3,
+      1.66+Math.sin(S.time*3.2+b.rec.c+b.i)*0.04,wz(a.y));
+  });
+}
+
 function syncAura(t,color,opacity){
   var p=t.mesh.userData.parts;
   if(!p.aura){
@@ -15510,6 +16467,8 @@ function syncAura(t,color,opacity){
     p.aura.rotation.x=-Math.PI/2; p.aura.renderOrder=2;
     scene.add(p.aura);
   }
+  p.aura.material.color.setHex(color);
+  p.aura.material.opacity=opacity;
   p.aura.position.set(wx((t.type==="iris"||t.type==="roomba")?t.dx:t.x),0.14,wz((t.type==="iris"||t.type==="roomba")?t.dy:t.y));
   var r=tRange(t); p.aura.scale.set(r,r,1);
   p.aura.visible=t.disabled<=0;
@@ -15922,6 +16881,8 @@ function syncEnemies(dt){
       if(p.wetIcon.visible) p.wetIcon.position.y=0.95+Math.sin(S.time*6+e.wob)*0.05; }
     if(p.burnIcon){ p.burnIcon.visible=e.burn>0&&!e.dead;
       if(p.burnIcon.visible) p.burnIcon.position.y=0.95+Math.sin(S.time*11+e.wob)*0.06; }
+    if(p.saltIcon){ p.saltIcon.visible=e.saltStatus>0&&!e.dead;
+      if(p.saltIcon.visible) p.saltIcon.position.y=1.28+Math.sin(S.time*7+e.wob)*0.05; }
     if(p.mark){ p.mark.visible=e.marked>0;
       p.mark.position.y=(isBoss(e)?1.35:0.95)+Math.sin(S.time*5+e.wob)*0.05; }
     if(p.plus) p.plus.visible=e.healFx>0;
@@ -16299,6 +17260,7 @@ function clearGhost(){
   if(ghostMesh) disposeGroup(ghostMesh);
   ghostExtras.forEach(function(x){ disposeGroup(x); });
   ghostMesh=null; ghostExtras=[]; ghostType=null;
+  supportLinkGroup=null; supportBadgeGroup=null; supportBadgeTex={};
 }
 function syncGhost(show,valid){
   if(!show){
@@ -20052,6 +21014,11 @@ packageKinds:PACKAGE_KINDS,rollPackage:rollPackageKind,gameRand:gameRand,
 shopOrder:shopDisplayOrder,teslaDischarge:teslaDischarge,addZone:addZone,
 henCountFor:henCountFor,coopBuffFor:coopBuffFor,activeHenCount:activeHenCount,
 isInsect:isInsect,citronellaSlowFor:citronellaSlowFor,citronellaProtectFor:citronellaProtectFor,
+supportTypes:SUPPORT_TYPES,supportStats:supportStats,supportCaps:SUPPORT_CAPS,
+computeSupportBuffs:computeSupportBuffs,supportEligible:supportEligible,
+supportAnchor:supportAnchor,supportSummary:supportSummaryText,
+supportRecipient:supportRecipientText,applySaltedStatus:applySaltedStatus,
+disableTower:disableTower,updateSupportTower:updateSupportTower,
 tennisBalls:function(){return S.tennisBalls||[];},
 cats:SHOP_CATS,catOf:catOf,shopCat:function(){return shopCat;},setShopCat:setShopCat,
 runSave:loadRunSave,autosaveRun:autosaveRun,clearRunSave:clearRunSave,
