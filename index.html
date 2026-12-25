@@ -164,8 +164,10 @@
   .hint b{color:var(--gold);}
   .dockRow{display:flex;gap:6px;align-items:stretch;}
   .abilities{display:flex;gap:6px;flex:0 0 auto;}
-  .ability{position:relative;overflow:hidden;width:64px;min-height:56px;padding:6px 3px;font-size:12.5px;
-    line-height:1.15;border-radius:13px;background:linear-gradient(180deg,rgba(72,50,108,.96),rgba(44,30,69,.96));}
+  .ability{position:relative;overflow:hidden;width:66px;min-height:56px;padding:5px 2px;font-size:11.5px;
+    line-height:1.15;white-space:nowrap;word-break:normal;hyphens:none;
+    border-radius:13px;background:linear-gradient(180deg,rgba(72,50,108,.96),rgba(44,30,69,.96));}
+  .ability .abIcon{display:block;font-size:14px;line-height:1.1;}
   .ability small{display:block;position:relative;z-index:1;font-size:9.5px;color:var(--dim);font-weight:600;margin-top:2px;}
   .ability .cd{position:absolute;inset:auto 0 0 0;height:0%;background:rgba(10,5,22,.62);pointer-events:none;}
   /* cooldown paused between waves: dashed frame + striped overlay */
@@ -184,14 +186,14 @@
     to{box-shadow:0 6px 18px rgba(0,0,0,.45),0 0 16px rgba(143,208,255,.75);}}
   @media (prefers-reduced-motion: reduce){ #surgeChip.show{animation:none;} }
   #startBtn{
-    flex:1 1 auto;min-width:104px;min-height:56px;border-radius:15px;
+    flex:1 1 auto;min-width:92px;min-height:56px;border-radius:15px;
     background:linear-gradient(180deg,#ffb84d,#f28c28);color:#3a1e05;border-color:#ffd28a;
     font-size:16.5px;font-weight:800;box-shadow:0 6px 18px rgba(242,140,40,.4);line-height:1.15;
   }
   #startBtn:disabled{background:linear-gradient(180deg,rgba(72,50,108,.96),rgba(44,30,69,.96));
     color:var(--dim);border-color:var(--line);box-shadow:none;opacity:.92;font-size:14px;}
   .dockBtns{display:flex;flex-direction:column;gap:5px;flex:0 0 auto;}
-  .dockBtns button{min-height:26px;min-width:52px;padding:2px 8px;font-size:12.5px;border-radius:10px;flex:1;}
+  .dockBtns button{min-height:26px;min-width:48px;padding:2px 8px;font-size:12.5px;border-radius:10px;flex:1;}
   #autoBtn.on{border-color:var(--gold);color:var(--gold);}
 
   /* ============ tower shop rail ============ */
@@ -201,19 +203,25 @@
     scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;}
   .towers::-webkit-scrollbar{display:none;}
   .tower{
-    flex:0 0 74px;scroll-snap-align:start;
-    display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 3px 5px;
-    min-height:96px;border-radius:14px;position:relative;
+    flex:0 0 88px;scroll-snap-align:start;
+    display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 4px 6px;
+    min-height:118px;border-radius:14px;position:relative;
     background:linear-gradient(180deg,rgba(58,40,88,.96),rgba(44,30,69,.96));
     box-shadow:0 4px 12px rgba(0,0,0,.35);
   }
   .tower svg{width:34px;height:34px;flex:0 0 auto;}
   .tower .name{font-size:10.5px;font-weight:800;line-height:1.12;text-align:center;
-    min-height:23px;display:flex;align-items:center;}
-  .tower .cost{font-size:12.5px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1;}
-  .tower .role{font-size:9px;font-weight:800;line-height:1.15;text-align:center;color:#ffd0dd;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;}
-  .tower.super{min-height:102px;}
+    min-height:24px;display:flex;align-items:center;justify-content:center;
+    word-break:normal;overflow-wrap:normal;hyphens:none;text-wrap:balance;}
+  .tower .cost{font-size:12.5px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums;line-height:1.1;
+    margin-top:auto;white-space:nowrap;}
+  /* v1.18.1: every card carries a short descriptor under its name; it
+     wraps at word boundaries (never mid-word, never ellipsized) into a
+     reserved two-line slot so names/descriptors/costs align in the rail */
+  .tower .role{font-size:9px;font-weight:800;line-height:1.18;text-align:center;color:#ffd0dd;
+    min-height:22px;display:flex;align-items:center;justify-content:center;
+    max-width:100%;word-break:normal;overflow-wrap:normal;hyphens:none;text-wrap:balance;}
+  .tower.super{min-height:118px;}
   .tower.onBoard{border-color:#8fe3c0;box-shadow:0 0 0 1.5px rgba(143,227,192,.75),0 6px 18px rgba(0,0,0,.45);}
   .tower .cost::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;
     background:radial-gradient(circle at 35% 35%,#fff3b0,#ffc95e 60%,#e89b2e);margin-right:4px;vertical-align:-1px;}
@@ -233,11 +241,11 @@
   .shopTabs{display:flex;gap:5px;overflow-x:auto;overflow-y:hidden;padding:1px 1px 5px;
     scrollbar-width:none;-webkit-overflow-scrolling:touch;}
   .shopTabs::-webkit-scrollbar{display:none;}
-  .shopTab{flex:1 1 0;min-width:0;min-height:34px;padding:4px 2px;border-radius:999px;font-size:12px;
+  .shopTab{flex:1 1 0;min-width:0;min-height:34px;padding:4px 1px;border-radius:999px;font-size:11.5px;
     font-weight:800;color:var(--dim);background:rgba(44,30,69,.82);white-space:nowrap;}
   .shopTab.on{color:#3a2408;background:linear-gradient(180deg,#ffd97a,#f5a03a);
     border-color:#ffe3a0;box-shadow:0 3px 10px rgba(242,140,40,.35);}
-  .shopTab .tabN{opacity:.65;font-weight:700;font-size:11px;margin-left:3px;}
+  .shopTab .tabN{opacity:.65;font-weight:700;font-size:10.5px;margin-left:2px;}
   .tower.catHidden{display:none !important;}
   /* tappable incoming-wave preview + critter detail panel (v1.12.0) */
   .preview{cursor:pointer;}
@@ -548,11 +556,11 @@
     .shopHead small{font-family:inherit;font-size:10.5px;color:var(--dim);font-weight:700;
       letter-spacing:.08em;text-transform:uppercase;}
     .shopTabs{flex-wrap:wrap;overflow:visible;padding-bottom:7px;}
-    .shopTab{flex:1 1 30%;padding:4px 4px;font-size:12px;}
+    .shopTab{flex:1 1 42%;padding:4px 4px;font-size:12px;}
     .towers{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:7px;
       overflow-y:auto;overflow-x:hidden;align-content:start;padding:2px 1px 6px;scroll-snap-type:none;}
-    .tower{flex:none;min-height:104px;width:auto;}
-    .tower.super{min-height:112px;}
+    .tower{flex:none;min-height:118px;width:auto;}
+    .tower.super{min-height:118px;}
     .lights{right:232px;}
     .info{left:10px;right:calc(var(--rail-w) + 10px);width:auto;}
     .infoSheet{left:10px;right:calc(var(--rail-w) + 10px);width:auto;}
@@ -567,8 +575,8 @@
     .hint{display:none;}
     .preview{min-height:22px;}
     .ability,#startBtn{min-height:48px;}
-    .tower{min-height:82px;}
-    .tower svg{width:28px;height:28px;}
+    .tower{min-height:108px;}
+    .tower svg{width:30px;height:30px;}
     .lights{height:20px;}
   }
   @media (max-width: 600px){
@@ -592,9 +600,9 @@
     .topBtn{width:37px;height:37px;}
     #menuBtn{padding:0 9px;}
     #menuBtn .diffName{display:none;}
-    .ability{width:58px;font-size:11.5px;}
-    #startBtn{font-size:15px;min-width:92px;}
-    .dockBtns button{min-width:46px;}
+    .ability{width:60px;font-size:10.5px;}
+    #startBtn{font-size:15px;min-width:80px;}
+    .dockBtns button{min-width:44px;}
   }
   /* ============ perks / mutators / draft / report ============ */
   /* Buffs tab: perks/mutators/night-event live behind one small edge tab
@@ -953,9 +961,9 @@
     <div class="hint" id="hint"></div>
     <div class="dockRow">
       <div class="abilities">
-        <button class="ability ready" id="abBlast" title="Porch Light Blast — instantly kills every non-boss critter on the map; bosses take 25% of their max health (and survive)">☀ Blast<small data-base="kill non-boss">kill non-boss</small><span class="cd"></span></button>
-        <button class="ability ready" id="abSurge" title="Sprinkler Surge — knock every critter back and every tower attacks twice as fast for 10 seconds">≋ Surge<small data-base="2× speed 10s">2× speed 10s</small><span class="cd"></span></button>
-        <button class="ability ready" id="abRush" title="Lemonade Rush — +35 lemonade now (no knockback)">◍ Lemonade<small data-base="+35 now">+35 now</small><span class="cd"></span></button>
+        <button class="ability ready" id="abBlast" title="Porch Light Blast — instantly kills every non-boss critter on the map; bosses take 25% of their max health (and survive)"><span class="abIcon">☀</span>Blast<small data-base="kill non-boss">kill non-boss</small><span class="cd"></span></button>
+        <button class="ability ready" id="abSurge" title="Sprinkler Surge — knock every critter back and every tower attacks twice as fast for 10 seconds"><span class="abIcon">≋</span>Surge<small data-base="2× speed 10s">2× speed 10s</small><span class="cd"></span></button>
+        <button class="ability ready" id="abRush" title="Lemonade Rush — +35 lemonade now (no knockback)"><span class="abIcon">◍</span>Lemonade<small data-base="+35 now">+35 now</small><span class="cd"></span></button>
       </div>
       <button id="startBtn">Start wave 1</button>
       <div class="dockBtns">
@@ -1111,6 +1119,7 @@
           <li>More towers: <b>Rat Trap</b> (v1.10.0) is the boss-stopper — cheese-baited, it <b>SNAPS</b> on the biggest critter in reach for <b>+50% damage against bosses</b> and <b>holds it in place</b> (bosses 3 seconds) while everything else pours it on, then re-arms; bosses shrug off repeat holds, and fliers sail right over it. <b>Bubble Machine</b> traps light critters in bubbles, <b>Patio Heater</b> (v1.9.0) auto-aims a cone of propane heat: light critters get <b>blown backward</b> by the hot blast, everything in the cone <b>catches burning</b> (and keeps burning a bit after it escapes), and moths and other low fliers roast fastest — heavy critters and bosses resist the push but still burn, <b>String Light Turret</b> rapid-fires light and sees pale moths, <b>Mothball Launcher</b> lobs mothballs whose fumes strip armor, <b>Tiki Torch</b> burns and spreads fire, <b>Speaker</b> stuns with bass, <b>Hose Cannon</b> soaks critters for +50% electric damage, <b>Scarecrow</b> frightens critters backward, <b>Vacuum</b> sucks light critters back, and <b>Moon Lamp</b> buffs nearby towers and reveals pale moths.</li>
           <li>Newer arrivals: zigzagging <b>silverfish</b>, <b>cockroaches</b> that revive once unless finished with salt (including Salt Sniper slugs or while 🧂 Salted), fire, or fireworks, hopping <b>fleas</b> ground towers can't target mid-hop, <b>ticks</b> that latch onto a tower and disable it until killed, drilling armored <b>carpenter bees</b> (anti-air!), burst-charging <b>hornets</b>, a <b>black widow</b> whose web slows nearby towers' fire rate, a knockback-immune <b>tarantula</b> tank, a lemonade-stealing <b>crow</b> (shoot it down on the way out to recover the loot), burrowing <b>gophers</b>, the feinting <b>Fox</b> boss, and — in Endless — the howling <b>Coyote</b>, whose howl speeds up everything behind it. Your active perks, mutators, support-tower buffs, and night-event effect live in the <b>Buffs tab</b> on the left edge, so they never cover the board.</li>
           <li><b>Late-Endless bosses (v1.5.0):</b> from Endless wave 25 the new royals creep into the boss rotation, and from <b>wave 100</b> they own it (two at once past Endless 75): the flying <b>Queen Bee</b> (spawns escorts, <b>bursts into a bee swarm where she dies</b>), <b>Widow Matriarch</b> (webs many towers, spiderlings on death), <b>Tarantula King</b> (sheds armor plates, faster each phase), <b>Ant Queen</b> (lays ant trails), <b>Termite King</b> (gnaws towers), <b>Scorpion</b> (stings Biscuit/your towers; salt &amp; mothball fumes strip him), <b>Rattlesnake</b> (rattles, then strikes), <b>Bobcat</b> (short leap over kill zones, long vulnerable stalk), <b>Wild Boar</b> (charges, enrages under 30%), and the <b>Beaver</b> (builds a projectile-absorbing stick dam; vulnerable while building). Bestiary has the counters.</li>
+          <li><b>v1.18.1 — a little description on every tower card.</b> All <b>44 towers</b> now show a short descriptor under their name in the shop — 🍋 Wave income, 🏮 Slow + reveal, 🪤 Boss root, 🎯 Whole-map shot, and so on — in every tab (All · Damage · Control · Support · Rare), including a Rare that's already on board. Cards are a touch wider and uniform so names, descriptors, and prices line up while you scroll, and the shop tabs and ability buttons fit cleanly on phone and desktop. Crowded late waves also <b>ease visual effects automatically</b> (fewer particles and glow sprites, gentler render resolution and shadows on packed boards, restoring as the porch thins) to help phones stay cooler — visual only, no gameplay, price, or balance changes, and old saves and duel codes still open.</li>
           <li><b>v1.18.0 — four new Support towers! 🐾🔌🛠️🧂</b> The roster grows to <b>44 towers</b> (Support 4 → <b>8</b>, nine Rares): 🐾 <b>Dog House</b> (850) buffs Biscuit, Wiener Dog, Chicken Coop hens, and the Giant Rooster; 🔌 <b>Extension Cord</b> (750) links electric towers for range, chain jumps, and charge; 🛠️ <b>Tool Bench</b> (800) speeds veterancy XP and recovery from disables, webs, and ticks; 🧂 <b>Salt Barrel</b> (650) stocks Salt Gatling, Salt Sniper, and Package Cannon Salt Bursts, and buffed salt leaves critters <b>🧂 Salted</b>. Repeat supports diminish (100% / 35% / 15% / 5%…) with hard caps, so buff-stacking helps without becoming mandatory. Four new neighbor synergies: 🏠 Home Sweet Home, 🔋 Fully Charged, 🛠️ Handy Helper, 🧂 Salt Reserve. Everything works in Daily Challenge, autosave/Continue, and VS Duel — old saves and old duel codes still open.</li>
           <li><b>v1.17.0 — five new normal towers + the Giant Rooster! 🐓</b> The roster grows to <b>40 towers</b> (nine Rares): 🪰 <b>Fly Swatter</b> (180) slaps fliers silly, every fifth slap wide; 🕯️ <b>Citronella Candle</b> (300) slows insects and keeps ticks off nearby towers; 🍂 <b>Leaf Blower</b> (700) is an aimable cone that shoves critters back through flying debris; 🎾 <b>Tennis Ball Machine</b> (650) rapid-fires ricocheting tennis balls; 🐔 <b>Chicken Coop</b> (800) sends its hens out to peck, then they go back inside to rest — more chickens at higher levels (2 / 3 / 4, then 7 or 5 at Tier-4). And the new Rare, 🐓 <b>Giant Rooster</b> (2,800): place his perch and he <b>roams the track near it</b>, chasing and pecking critters in his territory and crowing shockwaves, while nearby coops get braver hens. Four new neighbor synergies: 🕯️ Campfire Citronella, 🍂 Leaf Storm, 🎾 Fetch Frenzy, 🐓 Backyard Flock. Everything works in Daily Challenge, autosave/Continue, and VS Duel — old saves and old duel codes still open.</li>
           <li><b>v1.16.0 — five new Rares! 🎉</b> The Rare tab grows from three to <b>eight</b> (34 towers in all): 🍋 <b>Lemon Tree</b> — a regular potted lemon tree that harvests lemonade at wave clear and boosts neighboring stands, and turns <b>fully golden</b> at Tier-4; 📦 <b>Package Cannon</b> — lobs labeled mystery packages (🧂 salt, 🎆 fireworks, 🕸️ sticky tape, 🍋 lemonade, ⭐ golden); ⚡ <b>Tesla Coil</b> — builds charge and unleashes chain lightning that jumps farther through 💧 Wet critters; ⛲ <b>Grand Fountain</b> — arcs water jets, soaks critters Wet, and floods the path; 🔥 <b>BBQ Grill</b> — lid flips open to launch flaming coals that ignite 🔥 Burning and leave ember patches. 💧 Wet + 🔥 Burning now meet in a <b>💨 steam pop</b> (bonus damage, both statuses clear). All five work everywhere the old Rares do — one copy each, levels 1–3, two Tier-4 paths, Daily Challenge, autosave/Continue, and VS Duel (old saves and old duel codes still open).</li>
@@ -1160,7 +1169,7 @@
           <li>On the attacking side, watch for <b>rat packs</b>, darting <b>mice</b>, zigzag <b>squirrels</b>, tower-disabling <b>skunk</b> spray, <b>bats</b> that only anti-air towers hit well, and burrowing <b>moles</b>.</li>
           <li>On two-entrance maps, <b>wave 31 opens the second entrance</b> (bottom-left): some critters enter there, wind through the bottom half, and merge into the main path in the middle. Both entrances are <b>the same distance from the goal</b> — neither is a shortcut. Cover both doors. On the Basement, Roof, Attic, and Fountain Garden, wave 31 is a <b>surge</b> through the single entrance instead.</li>
           <li><b>Seven maps:</b> the <b>Front Porch</b> and <b>Back Deck at Dusk</b> (rug loops around a pond you can't build in) and the <b>Front Yard</b> (stepping stones across the lawn to the front door) each have <b>two entrances</b>, both exactly 31 tiles from the goal — no shortcuts — with the second opening on wave 31. The <b>Basement</b> (everything funnels up the floor drain to the pantry) and <b>The Roof</b> (one eave corner, then across the shingles to the chimney) have <b>one entrance</b> and a longer 39-tile route, and <b>The Attic</b> spirals a full <b>50 tiles</b> from the floor hatch around the rafters to the snack trunk at the center — towers there can cover several passes of the spiral, so attic critters run tougher. On wave 31 the single-entrance maps get a surge instead of a second gate. And <b>The Fountain Garden XL</b> is the long one: 15×40 estate grounds, one iron-gate entrance, a 131-tile winding drive to the front door, pinch-zoom and drag-to-scroll.</li>
-          <li><b>Shop tabs:</b> the 44 towers are sorted into <b>All · Damage · Control · Support · Rare</b> tabs above the shop rail — Damage is your hitters, Control slows/stuns/holds, Support is the Lemonade Stand, Wind Chime, Moon Lamp, Citronella Candle, Dog House, Extension Cord, Tool Bench, and Salt Barrel, and Rare holds all <b>nine Rares</b> (Biscuit, Gnome Exterminator, Porch Roomba, Lemon Tree, Package Cannon, Tesla Coil, Grand Fountain, BBQ Grill, Giant Rooster) with role labels, cheapest first — <b>only one of each Rare on the porch at a time</b> (sell it to free the slot; its card shows “On board”). The tab you pick stays picked while you build, even mid-wave.</li>
+          <li><b>Shop tabs:</b> the 44 towers are sorted into <b>All · Damage · Control · Support · Rare</b> tabs above the shop rail — Damage is your hitters, Control slows/stuns/holds, Support is the Lemonade Stand, Wind Chime, Moon Lamp, Citronella Candle, Dog House, Extension Cord, Tool Bench, and Salt Barrel, and Rare holds all <b>nine Rares</b> (Biscuit, Gnome Exterminator, Porch Roomba, Lemon Tree, Package Cannon, Tesla Coil, Grand Fountain, BBQ Grill, Giant Rooster), cheapest first. <b>Every card shows a short descriptor under the tower's name</b> (v1.18.1) — its main job at a glance — <b>only one of each Rare on the porch at a time</b> (sell it to free the slot; its card shows “On board”). The tab you pick stays picked while you build, even mid-wave.</li>
           <li><b>Neighbor synergies (v1.12.0):</b> some towers buff each other when placed on <b>neighboring tiles</b> (diagonals count; Biscuit counts from her bed tile). A ♥ floats between bonded neighbors and the <b>Buffs tab</b> lists every active bond. Each bond counts once per tower, different bonds stack, and the ⓘ sheet for any tower names its partners. The twenty-three bonds: 🐾 <b>Pack Pals</b> (Wiener Dog + Biscuit: both +20% damage, wiener runs 25% faster, Biscuit's bark/slam recharge 15% faster) · 🧊 <b>Ice Water</b> (Sprinkler + Cooler: sprinkler +25% damage, cooler pulses 25% faster) · 🔥 <b>Fire Starters</b> (Tiki Torch + Patio Heater: both +25% damage) · 🎵 <b>Lemonade Tunes</b> (Lemonade Stand + Speaker: stand pays +50%, speaker +20% range) · 🪤 <b>Pest Control Duo</b> (Gnome Exterminator + Rat Trap: both +20% damage, trap re-arms 30% faster) · 🧂 <b>Salt Squad</b> (Salt Gatling + Salt Sniper: both +15% damage, sniper cycles 20% faster) · 💡 <b>Light Show</b> (Lantern + String Light Turret: both +20% damage, lantern +15% range) · 🫧 <b>Soapy Suds</b> (Bubble Machine + Sprinkler: bubbles +30% damage, sprinkler +15%) · 🌙 <b>Nap Spot</b> (Cat + Moon Lamp: cat naps 40% shorter, lamp +15% range) · 🌬️ <b>Wind Tunnel</b> (Box Fan + Vacuum: both +18% range and +15% damage) · 🧹 <b>Clean Team</b> (Vacuum + Porch Roomba dock: vacuum +25% damage, Roomba sucks 15% harder and docks 40% faster) · 🍋 <b>Fresh Squeezed</b> (Lemon Tree + Lemonade Stand: both pay +25%) · ⚡ <b>High Voltage</b> (Tesla Coil + Bug Zapper: coil charges 20% faster, zapper +20% damage and 15% faster) · ⛈️ <b>Storm Drain</b> (Grand Fountain + Tesla Coil: jets 15% faster, coil +15% damage and charge) · 🍖 <b>Backyard Cookout</b> (BBQ Grill + Cooler: coals +20% damage, cooler pulses 15% faster) · 🕯️ <b>Campfire Citronella</b> (Citronella Candle + Tiki Torch: candle aura +15% radius, torch +20% damage) · 🍂 <b>Leaf Storm</b> (Box Fan + Leaf Blower: fan +15% range, blower +15% damage and +10% range) · 🎾 <b>Fetch Frenzy</b> (Tennis Ball Machine + Biscuit: machine fires 15% faster for +10% damage, Biscuit's bark/slam recharge 15% faster) · 🐔 <b>Backyard Flock</b> (Chicken Coop + Giant Rooster perch: coop +20% damage and hens peck 15% faster, rooster +15% damage and crows 10% sooner) · 🏠 <b>Home Sweet Home</b> (Dog House + Biscuit bed: aura +12%, Biscuit +15% damage and bark/slam recharge) · 🔋 <b>Fully Charged</b> (Extension Cord + Tesla Coil: aura +12%, coil +15% damage and charge) · 🛠️ <b>Handy Helper</b> (Tool Bench + Porch Roomba dock: aura +12%, Roomba +15% suction damage, docks 25% faster) · 🧂 <b>Salt Reserve</b> (Salt Barrel + Salt Gatling: aura +12%, gatling +15% damage, pours 10% faster).</li>
           <li><b>Continue your run (v1.12.0):</b> your run <b>autosaves on this device</b> — every wave clear, placement, upgrade, Tier-4 pick, and sale, and whenever you leave the game. The start menu offers <b>Continue run</b> with your map, wave, towers, perks, and mutators restored (a wave in progress resumes from its start). Starting a fresh run over a saved one asks for a confirming second tap; finishing a run clears the save.</li>
           <li><b>Daily Challenge (v1.12.0):</b> every day deals the same porch to everyone — a seeded map, difficulty, and two mutators, shown on the start menu. Your best score for the day is saved on this device; come back tomorrow for a new deal.</li>
@@ -1177,7 +1186,7 @@
           <li>50 waves in five acts. Bosses: the opossum (15), the King Beetle (25), the Stink King (35), a raccoon pair (45), and the <b>Raccoon King</b> on wave 50 — who will grab the snack bowl right off the snack table and carry it back out if you let him — stop the carrier!</li>
         </ul>
       </details>
-      <div class="credits"><b>Porch Defense</b> v1.18.0<br />
+      <div class="credits"><b>Porch Defense</b> v1.18.1<br />
       Made with lemonade, string lights, and one very good dog.<br />
       Privacy: no data is collected, ever. Your bests, achievements, bestiary, and settings are saved only on this device.</div>
     </div>
@@ -1189,7 +1198,7 @@
   <div id="startMenu" class="show" role="dialog" aria-label="Porch Defense start menu">
     <div class="startPanel">
       <h1>Porch Defense</h1>
-      <p class="whatsNew">✨ v1.18.0 — four new Support towers: 🐾 Dog House · 🔌 Extension Cord · 🛠️ Tool Bench · 🧂 Salt Barrel. 44 towers, Support 8, nine Rares!</p>
+      <p class="whatsNew">✨ v1.18.1 — every one of the 44 tower cards now shows a little description under its name, and crowded late waves ease their visual effects automatically to help phones stay cooler.</p>
       <p class="tagline">The garden is coming for the snacks — on the porch, in the basement, across the yard, over the roof, and up through the attic hatch, and through the Fountain Garden. Seven maps, each with its own tune. Hold the string lights through 50 waves, then brave the endless night — or duel another house by challenge link in the ⚔ VS Duel.</p>
       <div class="menuLabel">Map</div>
       <div class="mapSelect" id="startMapBar" role="group" aria-label="Choose a map">
@@ -1262,7 +1271,7 @@
         <button id="startMusicBtn">♫ Background tune</button>
         <button id="startHapticsBtn" class="setToggle" aria-label="Toggle haptic feedback">Haptics on</button>
       </div>
-      <div class="credits"><b>Porch Defense</b> v1.18.0 · No data collected — saves stay on your device.</div>
+      <div class="credits"><b>Porch Defense</b> v1.18.1 · No data collected — saves stay on your device.</div>
     </div>
   </div>
   <!-- VS Duel sheet: create / join / turn intro / sabotage / match code -->
@@ -1454,40 +1463,40 @@ function posAt(p,route){
 
 /* ---------------- definitions ---------------- */
 var TOWERS = {
-  stand:    {name:"Lemonade Stand", cost:50,  range:0,    blurb:"<b>Lemonade Stand — 50.</b> Earns <b>+18 lemonade</b> after every wave (30 at level 2, 48 at level 3). The economy lesson, priced to pick first."},
-  lantern:  {name:"Lantern",        cost:70,  range:2.35, blurb:"<b>Lantern — 70.</b> Slows critters in its glow, moths orbit it, and its light <b>reveals pale moths</b> so other towers can target them (the Moon Lamp does too, later). Small zap, too."},
-  sprinkler:{name:"Sprinkler",      cost:80,  range:2.1,  blurb:"<b>Sprinkler — 80.</b> Splash damage with knockback, but only when hose pressure builds (a burst every ~2s). <b>Armored beetles shrug it off</b> unless chime-marked."},
-  chime:    {name:"Wind Chime",     cost:60,  range:2.45, blurb:"<b>Wind Chime — 60.</b> No damage. Marks critters in earshot; marked critters take <b>+50% damage</b> — and sprinklers can finally hurt beetles."},
-  cat:      {name:"Cat (asleep)",   cost:150, range:1.3,  blurb:"<b>Cat (asleep) — 150.</b> Enormous swipe, but only wakes when a critter gets within about a tile. Then naps for <b>20 seconds</b>. Place on a bend."},
-  drone:    {name:"Zapper Drone",   cost:170, range:2.7,  blurb:"<b>Zapper Drone — 170.</b> Parks on a home pad, then <b>patrols and chases</b> critters within its leash, zapping fast. Shreds dragonflies and mosquito swarms, can even zap a grasshopper mid-hop — but barely tickles armored beetles, and it still can't see unrevealed pale moths."},
-  laser:    {name:"Bug Laser",      cost:260, range:3.6,  blurb:"<b>Bug Laser Turret — 260.</b> Long range, slow charge-up, then a beam that <b>ramps up the longer it stays on one target</b> — melts ladybugs, beetles, and raccoons. Poor against swarms and fast darts, and pale moths still need lantern light first."},
-  zapper:   {name:"Bug Zapper",     cost:140, range:2.3,  blurb:"<b>Bug Zapper — 140.</b> Chain lightning arcs between clustered critters — deletes mosquito swarms and moth packs, but it's weak against a single tanky target."},
-  fan:      {name:"Box Fan",        cost:110,  range:2.5,  blurb:"<b>Box Fan — 110.</b> Auto-aims a cone of wind: slows everything in it and <b>pushes light critters back</b> (moths, mosquitoes, dragonflies). Beetles and raccoons barely notice."},
-  cooler:   {name:"Cooler",         cost:150, range:2.2,  blurb:"<b>Cooler — 150.</b> Chills critters in its radius, and every few seconds <b>freezes them solid</b> for a moment. A setup tower: frozen targets eat full laser and cat damage."},
-  mortar:   {name:"Firework Mortar",cost:220, range:3.1,  blurb:"<b>Firework Mortar — 220.</b> Slow lobbed shells with a <b>big splash</b> — great against packs and ladybug splits. Dragonflies are usually gone before the shell lands."},
-  flypaper: {name:"Flypaper",       cost:35,  range:0,    blurb:"<b>Flypaper Strip — 35.</b> Place it <b>on the rug</b>. Critters crossing get stuck: heavy slow plus a little damage, even pale moths. It wears out after absorbing enough critters, so re-stick it."},
-  scarecrow:{name:"Scarecrow",      cost:130, range:2.4,  blurb:"<b>Scarecrow — 130.</b> A fear aura: critters in sight slow down, and every few seconds some <b>turn back a step</b> in fright. No damage — pure porch psychology."},
-  speaker:  {name:"Speaker",        cost:140, range:2.5,  blurb:"<b>Speaker — 140.</b> Periodic bass pulse <b>stuns everything in earshot</b> for a beat. No damage. Praying mantises are too dignified to notice."},
-  tiki:     {name:"Tiki Torch",     cost:150, range:2.3,  blurb:"<b>Tiki Torch — 150.</b> Sets critters <b>burning</b>: damage over time, and burning critters singe their neighbors. Great against slow, tanky columns."},
-  moonlamp: {name:"Moon Lamp",      cost:160, range:2.5,  blurb:"<b>Moon Lamp — 160.</b> Buff aura: towers in its glow gain <b>+range and faster fire</b>, and its light <b>reveals pale moths</b> like a lantern. No damage of its own."},
-  vacuum:   {name:"Vacuum",         cost:170, range:2.6,  blurb:"<b>Vacuum — 170.</b> A cone of suction that <b>drag light critters backward</b> along the rug. Heavy critters and bosses just lean into it."},
-  hose:     {name:"Hose Cannon",    cost:190, range:2.8,  blurb:"<b>Garden Hose Cannon — 190.</b> A sustained stream that pushes and <b>soaks</b>: soaked critters take <b>+50% from zappers, drones, and lasers</b>. Synergy in a nozzle."},
-  bubble:   {name:"Bubble Machine", cost:150, range:2.5, blurb:"<b>Bubble Machine — 150.</b> Blows bubbles that <b>trap light critters</b>, lifting them helplessly for a moment before the pop hurts. Heavy critters pop bubbles instantly."},
-  patioheater:{name:"Patio Heater", cost:160, range:2.6, blurb:"<b>Patio Heater — 160.</b> A propane mushroom heater that auto-aims a <b>cone of hot blast</b> at the critters: <b>light critters get blown backward</b>, everything in the cone <b>catches burning</b> and keeps burning for a moment after it escapes, and <b>moths and low fliers roast fastest</b>. Heavy critters and bosses resist the push but still burn. Upgrades run hotter with a longer cone, a stronger push, and a longer lingering burn. Pale moths still need lantern light before it will aim at them."},
-  stringlight:{name:"String Light Turret", cost:170, range:2.9, blurb:"<b>String Light Turret — 170.</b> Rapid-fire bulbs of light. It can <b>see and hurt pale moths</b> without a lantern, and hits them extra hard."},
-  mothball: {name:"Mothball Launcher", cost:190, range:3.0, blurb:"<b>Mothball Launcher — 190.</b> A mortar tube fed from Grandma's closet box, lobbing mothballs in an arc. The fume cloud <b>strips armor</b> — fumed armored critters take full damage from everything for a few seconds. Moths hate it. Obviously."},
-  rattrap:  {name:"Rat Trap",       cost:180, range:1.2,  blurb:"<b>Rat Trap — 180.</b> A cheese-baited snap trap for boss trouble. Place it beside a bend: when a critter steps within reach it <b>SNAPS</b> on the biggest thing there — solid damage, <b>+50% damage against bosses</b>, and the victim is <b>held in place</b> (bosses <b>3 seconds</b>, heavies 2, regular critters just over 1) while your other towers pour it on. After each hold a boss <b>shrugs off the next trap</b> for a few seconds and resists later holds in the same wave — one trap is a boss-stopper, a row of them is not a boss-freezer. Late-Endless bosses wriggle free faster. Flying critters sail right over it (the Queen Bee included); even pale moths blunder into the cheese. Then it re-arms over a few seconds — watch the jaw cock back. Upgrades: harder snap, longer hold, faster re-arm."},
-  wienerdog:{name:"Wiener Dog",     cost:200, range:2.8, blurb:"<b>Wiener Dog — 200.</b> Staff, like the cat. He patrols around his doghouse, <b>chases and bites</b> critters, and periodically <b>barks</b> to stun the neighborhood. Level 3: zoomies."},
-  saltgatling:{name:"Salt Gatling",  cost:900, range:6.9, upCosts:[700,1500],
+  stand:    {name:"Lemonade Stand", cost:50,  range:0, role:"🍋 Wave income",    blurb:"<b>Lemonade Stand — 50.</b> Earns <b>+18 lemonade</b> after every wave (30 at level 2, 48 at level 3). The economy lesson, priced to pick first."},
+  lantern:  {name:"Lantern",        cost:70,  range:2.35, role:"🏮 Slow + reveal", blurb:"<b>Lantern — 70.</b> Slows critters in its glow, moths orbit it, and its light <b>reveals pale moths</b> so other towers can target them (the Moon Lamp does too, later). Small zap, too."},
+  sprinkler:{name:"Sprinkler",      cost:80,  range:2.1, role:"💦 Splash + push",  blurb:"<b>Sprinkler — 80.</b> Splash damage with knockback, but only when hose pressure builds (a burst every ~2s). <b>Armored beetles shrug it off</b> unless chime-marked."},
+  chime:    {name:"Wind Chime",     cost:60,  range:2.45, role:"🎐 Damage mark", blurb:"<b>Wind Chime — 60.</b> No damage. Marks critters in earshot; marked critters take <b>+50% damage</b> — and sprinklers can finally hurt beetles."},
+  cat:      {name:"Cat (asleep)",   cost:150, range:1.3, role:"💤 Huge swipe",  blurb:"<b>Cat (asleep) — 150.</b> Enormous swipe, but only wakes when a critter gets within about a tile. Then naps for <b>20 seconds</b>. Place on a bend."},
+  drone:    {name:"Zapper Drone",   cost:170, range:2.7, role:"🛸 Chasing zapper",  blurb:"<b>Zapper Drone — 170.</b> Parks on a home pad, then <b>patrols and chases</b> critters within its leash, zapping fast. Shreds dragonflies and mosquito swarms, can even zap a grasshopper mid-hop — but barely tickles armored beetles, and it still can't see unrevealed pale moths."},
+  laser:    {name:"Bug Laser",      cost:260, range:3.6, role:"🔴 Ramping beam",  blurb:"<b>Bug Laser Turret — 260.</b> Long range, slow charge-up, then a beam that <b>ramps up the longer it stays on one target</b> — melts ladybugs, beetles, and raccoons. Poor against swarms and fast darts, and pale moths still need lantern light first."},
+  zapper:   {name:"Bug Zapper",     cost:140, range:2.3, role:"⚡ Chain arcs",  blurb:"<b>Bug Zapper — 140.</b> Chain lightning arcs between clustered critters — deletes mosquito swarms and moth packs, but it's weak against a single tanky target."},
+  fan:      {name:"Box Fan",        cost:110,  range:2.5, role:"🌬️ Wind push",  blurb:"<b>Box Fan — 110.</b> Auto-aims a cone of wind: slows everything in it and <b>pushes light critters back</b> (moths, mosquitoes, dragonflies). Beetles and raccoons barely notice."},
+  cooler:   {name:"Cooler",         cost:150, range:2.2, role:"🧊 Freeze pulse",  blurb:"<b>Cooler — 150.</b> Chills critters in its radius, and every few seconds <b>freezes them solid</b> for a moment. A setup tower: frozen targets eat full laser and cat damage."},
+  mortar:   {name:"Firework Mortar",cost:220, range:3.1, role:"🎆 Splash shells",  blurb:"<b>Firework Mortar — 220.</b> Slow lobbed shells with a <b>big splash</b> — great against packs and ladybug splits. Dragonflies are usually gone before the shell lands."},
+  flypaper: {name:"Flypaper",       cost:35,  range:0, role:"🪰 Sticky slow",    blurb:"<b>Flypaper Strip — 35.</b> Place it <b>on the rug</b>. Critters crossing get stuck: heavy slow plus a little damage, even pale moths. It wears out after absorbing enough critters, so re-stick it."},
+  scarecrow:{name:"Scarecrow",      cost:130, range:2.4, role:"🎃 Fear aura",  blurb:"<b>Scarecrow — 130.</b> A fear aura: critters in sight slow down, and every few seconds some <b>turn back a step</b> in fright. No damage — pure porch psychology."},
+  speaker:  {name:"Speaker",        cost:140, range:2.5, role:"🔊 Stun pulse",  blurb:"<b>Speaker — 140.</b> Periodic bass pulse <b>stuns everything in earshot</b> for a beat. No damage. Praying mantises are too dignified to notice."},
+  tiki:     {name:"Tiki Torch",     cost:150, range:2.3, role:"🔥 Burn spread",  blurb:"<b>Tiki Torch — 150.</b> Sets critters <b>burning</b>: damage over time, and burning critters singe their neighbors. Great against slow, tanky columns."},
+  moonlamp: {name:"Moon Lamp",      cost:160, range:2.5, role:"🌙 Tower buffs",  blurb:"<b>Moon Lamp — 160.</b> Buff aura: towers in its glow gain <b>+range and faster fire</b>, and its light <b>reveals pale moths</b> like a lantern. No damage of its own."},
+  vacuum:   {name:"Vacuum",         cost:170, range:2.6, role:"🌀 Suction drag",  blurb:"<b>Vacuum — 170.</b> A cone of suction that <b>drag light critters backward</b> along the rug. Heavy critters and bosses just lean into it."},
+  hose:     {name:"Hose Cannon",    cost:190, range:2.8, role:"💧 Soaking stream",  blurb:"<b>Garden Hose Cannon — 190.</b> A sustained stream that pushes and <b>soaks</b>: soaked critters take <b>+50% from zappers, drones, and lasers</b>. Synergy in a nozzle."},
+  bubble:   {name:"Bubble Machine", cost:150, range:2.5, role:"🫧 Bubble traps", blurb:"<b>Bubble Machine — 150.</b> Blows bubbles that <b>trap light critters</b>, lifting them helplessly for a moment before the pop hurts. Heavy critters pop bubbles instantly."},
+  patioheater:{name:"Patio Heater", cost:160, range:2.6, role:"♨️ Blasting heat", blurb:"<b>Patio Heater — 160.</b> A propane mushroom heater that auto-aims a <b>cone of hot blast</b> at the critters: <b>light critters get blown backward</b>, everything in the cone <b>catches burning</b> and keeps burning for a moment after it escapes, and <b>moths and low fliers roast fastest</b>. Heavy critters and bosses resist the push but still burn. Upgrades run hotter with a longer cone, a stronger push, and a longer lingering burn. Pale moths still need lantern light before it will aim at them."},
+  stringlight:{name:"String Light Turret", cost:170, range:2.9, role:"💡 Rapid bulbs", blurb:"<b>String Light Turret — 170.</b> Rapid-fire bulbs of light. It can <b>see and hurt pale moths</b> without a lantern, and hits them extra hard."},
+  mothball: {name:"Mothball Launcher", cost:190, range:3.0, role:"☁️ Strips armor", blurb:"<b>Mothball Launcher — 190.</b> A mortar tube fed from Grandma's closet box, lobbing mothballs in an arc. The fume cloud <b>strips armor</b> — fumed armored critters take full damage from everything for a few seconds. Moths hate it. Obviously."},
+  rattrap:  {name:"Rat Trap",       cost:180, range:1.2, role:"🪤 Boss root",  blurb:"<b>Rat Trap — 180.</b> A cheese-baited snap trap for boss trouble. Place it beside a bend: when a critter steps within reach it <b>SNAPS</b> on the biggest thing there — solid damage, <b>+50% damage against bosses</b>, and the victim is <b>held in place</b> (bosses <b>3 seconds</b>, heavies 2, regular critters just over 1) while your other towers pour it on. After each hold a boss <b>shrugs off the next trap</b> for a few seconds and resists later holds in the same wave — one trap is a boss-stopper, a row of them is not a boss-freezer. Late-Endless bosses wriggle free faster. Flying critters sail right over it (the Queen Bee included); even pale moths blunder into the cheese. Then it re-arms over a few seconds — watch the jaw cock back. Upgrades: harder snap, longer hold, faster re-arm."},
+  wienerdog:{name:"Wiener Dog",     cost:200, range:2.8, role:"🌭 Bite + bark", blurb:"<b>Wiener Dog — 200.</b> Staff, like the cat. He patrols around his doghouse, <b>chases and bites</b> critters, and periodically <b>barks</b> to stun the neighborhood. Level 3: zoomies."},
+  saltgatling:{name:"Salt Gatling",  cost:900, range:6.9, upCosts:[700,1500], role:"🧂 Piercing stream",
     blurb:"<b>Salt Gatling — 900.</b> A tripod blaster with a <b>long 6.9-tile stream</b> of salt pellets fired in <b>one aimed direction</b> — no radius. It <b>fires on its own for the whole wave</b> once spun up, then idles between waves; aiming only sets the direction. <b>Drag on or near it</b> to rotate its aim (or tap it, then tap where to aim), switch on <b>track finger</b> in its panel so it follows your touch, or hit <b>🔒 Lock aim</b> to pin the direction so nothing can move it. Pellets <b>pierce</b> down the line, so it shreds critters lined up on straightaways and struggles on bends. Salt <b>devastates slugs and snails</b>, stings soft-bodied critters, pings off armor while slowly stripping it, and leaves <b>salted ground</b> that slows whatever crosses. Level 2: faster spin-up, more pierce, stronger salt trail. Level 3 <b>Salt Storm</b>: wider cone, bursting salt clouds, faster aim. Each extra Salt Gatling costs <b>30% more</b> than the last."},
   iris:     {name:"Biscuit",           cost:2500,range:5.2, upCosts:[3500,10000], t4Cost:15000, role:"🐾 Hero bruiser",
     blurb:"<b>Biscuit — 2,500. ★ RARE tower — only one on the porch at a time.</b> The big black-and-tan dog, staff like the cat and the wiener dog. She lounges on her bed with a <b>huge radius</b>: a deep <b>BOOF</b> shockwave damages, knocks back, and stuns critters all around her (bosses resist), and she <b>charges and body-slams</b> the strongest critter in range. Level 2: <b>3,500</b>. Level 3: <b>10,000</b> — the <b>Super Biscuit outfit</b>: red cape, gold collar with a star tag, mask, golden bark, faster slams. Pale moths still need lantern light first. <b>She's movable:</b> tap Biscuit, then tap a spot twice to confirm (or drag her) to send her trotting to guard there — her radius, BOOF, and slam work from wherever she lounges, but she can't fight while trotting and move orders have a short cooldown. Tap her bed or the Return button to send her home. <b>Rare:</b> only one Biscuit on the porch at a time — sell her to free the slot."},
-  saltsniper:{name:"Salt Sniper",   cost:1400, range:99,  blurb:"<b>Salt Sniper — 1,400.</b> One enormous salt slug, fired slowly, at <b>anything, anywhere — no range limit, whole map</b>. Ground critters, fliers, pale moths (the scope sees them), burrowers the moment they surface, armored shells (the slug <b>pierces armor</b>, even the Scorpion's and Tarantula King's plates) — if it is on the porch, the sniper can delete it. Slugs and snails fizz on contact, and the salt left behind slows ground critters. The catch is the <b>bolt cycle</b>: between shots, the swarm walks. Targeting mode is everything — <b>Strong</b> hunts bosses, <b>First</b> catches leaks at the snack table. Upgrades cycle the bolt faster, load heavier slugs, and raise the <b>crit chance</b> (double damage). Each extra Salt Sniper costs <b>30% more</b> than the last."},
+  saltsniper:{name:"Salt Sniper",   cost:1400, range:99, role:"🎯 Whole-map shot",  blurb:"<b>Salt Sniper — 1,400.</b> One enormous salt slug, fired slowly, at <b>anything, anywhere — no range limit, whole map</b>. Ground critters, fliers, pale moths (the scope sees them), burrowers the moment they surface, armored shells (the slug <b>pierces armor</b>, even the Scorpion's and Tarantula King's plates) — if it is on the porch, the sniper can delete it. Slugs and snails fizz on contact, and the salt left behind slows ground critters. The catch is the <b>bolt cycle</b>: between shots, the swarm walks. Targeting mode is everything — <b>Strong</b> hunts bosses, <b>First</b> catches leaks at the snack table. Upgrades cycle the bolt faster, load heavier slugs, and raise the <b>crit chance</b> (double damage). Each extra Salt Sniper costs <b>30% more</b> than the last."},
   gnome:    {name:"Gnome Exterminator", cost:1800, range:3.6, upCosts:[4200,12500], t4Cost:17500, role:"☠️ Boss melter",
     blurb:"<b>Gnome Exterminator — 1,800. ★ RARE tower — only one on the porch at a time.</b> Cheaper to hire than Biscuit, pricier to master. A big garden gnome — pointy hat, white beard, gas mask pushed up on the brim — with a sprayer tank on his back and a hose wand in hand. He <b>hunts bosses first</b>: a chemical spray stream that hits <b>80% harder against bosses</b> and coats his target in <b>stacking chemical</b> that keeps eating health and <b>melts armor</b> (the Scorpion and Tarantula King hate him). Every few seconds he lobs a <b>fumigation bomb</b> for splash damage and fresh chemical stacks. Single-target focus means swarms mostly walk past him — Biscuit is still the crowd queen. Level 2: <b>4,200</b>. Level 3: <b>12,500</b> — <b>Total Fumigation</b>: golden-trim gear, bigger tank, faster stacking. Tier-4 paths cost <b>17,500</b>. Pale moths still need lantern light first. <b>Rare:</b> only one Gnome Exterminator on the porch at a time — sell him to free the slot."},
   roomba:   {name:"Porch Roomba", cost:3200, range:3.0, upCosts:[2800,8000], t4Cost:12000, role:"🌀 Roaming vacuum",
     blurb:"<b>Porch Roomba — 3,200. ★ RARE tower — only one on the porch at a time.</b> Premium hardware upfront, cheaper upgrades. You place its <b>charging dock</b> — then it <b>roams the whole board at random</b>: wandering tile to tile, bumping into furniture and turning, occasionally doing a little <b>spiral clean</b>. Wherever it goes, a <b>huge sucking radius</b> goes with it: critters inside are <b>dragged backward, slowed, and damaged</b>, and <b>small critters that reach the brushes get inhaled into the dustbin</b>. Heavies and bosses can't be inhaled — they're dragged and chewed on instead (fliers get pulled down too; pale moths still need lantern light first). The tradeoffs are the <b>randomness</b> — it cleans where it wants, not where you want — and the <b>bin + battery</b>: when the bin fills or the battery drains it trundles back to its dock to empty and charge, sucking nothing until it rolls out again. Between waves it always docks and resets. Level 2: <b>2,800</b> (bigger bin, longer battery). Level 3: <b>8,000</b> — <b>Turbo Suction</b>: gold trim, much bigger bin, harder pull. Tier-4 paths cost <b>12,000</b>. Park a <b>Vacuum next to its dock</b> for the 🧹 Clean Team synergy. <b>Rare:</b> only one Porch Roomba on the porch at a time — sell it to free the slot."},
-  lemontree:{name:"Lemon Tree", cost:2200, range:2.6, upCosts:[2600,7500], t4Cost:13000, role:"🍋 Economy",
+  lemontree:{name:"Lemon Tree", cost:2200, range:2.6, upCosts:[2600,7500], t4Cost:13000, role:"🍋 Harvest income",
     blurb:"<b>Lemon Tree — 2,200. ★ RARE tower — only one on the porch at a time.</b> A regular potted lemon tree — green leaves, brown trunk, ordinary yellow lemons — that grows fruit during each wave and is <b>harvested at wave clear</b> (never by waiting between waves): <b>+90 lemonade</b> at level 1, <b>+170</b> at level 2, <b>+320</b> at level 3, when a few lemons turn gold-tinted. <b>Lemonade Stands on neighboring tiles pay +15% / +25% / +40%</b> more. Level 2: <b>2,600</b> (bigger, fuller canopy). Level 3: <b>7,500</b>. At <b>either Tier-4 branch (13,000) the whole tree turns fully golden</b> — trunk, leaves, and lemons, with a warm glow — and becomes the <b>Golden Lemon Tree</b>. Plant a Lemonade Stand beside it for the 🍋 Fresh Squeezed synergy. <b>Rare:</b> only one Lemon Tree on the porch at a time — sell it to free the slot."},
   packagecannon:{name:"Package Cannon", cost:2400, range:3.6, upCosts:[3200,9000], t4Cost:15000, role:"📦 Chaos artillery",
     blurb:"<b>Package Cannon — 2,400. ★ RARE tower — only one on the porch at a time.</b> A mailbox-barreled cannon that lobs a <b>mystery package</b> in an arc at the densest group in range — the <b>label shows what's inside</b> while it flies: 🧂 <b>Salt Burst</b> (splash, slow, strips armor), 🎆 <b>Fireworks</b> (bigger blast, brief stun), 🕸️ <b>Sticky Tape</b> (a gummy zone that roots and slows), 🍋 <b>Lemonade Surprise</b> (bonus lemonade for every critter it shooes), and rarely ⭐ <b>Golden Package</b> (huge blast plus a lemonade windfall). Contents are rolled fairly from the run's seed, so duels stay reproducible. Level 2: <b>3,200</b>. Level 3: <b>9,000</b> — longer range, faster launches, bigger packages. Tier-4 paths cost <b>15,000</b>. Pale moths still need lantern light first. <b>Rare:</b> only one Package Cannon on the porch at a time — sell it to free the slot."},
@@ -1501,11 +1510,11 @@ var TOWERS = {
     blurb:"<b>Fly Swatter — 180.</b> A spring-loaded mechanical arm that <b>slaps critters at short range</b> — <b>bonus damage and a brief stun against fliers</b> (it even catches hopping fleas and grasshoppers). <b>Every fifth slap is a wide area slap</b> that hits the whole cluster. Cheap, cheerful, devastating to moths. Level 2: <b>260</b>. Level 3: <b>650</b>. Tier-4 paths cost <b>1,100</b>. Pale moths still need lantern light first."},
   citronella:{name:"Citronella Candle", cost:300, range:2.5, upCosts:[450,1100], t4Cost:1900, role:"🕯️ Scent support",
     blurb:"<b>Citronella Candle — 300.</b> A bucket candle whose scented aura <b>slows insects</b> (moths, mosquitoes, ants, wasps, ticks, termites and friends; bosses resist) and <b>keeps ticks from latching onto towers inside the aura</b>. Termite chewing and stink/skunk disables are blunted there too. No damage of its own — it makes the whole corner safer. Level 2: <b>450</b>. Level 3: <b>1,100</b>. Tier-4 paths cost <b>1,900</b>. Park it beside a Tiki Torch for the 🕯️ Campfire Citronella synergy."},
-  leafblower:{name:"Leaf Blower", cost:700, range:3.1, upCosts:[950,2400], t4Cost:4200, role:"🍂 Directional push",
+  leafblower:{name:"Leaf Blower", cost:700, range:3.1, upCosts:[950,2400], t4Cost:4200, role:"🍂 Aimed push",
     blurb:"<b>Leaf Blower — 700.</b> A roaring nozzle that blasts a <b>narrow cone of wind, leaves, and yard debris</b>: critters in the cone are <b>pushed backward</b> (light ones a lot, heavies and bosses a little) and pelted for damage. Far more focused than the Box Fan, but placement and aim matter: it <b>auto-aims at critters</b>, and you can <b>drag on or near it to aim</b>, toggle <b>Track finger</b>, or <b>🔒 Lock aim</b> to pin the cone down a lane. Level 2: <b>950</b>. Level 3: <b>2,400</b>. Tier-4 paths cost <b>4,200</b>. Beside a Box Fan: 🍂 Leaf Storm synergy. Pale moths still need lantern light before it will aim at them."},
-  tennismachine:{name:"Tennis Ball Machine", cost:650, range:3.2, upCosts:[900,2300], t4Cost:4000, role:"🎾 Ricochet damage",
+  tennismachine:{name:"Tennis Ball Machine", cost:650, range:3.2, upCosts:[900,2300], t4Cost:4000, role:"🎾 Ricochet balls",
     blurb:"<b>Tennis Ball Machine — 650.</b> Rapid-fires <b>visible tennis balls</b> that smack a critter, then <b>ricochet to nearby critters</b> with diminishing damage — lovely against packs, and it hits fliers at full strength. Level 2: <b>900</b> (more bounces). Level 3: <b>2,300</b>. Tier-4 paths cost <b>4,000</b>. Beside Biscuit: 🎾 Fetch Frenzy synergy. Pale moths still need lantern light first."},
-  chickencoop:{name:"Chicken Coop", cost:800, range:2.7, upCosts:[1100,2800], t4Cost:4800, role:"🐔 Summoner",
+  chickencoop:{name:"Chicken Coop", cost:800, range:2.7, upCosts:[1100,2800], t4Cost:4800, role:"🐔 Pecking hens",
     blurb:"<b>Chicken Coop — 800.</b> Staff, like the cat and the dogs — these are your hens. The coop door opens and <b>chickens come out</b>: they wander and <b>peck critters inside the coop's radius</b> (fluttering up at low fliers), then <b>go back into the coop to rest</b> before emerging again. <b>Level 1: 2 chickens. Level 2: 3. Level 3: 4.</b> They never block the path and critters can't hurt them. Level 2: <b>1,100</b>. Level 3: <b>2,800</b>. Tier-4 paths cost <b>4,800</b>. A Giant Rooster nearby makes the whole flock braver. Pale moths still need lantern light first."},
   giantrooster:{name:"Giant Rooster", cost:2800, range:3.0, upCosts:[3800,11000], t4Cost:18000, role:"🐓 Roaming hero",
     blurb:"<b>Giant Rooster — 2,800. ★ RARE tower — only one on the porch at a time.</b> A huge, proud domestic rooster — staff, like the cat and the dogs. You place his <b>perch</b>, and he <b>roams the track near it</b>: strutting between path-side spots inside his territory ring (shown while placing and when selected), <b>chasing, pecking, and scratching critters</b> that enter, then returning toward his perch when it's quiet. He never leaves his territory. Periodically he <b>crows</b>: a shockwave that stuns and slows non-bosses and slows bosses. <b>Chicken Coops whose tile is within 3.2 tiles of his perch</b> get braver, faster-pecking hens (the buff follows the perch, not wherever he's strutting). Level 2: <b>3,800</b> (wider territory, faster strut). Level 3: <b>11,000</b>. Tier-4 paths cost <b>18,000</b>. Pale moths still need lantern light first. <b>Rare:</b> only one Giant Rooster on the porch at a time — sell him to free the slot."},
@@ -2010,7 +2019,7 @@ function getWave(i){
    to an in-memory store and simply lasts for the session. A corrupted
    or foreign save is sanitized field-by-field, never trusted raw. */
 /* === save system start === */
-var GAME_VERSION="1.18.0";
+var GAME_VERSION="1.18.1";
 var SAVE_KEY="porch-defense-save-v1";
 var saveStore=null, storageOK=false;
 try{
@@ -4199,11 +4208,11 @@ function buildTowerBar(){
     var t=TOWERS[key];
     var b=document.createElement("button");
     b.className="tower"+(isSuperTower(key)?" super":""); b.id="tower-"+key;
-    b.setAttribute("aria-label", t.name+(isSuperTower(key)?", rare tower, only one on the porch at a time":"")+", costs "+fmt(t.cost)+" lemonade");
+    b.setAttribute("aria-label", t.name+(t.role?", "+t.role.replace(/^\S+\s+/,""):"")+(isSuperTower(key)?", rare tower, only one on the porch at a time":"")+", costs "+fmt(t.cost)+" lemonade");
     b.innerHTML=(isSuperTower(key)?'<span class="superTag">RARE</span>':"")
       +'<span class="shopInfo" role="button" tabindex="0" aria-label="About the '+t.name+'">i</span>'
       +ICONS[key]+'<span class="name">'+t.name+'</span>'
-      +(t.role?'<span class="role">'+t.role+'</span>':"")
+      +'<span class="role">'+(t.role||"")+'</span>'
       +'<span class="cost">'+fmt(t.cost)+'</span>';
     b._costEl=b.querySelector?b.querySelector(".cost"):null;
     b.addEventListener("click",function(){
@@ -6850,7 +6859,7 @@ function pieceColor(role,mainHex,accentHex,golden){
 /* pooled break-apart FX: pieces, soft flashes, small rings, smoke */
 var boomFx=[], piecePool=[], flashPool=[], ringPool=[], smokePool=[];
 var BOOM_CAPS={piece:110,flash:26,ring:22,smoke:36};
-function boomQualityMul(){ var q=Math.min(qualityLevel,crowdQuality); return (q===2?1:q===1?0.75:0.5)*crowdFxMul(); }
+function boomQualityMul(){ var q=effectiveQuality(); return (q===2?1:q===1?0.7:0.42)*crowdFxMul(); }
 function pieceGeo(kind){
   if(kind==="shell") return geo("pcShell",function(){return new THREE.SphereGeometry(1,16,10,0,Math.PI*2,0,Math.PI/2);});
   if(kind==="cone") return geo("pcCone",function(){return new THREE.ConeGeometry(1,1,10);});
@@ -16379,7 +16388,8 @@ function syncTowers(dt){
       if(ref) ref.mesh=null;
     }
   }
-  syncSupportVisuals();
+  if(effectiveQuality()===2||(syncTick%(effectiveQuality()===1?2:3)===0))
+    syncSupportVisuals();
 }
 /* v1.18.0 support visuals: orange Extension Cord links (capped at 24)
    and floating support badges over buffed towers (capped at 48), so
@@ -16468,10 +16478,10 @@ function syncAura(t,color,opacity){
     scene.add(p.aura);
   }
   p.aura.material.color.setHex(color);
-  p.aura.material.opacity=opacity;
+  p.aura.material.opacity=opacity*(effectiveQuality()===0?0.7:1);
   p.aura.position.set(wx((t.type==="iris"||t.type==="roomba")?t.dx:t.x),0.14,wz((t.type==="iris"||t.type==="roomba")?t.dy:t.y));
   var r=tRange(t); p.aura.scale.set(r,r,1);
-  p.aura.visible=t.disabled<=0;
+  p.aura.visible=t.disabled<=0&&!(effectiveQuality()===0&&opacity<=0.08&&S.selectedTower!==t);
 }
 function makeSectorMesh(half,color,opacity){
   /* unit-radius ground sector centred on +X, with a bright edge so the
@@ -16844,7 +16854,7 @@ function syncEnemies(dt){
         +Math.sin(S.time*9+e.wob)*0.08;
     }else if(p.chemGlow) p.chemGlow.visible=false;
     if(p.loot) p.loot.visible=e.type==="crow"&&e.stolen>0;
-    var animFull=crowd<320||isBoss(e)||((ei+syncTick)%3===0);
+    var animFull=isBoss(e)||(effectiveQuality()===2&&crowd<320)||((ei+syncTick)%(effectiveQuality()===0?4:3)===0);
     /* wings */
     if(animFull&&p.wings) p.wings.forEach(function(w){
       var speed=e.type==="bee"||e.type==="queenbee"?58:e.type==="mosquito"||e.type==="wasp"||e.type==="hornet"?52:e.type==="dragonfly"?(e.dart?60:38):e.type==="butterfly"?17:e.type==="bat"||e.type==="crow"?21:e.type==="carpenterbee"?(e.drilling?8:44):30;
@@ -16901,8 +16911,9 @@ function syncEnemies(dt){
        bars — bosses/focus always, others fade out as the crowd grows */
     if(p.hp){
       var frac=Math.max(0,e.hp/e.maxHp);
-      var showHp=e.hp<e.maxHp&&(crowd<170||isBoss(e)||S.focusEnemy===e
-        ||(crowd<420&&frac<=0.45)||(crowd<750&&frac<=0.22));
+      var hpCrowd=effectiveQuality()===0?crowd*1.7:crowd;
+      var showHp=e.hp<e.maxHp&&(hpCrowd<170||isBoss(e)||S.focusEnemy===e
+        ||(hpCrowd<420&&frac<=0.45)||(hpCrowd<750&&frac<=0.22));
       p.hp.visible=showHp;
       if(p.hp.visible){
         if(!_hpQ) _hpQ=new THREE.Quaternion();
@@ -16915,7 +16926,11 @@ function syncEnemies(dt){
       }
     }
   });
-  var aliveSet=new Set(S.enemies), deathSet=new Set(S.deaths);
+  var aliveSet=syncEnemies._alive||(syncEnemies._alive=new Set());
+  var deathSet=syncEnemies._death||(syncEnemies._death=new Set());
+  aliveSet.clear(); deathSet.clear();
+  S.enemies.forEach(function(e2){ aliveSet.add(e2); });
+  S.deaths.forEach(function(d2){ deathSet.add(d2); });
   for(var i=enemyGroup.children.length-1;i>=0;i--){
     var child=enemyGroup.children[i], ref=child.userData.ref;
     /* a body mid death-animation stays until syncDeaths finishes it */
@@ -17038,8 +17053,8 @@ function syncFx(){
     scene.add(particlePts);
   }
   var pos=particlePts.geometry.attributes.position, col=particlePts.geometry.attributes.color;
-  var tmpColor=new THREE.Color();
-  var n=Math.min(Math.min(qualityLevel,crowdQuality)===2?620:Math.min(qualityLevel,crowdQuality)===1?400:240,S.particles.length);
+  var tmpColor=syncFx._c||(syncFx._c=new THREE.Color());
+  var n=Math.min(particleCapNow(),S.particles.length);
   for(var i=0;i<n;i++){
     var p=S.particles[i], f=p.t/p.life;
     var h=p.z!=null?p.z:p.kind==="drop"?0.75+Math.sin(Math.min(1,f)*Math.PI)*0.55:0.5+Math.sin(Math.min(1,f)*Math.PI)*0.4;
@@ -17058,8 +17073,7 @@ function syncFx(){
      swells, then thins out — overlapping puffs read as one licking jet */
   if(!FLAME_STOPS) FLAME_STOPS=[new THREE.Color(0xfff6d8),new THREE.Color(0xffd97a),
     new THREE.Color(0xff8a2e),new THREE.Color(0xd83a12)];
-  var flameCap=Math.min(qualityLevel,crowdQuality)===2?190
-    :Math.min(qualityLevel,crowdQuality)===1?130:80;
+  var flameCap=flameCapNow();
   var fi=0;
   for(var fj=0;fj<S.particles.length&&fi<flameCap;fj++){
     var fp=S.particles[fj];
@@ -17243,14 +17257,19 @@ function syncFx(){
     var div=document.createElement("div"); div.className="floater3d";
     board.appendChild(div); floaterPool.push(div);
   }
-  var rect=board.getBoundingClientRect();
+  if(!syncFx._rect||(syncFx._rectTick=(syncFx._rectTick||0)+1)%30===0)
+    syncFx._rect=board.getBoundingClientRect();
+  var rect=syncFx._rect;
+  var fCap=floaterCapNow(), fSkip=Math.max(0,S.floaters.length-fCap);
+  var fv=syncFx._v||(syncFx._v=new THREE.Vector3());
   floaterPool.forEach(function(div,i){
-    var f=S.floaters[i];
-    if(!f){ div.style.display="none"; return; }
-    var v=new THREE.Vector3(wx(f.x),1.15,wz(f.y)).project(camera);
+    var f=S.floaters[i+fSkip];
+    if(!f){ if(div.style.display!=="none") div.style.display="none"; return; }
+    var v=fv.set(wx(f.x),1.15,wz(f.y)).project(camera);
     if(v.z>1){ div.style.display="none"; return; }
-    div.style.display="block";
-    div.textContent=f.txt; div.style.color=f.color;
+    if(div.style.display!=="block") div.style.display="block";
+    if(div._txt!==f.txt){ div._txt=f.txt; div.textContent=f.txt; }
+    if(div._col!==f.color){ div._col=f.color; div.style.color=f.color; }
     div.style.left=((v.x*0.5+0.5)*rect.width)+"px";
     div.style.top=((-v.y*0.5+0.5)*rect.height)+"px";
     div.style.opacity=String(1-f.t/1.1);
@@ -17613,9 +17632,51 @@ function resize3D(){
   }
   updateCamera();
 }
-var qualityLevel=2, qualityFrameMs=16, qualityFrames=0;
-var crowdQuality=2; /* auto quality ceiling from critter count; restores as crowd thins */
+/* ---- automatic late-game performance scaling (v1.18.1) ----
+   Visual-only: nothing here touches simulation, damage, targeting,
+   rewards, or the seeded gameplay RNG (gameRand) — it only decides how
+   much sparkle to draw. Two independent ceilings, effective tier is the
+   lower: qualityLevel from measured frame time, crowdQuality from a
+   live load score (critters + towers + particles + projectiles + a
+   late-Endless wave term). Downgrades are immediate; upgrades need the
+   load to stay under a lower threshold for a few seconds (hysteresis +
+   dwell), so quality never flickers at a boundary, and it restores
+   between waves. Early/mid game stays at tier 2, visuals unchanged. */
+var qualityLevel=2, qualityFrameMs=16, qualityFrames=0, qualityUpStreak=0;
+var crowdQuality=2; /* load-score tier ceiling; restores as the board thins */
+var perfLoad=0, perfUpEvals=0, perfEvalTick=0, ambienceTick=0, ambienceDt=0;
 function crowdCount(){ return S?S.enemies.length:0; }
+function perfLoadScore(){
+  if(!S) return 0;
+  var proj=(S.pellets?S.pellets.length:0)+(S.shells?S.shells.length:0)
+    +(S.zaps?S.zaps.length:0)+(S.clouds?S.clouds.length:0)
+    +(S.tennisBalls?S.tennisBalls.length:0);
+  var waveTerm=Math.min(130,Math.max(0,(S.wave||0)-50)*0.85);
+  return S.enemies.length + S.towers.length*2.4 + S.particles.length*0.35
+    + proj*0.9 + (S.deaths?S.deaths.length:0)*2 + waveTerm;
+}
+/* tier for a load score, with hysteresis against the current tier:
+   drop to 1 above 430, to 0 above 800; climb back only below 330 / 620 */
+function perfTierForLoad(load,current){
+  if(load>800) return 0;
+  if(current===0&&load>620) return 0;
+  if(load>430) return 1;
+  if(current<=1&&load>330) return 1;
+  return 2;
+}
+function effectiveQuality(){ return Math.min(qualityLevel,crowdQuality); }
+function particleCapNow(){ var q=effectiveQuality(); return q===2?620:q===1?340:180; }
+function flameCapNow(){ var q=effectiveQuality(); return q===2?190:q===1?105:55; }
+function floaterCapNow(){ var q=effectiveQuality(); return q===2?42:q===1?24:14; }
+function applyPerfTier(){
+  if(!renderer) return;
+  renderer.setPixelRatio(targetPixelRatio());
+  resize3D();
+  var q=effectiveQuality();
+  if(sunLight) sunLight.castShadow=q>0&&crowdCount()<380;
+  renderer.shadowMap.autoUpdate=q===2;
+  if(q>0) renderer.shadowMap.needsUpdate=true;
+}
 function effectiveSpeed(){
   var n=crowdCount();
   if(n>650) return 1;
@@ -17624,17 +17685,23 @@ function effectiveSpeed(){
 }
 function crowdFxMul(){
   var n=crowdCount();
-  return n>650?0.25:n>380?0.45:n>200?0.7:1;
+  var mul=n>650?0.25:n>380?0.45:n>200?0.7:1;
+  var q=effectiveQuality();
+  if(q===1) mul=Math.min(mul,0.55);
+  if(q===0) mul=Math.min(mul,0.3);
+  return mul;
 }
 function deathCapNow(){
-  var n=crowdCount();
-  return n>650?6:n>380?10:n>200?16:DEATH_CAP;
+  var n=crowdCount(), q=effectiveQuality();
+  var cap=n>650?6:n>380?10:n>200?16:DEATH_CAP;
+  return q===0?Math.min(cap,6):q===1?Math.min(cap,10):cap;
 }
 function targetPixelRatio(){
-  var cap=window.innerWidth<700?1.5:1.6;
-  var q=Math.min(qualityLevel,crowdQuality);
-  if(q===1) cap=Math.min(cap,1.3);
-  if(q===0) cap=1;
+  var phone=window.innerWidth<700;
+  var cap=phone?1.5:1.6;
+  var q=effectiveQuality();
+  if(q===1) cap=phone?1.2:1.3;
+  if(q===0) cap=phone?0.9:1.0; /* readable floor, big fill-rate saving */
   return Math.min(window.devicePixelRatio||1,cap);
 }
 function init3D(){
@@ -20896,16 +20963,23 @@ function frame(now){
   try{
     var rawMs=now-last;
     var dt=Math.min(0.05,rawMs/1000); last=now;
-    /* quality auto-scale: if frames run long, step pixel ratio down */
-    if(renderer&&rawMs>0&&rawMs<250){
-      qualityFrameMs=qualityFrameMs*0.96+rawMs*0.04;
-      if(++qualityFrames>=240){
+    /* frame-time quality: step down when frames run long, step back up
+       only after sustained headroom on a light board (no flicker) */
+    if(renderer&&rawMs>0&&rawMs<2000){
+      /* clamp, don't discard, very long frames: a struggling device
+         must still step down instead of being ignored as an outlier */
+      qualityFrameMs=qualityFrameMs*0.96+Math.min(rawMs,100)*0.04;
+      if(++qualityFrames>=90){
         qualityFrames=0;
-        if(qualityFrameMs>27&&qualityLevel>0){
-          qualityLevel--;
-          renderer.setPixelRatio(targetPixelRatio());
-          resize3D();
-        }
+        if(qualityFrameMs>28&&qualityLevel>0){
+          qualityLevel--; qualityUpStreak=0; qualityFrameMs=20;
+          applyPerfTier();
+        }else if(qualityFrameMs<18.5&&qualityLevel<2&&crowdQuality===2){
+          if(++qualityUpStreak>=4){
+            qualityLevel++; qualityUpStreak=0; qualityFrameMs=20;
+            applyPerfTier();
+          }
+        }else qualityUpStreak=0;
       }
     }
     if(!S.paused&&!S.draftOpen&&S.phase!=="won"&&S.phase!=="lost"){
@@ -20923,18 +20997,31 @@ function frame(now){
       syncEnemies(dt);
       syncFx();
       syncTilesAndRings();
-      syncAmbience(dt);
+      /* decorative ambience (string-light flicker, sway, fireflies)
+         refreshes at a lower rate on crowded boards; lives still read
+         correctly within a frame or two */
+      ambienceDt+=dt;
+      var ambEvery=effectiveQuality()===2?1:effectiveQuality()===1?2:3;
+      if(++ambienceTick%ambEvery===0){ syncAmbience(ambienceDt); ambienceDt=0; }
+      if(effectiveQuality()===1&&renderer.shadowMap.autoUpdate===false
+         &&ambienceTick%2===0) renderer.shadowMap.needsUpdate=true;
       renderer.render(scene,camera);
     }
     if(++hudTick%10===0){ updateAbilityUI(); updateBossBar(); }
-    if(hudTick%30===0&&renderer){
-      var wantQ=crowdCount()>650?0:crowdCount()>320?1:2;
-      if(wantQ!==crowdQuality){
-        crowdQuality=wantQ;
-        renderer.setPixelRatio(targetPixelRatio());
-        resize3D();
-      }
-      if(sunLight) sunLight.castShadow=crowdCount()<450;
+    if(hudTick%15===0&&renderer){
+      /* load-score tier: downgrade at once, upgrade only after the load
+         stays low (~4s mid-wave, ~1s between waves) */
+      perfLoad=perfLoadScore();
+      var wantQ=perfTierForLoad(perfLoad,crowdQuality);
+      if(wantQ<crowdQuality){
+        crowdQuality=wantQ; perfUpEvals=0; applyPerfTier();
+      }else if(wantQ>crowdQuality){
+        var needEvals=S.phase==="wave"?16:4;
+        if(++perfUpEvals>=needEvals){
+          crowdQuality++; perfUpEvals=0; applyPerfTier();
+        }
+      }else perfUpEvals=0;
+      if(sunLight) sunLight.castShadow=effectiveQuality()>0&&crowdCount()<380;
     }
     if(hudTick%30===0) syncWakeLock();
     if(hudTick%30===0&&renderer){
@@ -20998,7 +21085,7 @@ map:function(){return currentMapId;},setMap:function(id){restart(S.difficulty,id
 events:NIGHT_EVENTS,eventForWave:eventForWave,goldenForWave:goldenForWave,
 session:function(){return SESSION;},achievements:ACHIEVEMENTS,bestiary:BESTIARY,
 canPlaceAt:canPlaceAt,spawn:spawnEnemy,applyHold:applyHold,addChem:addChem,showStartMenu:showStartMenu,state:function(){return S;},place:placeTower,start:startWave,restart:restart,update:update,waves:WAVES,getWave:getWave,towers:TOWERS,enemies:ENEMIES,order:TOWER_ORDER,costOf:towerCost,upgrade:upgradeSelected,cycleTarget:cycleTarget,ability:useAbility,surge:function(){return S.surgeT||0;},surgeMul:surgeMul,callEarly:canCallEarly,callWaveEarly:callEarly,scene:function(){return scene;},camera:function(){return camera;},audio:function(){return {ctx:AC?AC.state:null,sfx:S.sound,music:S.music,volume:S.volume,step:musicStep,loop:musicLoop,voices:audioVoices,intensity:AC?musicIntensity():null,track:currentTrack,desiredTrack:desiredTrack,bpm:TRACKS[currentTrack].bpm,tracks:Object.keys(TRACKS)};},setMusicTrack:setMusicTrack,scheduleMusicStep:scheduleMusicStep,ensureAudio:ensureAudio,sfx:sfx,deaths:function(){return S.deaths.length;},boom:function(){return boomFx.length;},pieces:function(){return activePieces();},moveBiscuit:orderBiscuitMove,aimSalt:function(t,a){ if(t&&!t.aimLocked){t.aimWant=a;} },toggleAimLock:toggleAimLock,pellets:function(){return S.pellets.length;},saltZones:function(){return S.saltZones.length;},perks:PERKS,mutators:MUTATORS,openDraft:openDraft,pickPerk:pickPerk,score:runScore,scoreMult:scoreMult,sell:sellSelected,sellValue:sellValue,sellFullRefund:sellFullRefund,report:renderReport,
-version:GAME_VERSION,tier4:TIER4,tier4Cost:tier4Cost,choosePath:choosePath,standPayout:standPayout,resetCamera:resetCamera,buffPanel:function(){return buffPanelOpen;},setBuffPanel:setBuffPanel,camState:function(){return {az:camAz,baseAz:camBaseAz(),effAz:camEffAz(),azGoal:camAzGoal,azMax:CAM_AZ_MAX,yawFit:camYawFit(),fadeMats:houseFadeMats.length,fadeOpacity:houseFadeMats.length?houseFadeMats[0].opacity:null,pol:camPol,zoom:camZoom,dist:camDist,tx:camTX,ty:camTY,cols:COLS,rows:ROWS,xl:isXLMap(),pan:panMode(),fov:camera?camera.fov:null,aspect:camera?camera.aspect:null};},
+version:GAME_VERSION,perf:function(){return {tier:effectiveQuality(),qualityLevel:qualityLevel,crowdQuality:crowdQuality,load:Math.round(perfLoadScore()),frameMs:Math.round(qualityFrameMs*10)/10,pixelRatio:renderer?renderer.getPixelRatio():null,particleCap:particleCapNow(),flameCap:flameCapNow(),floaterCap:floaterCapNow(),shadows:!!(sunLight&&sunLight.castShadow),crowdFxMul:crowdFxMul()};},tier4:TIER4,tier4Cost:tier4Cost,choosePath:choosePath,standPayout:standPayout,resetCamera:resetCamera,buffPanel:function(){return buffPanelOpen;},setBuffPanel:setBuffPanel,camState:function(){return {az:camAz,baseAz:camBaseAz(),effAz:camEffAz(),azGoal:camAzGoal,azMax:CAM_AZ_MAX,yawFit:camYawFit(),fadeMats:houseFadeMats.length,fadeOpacity:houseFadeMats.length?houseFadeMats[0].opacity:null,pol:camPol,zoom:camZoom,dist:camDist,tx:camTX,ty:camTY,cols:COLS,rows:ROWS,xl:isXLMap(),pan:panMode(),fov:camera?camera.fov:null,aspect:camera?camera.aspect:null};},
 camRotate:function(d){ rotateCam(d); updateCamera(); return camAz; },
 spinScale:camSpinScale,spinBoost:camSpinScale,spinTap:camTapStep,spinHold:camHoldStep,spinKey:camKeyStep,spinEase:camEaseRate,
 camNudge:function(d){ nudgeCam(d); return camAzGoal; },
