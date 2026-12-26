@@ -880,6 +880,54 @@
   .vsSabName{font-size:14.5px;font-weight:900;color:var(--ink);}
   .vsSabCost{color:#ff8fab;}
   .vsSabDesc{font-size:12px;font-weight:600;color:var(--dim);line-height:1.4;}
+  /* v1.19.0: sabotage cards, selection tray, turn recap */
+  .vsSab{position:relative;width:100%;cursor:pointer;color:inherit;font:inherit;}
+  .vsSab.afford{border-color:rgba(255,143,171,.75);
+    box-shadow:0 0 0 1px rgba(255,143,171,.35),0 4px 14px rgba(0,0,0,.35);}
+  .vsSab.picked{border-color:var(--gold);background:linear-gradient(180deg,rgba(120,80,60,.95),rgba(70,45,70,.95));
+    box-shadow:0 0 0 1.5px rgba(255,201,94,.6);}
+  .vsSab.rec{border-color:rgba(255,217,122,.85);}
+  .vsSabTag{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.08em;
+    text-transform:uppercase;color:#ffd0dd;background:rgba(90,44,62,.8);
+    border:1px solid rgba(255,143,171,.5);border-radius:999px;padding:1px 7px;margin-left:6px;
+    vertical-align:2px;white-space:nowrap;}
+  .vsSabTag.recTag{color:#3a1e05;background:linear-gradient(180deg,#ffd97a,#f5a03a);
+    border-color:#ffe1a0;}
+  .vsSabMeta{font-size:11.5px;font-weight:800;color:#cdbcf0;line-height:1.4;}
+  .vsSabMeta .need{color:#ffb0a0;}
+  .vsSabMeta .ok{color:#8fe3c0;}
+  .vsSabCount{position:absolute;top:8px;right:10px;background:var(--gold);color:#3a1e05;
+    font-size:12px;font-weight:900;border-radius:999px;padding:1px 8px;}
+  .vsTierBar{background:rgba(58,30,52,.65);border:1px solid rgba(255,143,171,.5);
+    border-radius:14px;padding:9px 12px;margin:0 0 10px;font-size:13px;line-height:1.5;}
+  .vsTierBar b{color:#ff8fab;}
+  .vsTierBar .vsDim{display:block;}
+  .vsWallet{display:flex;flex-wrap:wrap;gap:6px 14px;background:rgba(34,22,56,.65);
+    border:1px solid var(--line);border-radius:14px;padding:9px 12px;margin:0 0 10px;
+    font-size:13.5px;font-weight:700;}
+  .vsWallet b{color:#ff8fab;}
+  .vsWallet .maxed{color:#ffd97a;}
+  .vsTray{background:rgba(70,45,30,.55);border:1px solid rgba(255,201,94,.55);
+    border-radius:14px;padding:9px 12px;margin:10px 0 0;font-size:13px;line-height:1.5;}
+  .vsTray b{color:var(--gold);}
+  .vsTrayRow{display:flex;align-items:center;gap:8px;margin-top:5px;}
+  .vsTrayRow span{flex:1;min-width:0;}
+  .vsTrayX{flex:0 0 auto;min-width:38px;min-height:38px;border-radius:11px;font-size:14px;
+    background:rgba(90,40,44,.6);border-color:rgba(255,122,107,.6);color:#ffd0c8;}
+  .vsTrayBtns{display:flex;gap:8px;margin-top:9px;}
+  .vsTrayBtns button{flex:1;min-height:44px;border-radius:12px;font-size:13.5px;}
+  .vsRecap{background:rgba(34,22,56,.65);border:1px solid var(--line);
+    border-radius:14px;padding:10px 12px;margin:0 0 10px;font-size:13px;line-height:1.55;}
+  .vsRecap h3{margin:0 0 6px;font-size:15px;color:var(--gold);font-family:Georgia,serif;}
+  .vsRecap b{color:var(--gold);}
+  .vsRecapGrid{display:grid;grid-template-columns:1fr 1fr;gap:3px 14px;}
+  @media (max-width:380px){ .vsRecapGrid{grid-template-columns:1fr;} }
+  .vsRecap .rk{color:var(--dim);font-weight:700;}
+  .vsTimeline{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+  .vsWaveChip{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;
+    background:rgba(46,90,52,.55);border:1px solid rgba(143,227,192,.45);color:#d8ffe9;}
+  .vsWaveChip.hurt{background:rgba(90,40,44,.55);border-color:rgba(255,122,107,.55);color:#ffe0d8;}
+  .vsRecapHide{float:right;min-width:36px;min-height:36px;border-radius:10px;font-size:13px;}
   .vsShareBtn{font-size:19px;min-height:66px;border-radius:17px;letter-spacing:.01em;}
   .vsLinkNote{color:var(--dim);font-size:12.5px;font-weight:700;text-align:center;
     line-height:1.45;margin:7px 2px 0;}
@@ -1112,13 +1160,14 @@
           <li><b>Bug Zapper</b> chains lightning through packs. <b>Box Fan</b> slows and pushes back light critters. <b>Cooler</b> chills and periodically freezes. <b>Firework Mortar</b> lobs big splash shells. <b>Flypaper</b> goes on the rug itself: heavy slow and damage until it wears out.</li>
           <li><b>Upgrades:</b> tap a placed tower to upgrade it to level 2 and 3 (more damage, range, and a stronger signature effect), switch its <b>targeting</b> (First / Last / Strong / Close), or sell it back. <b>Selling (v1.9.0):</b> a tower that hasn't killed anything yet sells for a <b>full refund</b> of everything invested — placement, upgrades, and Tier-4 path — so a misplaced tower costs nothing to take back. Once it gets its <b>first kill</b>, selling returns <b>70%</b> of everything invested. The Lemonade Stand works the same way by payout instead: full refund until its <b>first payout</b>, 70% after. Support towers count kills only. The sell button always shows the exact amount, and labels a full refund while you still have one. The ♻️ Full Refunds perk makes every sale 100%, kills or not.</li>
           <li><b>Tier-4 paths (v1.8.0):</b> a level-3 tower can take one of <b>two branching paths</b> — a permanent identity choice that changes how it fights <i>and</i> how it looks (warm coral trim vs cool blue trim, with the path's icon floating over it). Twin Barrels or Long Barrel for the Salt Gatling, Zoomies Boots or Mega BOOF for Biscuit, Bear Trap or Cheese Wheel for the Rat Trap, Deadeye or Salt Shrapnel for the Salt Sniper… every one of the 44 towers forks differently. Paths cost about 1.75× the level-3 upgrade, so they're a late-campaign / Endless purchase. The choice is permanent for that tower — sell and rebuild if you want the other road. Tap a level-3 tower to see both options with prices.</li>
-          <li><b>⚔ VS Duel (v1.15.0):</b> two houses, turn-based. Both players defend the <b>same map on the same seed</b> (identical night events and golden critters), each with their own towers, lemonade, lights, perks, and ability cooldowns, in alternating <b>rounds of 5 waves</b>. Kills earn <b>😈 mischief</b> (1 per critter, 5 per golden, 10 per boss); after your round you spend it on <b>sabotage</b> — moth swarm, golden moth, rat pack, beetle squad, or a mantis mini-boss (max 3 per round, one boss) — queued into your opponent's next round and shown in their wave preview. Then tap the big <b>📤 Send challenge link</b> button and pick Messages — the other phone taps the link and the duel opens right at their turn, nothing to copy or paste. (The link points at the game's public home, so it works no matter where you sent it from. A tiny match code — about 70 characters early on — stays tucked away as backup, and <b>VS Duel → Join</b> still opens a pasted code.) A QR code covers same-room play. They play their round and send a challenge link back. Pass-and-play on one phone works too. <b>Longest survival wins:</b> if the first player to play a round loses their lights, the other must survive that same round to win; if both fall in it, survival wave, then score, then kills decide. Past wave 50 the duel rolls into endless scaling until a house falls. The second house starts with 😈 25 mischief. No server and no account — the code is the match, and its checksum catches copy-paste damage (it's a friendly game, not a vault). A duel never touches your solo run save, bests, or daily.</li>
+          <li><b>⚔ VS Duel:</b> two houses, turn-based. Both players defend the <b>same map on the same seed</b> (identical night events and golden critters), each with their own towers, lemonade, lights, perks, and ability cooldowns, in alternating <b>rounds of 5 waves</b>. Kills earn <b>😈 mischief</b> — 4 per critter in waves 1–10, +4 more per critter every 10 waves after that (golden ×5, boss ×15) — <b>capped at 10,000</b>; overflow past the cap is lost, so spend it. After your round you pick <b>sabotage</b> from cards (max 3 picks, one boss): tap to select, check the tray, undo or clear freely — nothing is spent until you send. The menu <b>levels up every 10 waves</b> (Tier I moths/rats/beetles/mantis → Tier II wasps/spiders/ladybugs/King Beetle → Tier III bats/hornets/tarantulas/Stink King → Tier IV crows/widows/centipedes/Fox → Tier V bee storm/June bugs/tarantula brood/Coyote → Tier VI Endless Court past wave 50, scaling forever), each card showing exactly what it sends and which wave of their turn it lands on, telegraphed in their wave preview too. Your turn also sends a <b>quick recap</b> of your 5 waves — lights, leaks, builds, abilities, sabotage faced, MVP, wave-by-wave timeline — which the other player sees before they build. Then tap the big <b>📤 Send challenge link</b> button and pick Messages — the other phone taps the link and the duel opens right at their turn, nothing to copy or paste. (The link points at the game's public home, so it works no matter where you sent it from. A tiny match code stays tucked away as backup, and <b>VS Duel → Join</b> still opens a pasted code — including old PD3/PDVS codes.) A QR code covers same-room play. Pass-and-play on one phone works too. <b>Longest survival wins:</b> if the first player to play a round loses their lights, the other must survive that same round to win; if both fall in it, survival wave, then score, then kills decide. Past wave 50 the duel rolls into endless scaling until a house falls. The second house starts with 😈 75 mischief. No server and no account — the code is the match, and its checksum catches copy-paste damage (it's a friendly game, not a vault). A duel never touches your solo run save, bests, or daily.</li>
           <li><b>Abilities</b> recharge only while a wave is running — cooldowns pause between waves (⏸), so there's no waiting out Lemonade Rush for free lemonade: <b>Porch Light Blast</b> (v1.14.7) <b>instantly kills every non-boss critter on the map</b> — burrowed, camo, mid-leap, golden, even the beaver dam; kills pay normal lemonade and credit the tower that last hit them, and ladybugs' split babies get zapped too. <b>Bosses and mini-bosses survive</b> but take a heavy chunk — <b>25% of their max health</b> (never lethal). <b>Sprinkler Surge</b> hoses the whole rug back <b>and every tower attacks twice as fast for 10 seconds</b> — Biscuit, the Gnome, and the Roomba included; continuous towers (hose, fan, vacuum, heater, laser, gatling stream, Roomba suction) deal double per second, cooldown towers cycle twice as often. Re-casting Surge refreshes the 10 seconds, never stacks to 4×, and the timer pauses between waves like the cooldowns. Lemonade Rush pays out instantly. <b>Call the next wave early</b> once everything has spawned for bonus lemonade, or toggle <b>Auto</b> and let waves roll.</li>
           <li>Drag to orbit the 3D porch, pinch or scroll to zoom — zoom in close and dragging scrolls across the map instead (on The Fountain Garden XL — side-on like the other maps, gate left and house right — dragging always scrolls along the grounds; ⌂ Reset view frames the whole estate). <b>Spin the map left or right</b> (v1.14.4) with a <b>two-finger twist</b> (it combines with pinch-zoom), the <b>⟲ ⟳ buttons</b> by Reset view (tap to nudge, hold to keep turning), or the <b>Q / E</b> keys — up to about 60° either way on every map, and ⌂ Reset view straightens it back out. On the Fountain Garden the spin is deliberately much slower and smoother (v1.14.8) — a twist turns it only about a third as far as on the other maps, tapping ⟲ ⟳ nudges about 7°, holding turns slowly, Q / E step gently, and the angle eases toward where you set it instead of jumping, so it never feels choppy. When the whole map is framed, spinning pulls the camera back just enough to keep it in view. Cozy / Classic / Spicy set the stakes; win with lights to spare for up to three stars, then keep going in <b>Endless night</b>.</li>
           <li>More critters keep arriving: <b>ant trails</b> and <b>aphid swarms</b> (AoE checks), <b>crickets</b> that hop then pause, <b>spiders</b> that ignore slow, <b>wasps</b> that enrage when wounded, weaving <b>butterflies</b>, a tanky <b>snail</b>, <b>slugs</b> whose slime speeds up followers, a <b>centipede</b> that slows as segments die, burrowing <b>earwigs</b>, tower-chewing <b>termites</b>, a speed-buffing <b>cicada</b>, knockback-immune <b>June bugs</b>, <b>roly-polies</b> that curl and roll when first hit, and the leaping, freeze-immune <b>praying mantis</b> mini-boss.</li>
           <li>More towers: <b>Rat Trap</b> (v1.10.0) is the boss-stopper — cheese-baited, it <b>SNAPS</b> on the biggest critter in reach for <b>+50% damage against bosses</b> and <b>holds it in place</b> (bosses 3 seconds) while everything else pours it on, then re-arms; bosses shrug off repeat holds, and fliers sail right over it. <b>Bubble Machine</b> traps light critters in bubbles, <b>Patio Heater</b> (v1.9.0) auto-aims a cone of propane heat: light critters get <b>blown backward</b> by the hot blast, everything in the cone <b>catches burning</b> (and keeps burning a bit after it escapes), and moths and other low fliers roast fastest — heavy critters and bosses resist the push but still burn, <b>String Light Turret</b> rapid-fires light and sees pale moths, <b>Mothball Launcher</b> lobs mothballs whose fumes strip armor, <b>Tiki Torch</b> burns and spreads fire, <b>Speaker</b> stuns with bass, <b>Hose Cannon</b> soaks critters for +50% electric damage, <b>Scarecrow</b> frightens critters backward, <b>Vacuum</b> sucks light critters back, and <b>Moon Lamp</b> buffs nearby towers and reveals pale moths.</li>
           <li>Newer arrivals: zigzagging <b>silverfish</b>, <b>cockroaches</b> that revive once unless finished with salt (including Salt Sniper slugs or while 🧂 Salted), fire, or fireworks, hopping <b>fleas</b> ground towers can't target mid-hop, <b>ticks</b> that latch onto a tower and disable it until killed, drilling armored <b>carpenter bees</b> (anti-air!), burst-charging <b>hornets</b>, a <b>black widow</b> whose web slows nearby towers' fire rate, a knockback-immune <b>tarantula</b> tank, a lemonade-stealing <b>crow</b> (shoot it down on the way out to recover the loot), burrowing <b>gophers</b>, the feinting <b>Fox</b> boss, and — in Endless — the howling <b>Coyote</b>, whose howl speeds up everything behind it. Your active perks, mutators, support-tower buffs, and night-event effect live in the <b>Buffs tab</b> on the left edge, so they never cover the board.</li>
           <li><b>Late-Endless bosses (v1.5.0):</b> from Endless wave 25 the new royals creep into the boss rotation, and from <b>wave 100</b> they own it (two at once past Endless 75): the flying <b>Queen Bee</b> (spawns escorts, <b>bursts into a bee swarm where she dies</b>), <b>Widow Matriarch</b> (webs many towers, spiderlings on death), <b>Tarantula King</b> (sheds armor plates, faster each phase), <b>Ant Queen</b> (lays ant trails), <b>Termite King</b> (gnaws towers), <b>Scorpion</b> (stings Biscuit/your towers; salt &amp; mothball fumes strip him), <b>Rattlesnake</b> (rattles, then strikes), <b>Bobcat</b> (short leap over kill zones, long vulnerable stalk), <b>Wild Boar</b> (charges, enrages under 30%), and the <b>Beaver</b> (builds a projectile-absorbing stick dam; vulnerable while building). Bestiary has the counters.</li>
+          <li><b>v1.19.0 — VS Duel sabotage tiers, a 10,000 mischief cap, and turn recaps. 😈</b> The duel keeps its <b>alternating rounds of 5 waves</b>, but the sabotage menu now <b>levels up every 10 waves</b>: Tier I Porch Pests (waves 1–10: moths, rats, beetles, mantis), Tier II Garden Raiders (11–20: wasps, spiders, ladybugs, King Beetle), Tier III Night Hunters (21–30: bats, hornets, tarantulas, Stink King), Tier IV Porch Predators (31–40: crows, black widows, centipedes, the Fox), Tier V Snack Thieves (41–50: bee storm, June bugs, tarantula brood, the Coyote), and Tier VI Endless Court (51+: hornet tempest, silverfish surge, armor column, Queen Bee) — past wave 60 the Endless menu keeps the same prices but its critters keep growing in number and toughness every 10 waves. Each tier keeps the same five choices — swarm, golden gamble, rush, armor, boss (max 3 picks, one boss). <b>Mischief is rescaled and caps at exactly 10,000</b>: kills pay 4 mischief per critter in Tier I, rising by 4 each tier (golden ×5, boss ×15), so late-game menus are affordable but hoarding past the cap wastes overflow. Sabotage is now a <b>card step</b>: every card shows its cost, exactly what it sends, its tier, and which wave of their turn it lands on; unaffordable cards say how much more you need; tap to select, remove from the tray (or Undo/Clear) any time before sending — nothing is spent until you send. One card is marked <b>⭐ Recommended</b> with its reason, never auto-picked. And each turn now travels with a <b>quick recap</b>: waves held, lights before → after, critters shooed/leaked, lemonade and mischief earned, towers built/upgraded/sold, abilities and perk used, sabotage faced and whether it was stopped, the turn MVP, and a wave-by-wave mini timeline — shown to the next player before they build, and to you before you pick sabotage. Old duel codes and links (PD3/PDVS) still open; their mischief is tripled into the new scale, and they simply have no recap for the turn already played. New codes start with PD4. Solo modes and saves untouched.</li>
           <li><b>v1.18.1 — a little description on every tower card.</b> All <b>44 towers</b> now show a short descriptor under their name in the shop — 🍋 Wave income, 🏮 Slow + reveal, 🪤 Boss root, 🎯 Whole-map shot, and so on — in every tab (All · Damage · Control · Support · Rare), including a Rare that's already on board. Cards are a touch wider and uniform so names, descriptors, and prices line up while you scroll, and the shop tabs and ability buttons fit cleanly on phone and desktop. Crowded late waves also <b>ease visual effects automatically</b> (fewer particles and glow sprites, gentler render resolution and shadows on packed boards, restoring as the porch thins) to help phones stay cooler — visual only, no gameplay, price, or balance changes, and old saves and duel codes still open.</li>
           <li><b>v1.18.0 — four new Support towers! 🐾🔌🛠️🧂</b> The roster grows to <b>44 towers</b> (Support 4 → <b>8</b>, nine Rares): 🐾 <b>Dog House</b> (850) buffs Biscuit, Wiener Dog, Chicken Coop hens, and the Giant Rooster; 🔌 <b>Extension Cord</b> (750) links electric towers for range, chain jumps, and charge; 🛠️ <b>Tool Bench</b> (800) speeds veterancy XP and recovery from disables, webs, and ticks; 🧂 <b>Salt Barrel</b> (650) stocks Salt Gatling, Salt Sniper, and Package Cannon Salt Bursts, and buffed salt leaves critters <b>🧂 Salted</b>. Repeat supports diminish (100% / 35% / 15% / 5%…) with hard caps, so buff-stacking helps without becoming mandatory. Four new neighbor synergies: 🏠 Home Sweet Home, 🔋 Fully Charged, 🛠️ Handy Helper, 🧂 Salt Reserve. Everything works in Daily Challenge, autosave/Continue, and VS Duel — old saves and old duel codes still open.</li>
           <li><b>v1.17.0 — five new normal towers + the Giant Rooster! 🐓</b> The roster grows to <b>40 towers</b> (nine Rares): 🪰 <b>Fly Swatter</b> (180) slaps fliers silly, every fifth slap wide; 🕯️ <b>Citronella Candle</b> (300) slows insects and keeps ticks off nearby towers; 🍂 <b>Leaf Blower</b> (700) is an aimable cone that shoves critters back through flying debris; 🎾 <b>Tennis Ball Machine</b> (650) rapid-fires ricocheting tennis balls; 🐔 <b>Chicken Coop</b> (800) sends its hens out to peck, then they go back inside to rest — more chickens at higher levels (2 / 3 / 4, then 7 or 5 at Tier-4). And the new Rare, 🐓 <b>Giant Rooster</b> (2,800): place his perch and he <b>roams the track near it</b>, chasing and pecking critters in his territory and crowing shockwaves, while nearby coops get braver hens. Four new neighbor synergies: 🕯️ Campfire Citronella, 🍂 Leaf Storm, 🎾 Fetch Frenzy, 🐓 Backyard Flock. Everything works in Daily Challenge, autosave/Continue, and VS Duel — old saves and old duel codes still open.</li>
@@ -1186,7 +1235,7 @@
           <li>50 waves in five acts. Bosses: the opossum (15), the King Beetle (25), the Stink King (35), a raccoon pair (45), and the <b>Raccoon King</b> on wave 50 — who will grab the snack bowl right off the snack table and carry it back out if you let him — stop the carrier!</li>
         </ul>
       </details>
-      <div class="credits"><b>Porch Defense</b> v1.18.1<br />
+      <div class="credits"><b>Porch Defense</b> v1.19.0<br />
       Made with lemonade, string lights, and one very good dog.<br />
       Privacy: no data is collected, ever. Your bests, achievements, bestiary, and settings are saved only on this device.</div>
     </div>
@@ -1198,7 +1247,7 @@
   <div id="startMenu" class="show" role="dialog" aria-label="Porch Defense start menu">
     <div class="startPanel">
       <h1>Porch Defense</h1>
-      <p class="whatsNew">✨ v1.18.1 — every one of the 44 tower cards now shows a little description under its name, and crowded late waves ease their visual effects automatically to help phones stay cooler.</p>
+      <p class="whatsNew">✨ v1.19.0 — VS Duel sabotage grows up: a stronger menu every 10 waves (wasps and a King Beetle by wave 11, the Coyote by wave 41, an ever-scaling Endless Court past 50), mischief now caps at 10,000, sabotage picks are tap-to-select cards with a clear tray and a ⭐ Recommended pick, and every duel turn carries a quick recap of the last 5 waves to the other phone.</p>
       <p class="tagline">The garden is coming for the snacks — on the porch, in the basement, across the yard, over the roof, and up through the attic hatch, and through the Fountain Garden. Seven maps, each with its own tune. Hold the string lights through 50 waves, then brave the endless night — or duel another house by challenge link in the ⚔ VS Duel.</p>
       <div class="menuLabel">Map</div>
       <div class="mapSelect" id="startMapBar" role="group" aria-label="Choose a map">
@@ -1257,7 +1306,7 @@
       </div>
       <div class="vsCard" id="vsCard">
         <div class="vsTitle">⚔ VS Duel <span>two houses · turn-based · share a link</span></div>
-        <div id="vsDesc">Two houses, same map and waves, alternating rounds of 5. Kills earn 😈 mischief for sabotage. Send a challenge link between two phones — they tap and play — or pass-and-play on one. Longest survival wins.</div>
+        <div id="vsDesc">Two houses, same map and waves, alternating rounds of 5. Kills earn 😈 mischief (cap 10,000) for sabotage that levels up every 10 waves, and every turn sends a quick recap. Send a challenge link between two phones — they tap and play — or pass-and-play on one. Longest survival wins.</div>
         <div class="vsBtns" id="vsBtns"></div>
       </div>
       <button id="resumeBtn">Resume current game</button>
@@ -1271,7 +1320,7 @@
         <button id="startMusicBtn">♫ Background tune</button>
         <button id="startHapticsBtn" class="setToggle" aria-label="Toggle haptic feedback">Haptics on</button>
       </div>
-      <div class="credits"><b>Porch Defense</b> v1.18.1 · No data collected — saves stay on your device.</div>
+      <div class="credits"><b>Porch Defense</b> v1.19.0 · No data collected — saves stay on your device.</div>
     </div>
   </div>
   <!-- VS Duel sheet: create / join / turn intro / sabotage / match code -->
@@ -2019,7 +2068,7 @@ function getWave(i){
    to an in-memory store and simply lasts for the session. A corrupted
    or foreign save is sanitized field-by-field, never trusted raw. */
 /* === save system start === */
-var GAME_VERSION="1.18.1";
+var GAME_VERSION="1.19.0";
 var SAVE_KEY="porch-defense-save-v1";
 var saveStore=null, storageOK=false;
 try{
@@ -4917,7 +4966,7 @@ function queueWave(idx){
   if(VS){ /* opponent's sabotage joins this wave */
     vsSabotageGroups(VS.players[VS.turn].queue,idx).forEach(function(g){
       for(var si=0;si<g[1];si++)
-        S.spawnQueue.push({type:g[0],gap:g[2],hpMul:g[3]||1,scaleWave:idx,sabotage:true});
+        S.spawnQueue.push({type:g[0],gap:g[2],hpMul:g[3]||1,scaleWave:idx,sabotage:true,sabId:g[4]||null});
     });
   }
   var gold=goldenForWave(idx);
@@ -4946,6 +4995,7 @@ function useAbility(kind){
   if(S.phase==="won"||S.phase==="lost"||S.draftOpen||S.abilities[kind]>0) return;
   if(kind!=="rush" && !S.enemies.length){ toast("No critters on the porch yet — save it."); return; }
   S.abilities[kind]=abilityCd(kind);
+  if(VS) vsTrackAbility(kind);
   if(kind==="blast"){
     /* v1.14.7: Blast kills everything but bosses. Every non-boss
        critter on the map dies instantly — burrowed, camo, mid-leap,
@@ -5036,6 +5086,7 @@ function upgradeSelected(){
   var uc=upgradeCost(t); if(!uc) return;
   if(S.lemonade<uc){ toast("Not enough lemonade to upgrade ("+fmt(uc)+")."); sfx("error"); return; }
   S.lemonade-=uc; S.stats.spent+=uc; t.invested=(t.invested||t.paid||0)+uc; t.lvl++; invalidateRanges();
+  if(VS) vsTrackUpgrade(t.type);
   computeSupportBuffs();
   if(t.type==="flypaper") t.wear=[16,26,40][t.lvl-1];
   t.meshDirty=true;
@@ -5089,6 +5140,7 @@ function choosePath(which){
   var pd=TIER4[t.type][which];
   S.lemonade-=cost; S.stats.spent+=cost; t.invested=(t.invested||t.paid||0)+cost;
   t.path=which; invalidateRanges(); computeSupportBuffs();
+  if(VS) vsTrackUpgrade(t.type); /* Tier-4 pick counts as an upgrade in the recap */
   if(t.type==="flypaper"&&which==="B") t.wear=(t.wear||0)+20; /* honey trap: fresh stickiness */
   t.meshDirty=true;
   var col=which==="A"?"#ff8a5e":"#7ad0ff";
@@ -5305,6 +5357,7 @@ function openDraft(){
 function pickPerk(id){
   if(!S.draftOpen||!PERK_BY_ID[id]) return;
   S.perks.push(id); invalidateRanges();
+  if(VS) vsTrackPerk(id);
   SESSION.perksPicked[id]=(SESSION.perksPicked[id]||0)+1;
   buzz(12); saveSoon();
   if(id==="repair"){ S.maxLives+=2; S.lives+=2; buildLights(); }
@@ -5949,6 +6002,7 @@ function placeTower(c,r){
   S.towers.push(nt);
   recomputeSynergies(false);
   S.stats.built++; SESSION.built++;
+  if(VS) vsTrackBuild(nt.type);
   S.stats.types[S.selectedType]=true;
   if(Object.keys(S.stats.types).length>=TOWER_ORDER.length) unlockAchievement("alltowers");
   burst(c+0.5,r+0.5,"#ffc95e",10);
@@ -6116,11 +6170,13 @@ function orderBiscuitMove(t,gx,gy){
 }
 function sellSelected(){
   var t=S.selectedTower; if(!t) return;
+  var sellType=t.type;
   if(mut("nosell")){ toast("🔥 Mutator: <b>No Selling</b> this run. That tower is family now."); sfx("error"); return; }
   var full=sellFullRefund(t), refund=sellValue(t);
   S.lemonade+=refund;
   S.stats.spent=Math.max(0,S.stats.spent-refund); /* spent is net of refunds */
   S.towers.splice(S.towers.indexOf(t),1);
+  if(VS) vsTrackSell(sellType);
   recomputeSynergies(true);
   S.selectedTower=null; S.selectedType=null; panelOpen=false; infoSheet=null;
   toast("Sold the <b>"+TOWERS[t.type].name+"</b> for <b>+"+fmt(refund)+"</b>"
@@ -7172,7 +7228,7 @@ function spawnMinions(e,type,count,spread){
 }
 function killEnemy(e){
   e.dead=true; S.kills++; SESSION.kills++;
-  if(VS) vsEarnMischief(e);
+  if(VS){ vsEarnMischief(e); vsTrackKill(e); }
   if(e.latchTower){ if(e.latchTower._latchedBy===e) e.latchTower._latchedBy=null; e.latchTower=null; }
   if(e.type==="crow"&&e.stolen>0){
     earn(e.stolen);
@@ -7212,6 +7268,7 @@ function killEnemy(e){
     [-0.24,0.24].forEach(function(off){
       var kid=spawnEnemy("ladybuglet",1,Math.max(0,e.progress+off),null,e.route);
       kid.marked=e.marked;
+      if(e.sabotage){ kid.sabotage=true; kid.sabId=e.sabId; }
     });
     S.floaters.push({x:e.x,y:e.y-0.62,txt:"split!",t:0,color:"#ff9d9d"});
     sfx("split");
@@ -7293,6 +7350,7 @@ function leak(e){
   var n=e.leakOverride||ENEMIES[e.type].leak; /* carrying the bowl out costs the full boss leak */
   var before=S.lives;
   S.lives=Math.max(0,S.lives-n);
+  if(VS) vsTrackLeak(e,before-S.lives);
   for(var i=before-1;i>=S.lives;i--) refreshLights(i);
   startDeathFx(e,"leak"); /* small disappointed poof at the snack table */
   buzz(isBoss(e)?[60,40,90]:45);
@@ -7748,7 +7806,9 @@ function update(dt){
         S.spawnCount++;
         if(S.spawnCount%3===0) route=1;
       }
-      spawnEnemy(next.type,next.hpMul,0,next.scaleWave,route);
+      var spawnedE=spawnEnemy(next.type,next.hpMul,0,next.scaleWave,route);
+      if(next.sabotage){ spawnedE.sabotage=true; spawnedE.sabId=next.sabId||null;
+        if(VS) vsTrackSabSpawn(); }
       S.spawnTimer=next.gap;
     }
   }
@@ -18292,23 +18352,165 @@ document.addEventListener("keydown",function(ev){
 /* === vs pure start === */
 var VS=null; /* live match, or null in solo play */
 var VS_ROUND_WAVES=5;
+/* Sabotage menu (v1.19.0): five roles — swarm, golden gamble, rush,
+   armor, boss — and the whole menu levels up every 10 waves of the
+   RECIPIENT's upcoming turn: Tier I waves 1-10, II 11-20, III 21-30,
+   IV 31-40, V 41-50, VI 51+ (Endless Court: same prices from then
+   on, but counts and toughness keep scaling every 10 waves, since
+   mischief caps at 10,000). Indices 0-4 are the original five picks,
+   so sabotage queued by an old duel code still sends the same
+   critters. off = which wave of their 5-wave turn it lands on (0-4).
+   groups = [type,count,gapSeconds,hpMul?] like wave scripts. */
 var VS_SABOTAGE=[
-  {id:"moths",  icon:"🦋", name:"Moth Swarm",     cost:45,
-   desc:"12 moths join wave 2 of their round.", groups:[["moth",12,0.55]], off:1},
-  {id:"golden", icon:"✨", name:"Golden Moth",    cost:60,
-   desc:"A fast golden moth on wave 4. If they catch it, they profit — a gamble.",
-   groups:[["goldenmoth",1,0.9]], off:3},
-  {id:"rats",   icon:"🐀", name:"Rat Pack",       cost:75,
-   desc:"10 rats scurry in on wave 3.", groups:[["rat",10,0.6]], off:2},
-  {id:"beetles",icon:"🪲", name:"Beetle Squad",   cost:90,
-   desc:"4 armored beetles lumber in on wave 3. Sprinklers beware.",
+  /* Tier I · waves 1-10 · Porch Pests */
+  {id:"moths",  tier:1, role:"Swarm",  icon:"🦋", name:"Moth Swarm",     cost:150,
+   flavor:"Splash bait for the string lights.", groups:[["moth",12,0.55]], off:1},
+  {id:"golden", tier:1, role:"Gamble", icon:"✨", name:"Golden Moth",    cost:200,
+   flavor:"If they catch it, they profit — a gamble.", groups:[["goldenmoth",1,0.9]], off:3},
+  {id:"rats",   tier:1, role:"Rush",   icon:"🐀", name:"Rat Pack",       cost:250,
+   flavor:"Fast feet, faster snack raids.", groups:[["rat",10,0.6]], off:2},
+  {id:"beetles",tier:1, role:"Armor",  icon:"🪲", name:"Beetle Squad",   cost:300,
+   flavor:"Armored — sprinklers bounce off. Sprinklers beware.",
    groups:[["beetle",4,1.6]], off:2},
-  {id:"mantis", icon:"👑", name:"Mantis Mini-Boss",cost:220,boss:true,
-   desc:"A praying mantis crashes the last wave of their round. A boss — Blast won't kill it.",
-   groups:[["mantis",1,1.0,0.9]], off:4}
+  {id:"mantis", tier:1, role:"Boss",   icon:"👑", name:"Mantis Mini-Boss",cost:700,boss:true,
+   flavor:"A boss — Blast won't kill it.", groups:[["mantis",1,1.0,0.9]], off:4},
+  /* Tier II · waves 11-20 · Garden Raiders */
+  {id:"wasps",  tier:2, role:"Swarm",  icon:"🐝", name:"Wasp Sting",     cost:400,
+   flavor:"They enrage when wounded — finish them fast.", groups:[["wasp",14,0.5]], off:1},
+  {id:"goldenraccoon",tier:2, role:"Gamble", icon:"✨", name:"Golden Raccoon", cost:550,
+   flavor:"A fat golden prize with legs. Catch it or fund them.",
+   groups:[["goldenraccoon",1,0.9]], off:3},
+  {id:"spiders",tier:2, role:"Rush",   icon:"🕷️", name:"Spider Rush",    cost:700,
+   flavor:"Spiders ignore slow — pure speed check.", groups:[["spider",12,0.45]], off:2},
+  {id:"ladybugs",tier:2, role:"Armor", icon:"🐞", name:"Ladybug Armor",  cost:850,
+   flavor:"Pop a shell and two ladybuglets spill out.", groups:[["ladybug",6,1.8]], off:2},
+  {id:"kingbeetle",tier:2, role:"Boss",icon:"👑", name:"King Beetle",    cost:1800,boss:true,
+   flavor:"Armored royalty with a beetle escort. A boss — Blast won't kill it.",
+   groups:[["kingbeetle",1,1.0],["beetle",4,1.4]], off:4},
+  /* Tier III · waves 21-30 · Night Hunters */
+  {id:"bats",   tier:3, role:"Swarm",  icon:"🦇", name:"Bat Cloud",      cost:800,
+   flavor:"A fluttering anti-air exam.", groups:[["bat",18,0.4]], off:1},
+  {id:"goldenpair",tier:3, role:"Gamble", icon:"✨", name:"Golden Pair", cost:1100,
+   flavor:"Two golden paydays on legs. Generous — or cruel.",
+   groups:[["goldenraccoon",1,0.9],["goldenmoth",1,0.9]], off:3},
+  {id:"hornets",tier:3, role:"Rush",   icon:"🐝", name:"Hornet Squadron",cost:1400,
+   flavor:"Burst-charging and furious.", groups:[["hornet",12,0.55]], off:2},
+  {id:"tarantulas",tier:3, role:"Armor",icon:"🕷️", name:"Tarantula Pair",cost:1700,
+   flavor:"Knockback-immune tanks, 3 lights each if they leak.",
+   groups:[["tarantula",2,2.2]], off:2},
+  {id:"stinkking",tier:3, role:"Boss", icon:"👑", name:"Stink King",     cost:3600,boss:true,
+   flavor:"His court disables towers. A boss — Blast won't kill it.",
+   groups:[["stinkking",1,1.0],["skunk",3,1.6]], off:4},
+  /* Tier IV · waves 31-40 · Porch Predators */
+  {id:"crows",  tier:4, role:"Swarm",  icon:"🐦‍⬛", name:"Crow Murder",    cost:1500,
+   flavor:"They steal lemonade on the way through.", groups:[["crow",16,0.5]], off:1},
+  {id:"goldentrio",tier:4, role:"Gamble", icon:"✨", name:"Golden Trio", cost:2000,
+   flavor:"Three golden runners. Their economy or their lights.",
+   groups:[["goldenraccoon",1,0.9],["goldenmoth",2,1.2]], off:3},
+  {id:"widows", tier:4, role:"Rush",   icon:"🕷️", name:"Black Widow Brood",cost:2500,
+   flavor:"Webs slow nearby towers' fire rate.", groups:[["blackwidow",6,1.4]], off:2},
+  {id:"centipedes",tier:4, role:"Armor",icon:"🐛", name:"Centipede Column",cost:3000,
+   flavor:"Armored segments that shed as they die.", groups:[["centipede",5,1.8]], off:2},
+  {id:"fox",    tier:4, role:"Boss",   icon:"🦊", name:"The Fox",        cost:6000,boss:true,
+   flavor:"Feints, dashes, and brings squirrels. A boss — Blast won't kill it.",
+   groups:[["fox",1,1.0],["squirrel",6,0.7]], off:4},
+  /* Tier V · waves 41-50 · Snack Thieves */
+  {id:"bees",   tier:5, role:"Swarm",  icon:"🐝", name:"Bee Storm",      cost:2800,
+   flavor:"Thirty stings looking for a splash tower.", groups:[["bee",30,0.22]], off:1},
+  {id:"goldenstampede",tier:5, role:"Gamble", icon:"✨", name:"Golden Stampede",cost:3600,
+   flavor:"Two golden raccoons, full sprint.", groups:[["goldenraccoon",2,1.6]], off:3},
+  {id:"junebugs",tier:5, role:"Rush",  icon:"🪲", name:"June Bug Charge",cost:4500,
+   flavor:"Knockback-immune armor, arriving in a hurry.", groups:[["junebug",6,1.6]], off:2},
+  {id:"tarantulabrood",tier:5, role:"Armor",icon:"🕷️", name:"Tarantula Brood",cost:5400,
+   flavor:"Tanks in front, web-slingers behind.", groups:[["tarantula",3,2.0],["blackwidow",6,1.2]], off:2},
+  {id:"coyote", tier:5, role:"Boss",   icon:"🐺", name:"The Coyote",     cost:9500,boss:true,
+   flavor:"His howl speeds everything behind him. A boss — Blast won't kill it.",
+   groups:[["coyote",1,1.0],["rat",8,0.5]], off:4},
+  /* Tier VI · waves 51+ · Endless Court (scales every 10 waves) */
+  {id:"hornettempest",tier:6, role:"Swarm", icon:"🌪️", name:"Hornet Tempest",cost:4000,
+   flavor:"The Endless Court opens with weather.", groups:[["hornet",20,0.35],["bee",20,0.2]], off:1},
+  {id:"goldenhorde",tier:6, role:"Gamble", icon:"✨", name:"Golden Horde",cost:5000,
+   flavor:"Three golden raccoons. A fortune, if they can catch it.",
+   groups:[["goldenraccoon",3,1.4]], off:3},
+  {id:"silverfish",tier:6, role:"Rush", icon:"🪳", name:"Silverfish Surge",cost:6000,
+   flavor:"Zigzag silverfish with spiders at their heels.",
+   groups:[["silverfish",18,0.3],["spider",14,0.4]], off:2},
+  {id:"armorcolumn",tier:6, role:"Armor",icon:"🪲", name:"Armor Column",cost:7000,
+   flavor:"Tarantulas and June bugs — nothing here can be pushed.",
+   groups:[["tarantula",4,1.8],["junebug",6,1.4]], off:2},
+  {id:"queenbee",tier:6, role:"Boss",  icon:"👑", name:"Queen Bee Court",cost:9800,boss:true,
+   flavor:"She spawns escorts and bursts into bees. A boss — Blast won't kill her.",
+   groups:[["queenbee",1,1.0],["bee",16,0.35]], off:4}
 ];
 var VS_SAB_BY_ID={}; VS_SABOTAGE.forEach(function(s){ VS_SAB_BY_ID[s.id]=s; });
-var VS_MAX_SAB_PER_SEND=3, VS_MISCHIEF_CAP=350;
+var VS_MAX_SAB_PER_SEND=3, VS_MISCHIEF_CAP=10000;
+var VS_TIER_NAMES=["","Porch Pests","Garden Raiders","Night Hunters",
+  "Porch Predators","Snack Thieves","Endless Court"];
+function vsRoman(n){
+  var table=[[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],
+    [50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]], out="";
+  table.forEach(function(pair){ while(n>=pair[0]){ out+=pair[1]; n-=pair[0]; } });
+  return out||"I";
+}
+/* Which sabotage tier a wave number (1-based) belongs to: the menu
+   levels up every 10 waves, forever. */
+function vsTierForWave(waveNum){
+  return Math.max(1,Math.floor((Math.max(1,waveNum)-1)/10)+1);
+}
+/* Tier of the menu offered against a recipient who has cleared
+   oppWave waves — their next turn starts at oppWave+1. */
+function vsSabotageTier(oppWave){ return vsTierForWave((oppWave||0)+1); }
+function vsSabotageMenu(tier){
+  var t=Math.min(Math.max(1,tier),6);
+  return VS_SABOTAGE.filter(function(def){ return def.tier===t; });
+}
+function vsTierLabel(tier){
+  var name=VS_TIER_NAMES[Math.min(tier,6)];
+  return "Tier "+vsRoman(tier)+" · "+name+(tier>6?" +"+(tier-6):"");
+}
+function vsTierWaveRange(tier){
+  return "waves "+((tier-1)*10+1)+"–"+(tier*10);
+}
+/* Endless Court scaling: past Tier VI the prices stop (the 10,000 cap
+   is the ceiling) but each further 10-wave band sends ~30% more
+   critters, ~30% tougher. Returns fresh group tuples, never mutates
+   the catalog. extra tuple slot [4] carries the sabotage id so
+   spawned critters can be tagged for the turn recap. */
+function vsSabotageScaledGroups(def,tier){
+  var extra=def.tier>=6?Math.max(0,(tier||6)-6):0;
+  var countMul=1+0.3*extra, hpMul=Math.pow(1.3,extra);
+  return def.groups.map(function(g){
+    /* the boss itself never multiplies — escorts and toughness scale */
+    var n=(typeof BOSSES!=="undefined"&&BOSSES[g[0]])
+      ? g[1] : Math.max(1,Math.round(g[1]*countMul));
+    return [g[0],n,g[2],(g[3]||1)*hpMul,def.id];
+  });
+}
+function vsSabotageDesc(def,tier){
+  var parts=vsSabotageScaledGroups(def,tier).map(function(g){
+    var name=(typeof ENEMY_META!=="undefined"&&ENEMY_META[g[0]])
+      ?ENEMY_META[g[0]].name:g[0];
+    if(g[1]>1&&!/s$/.test(name)) name+="s";
+    return g[1]+" × "+name;
+  });
+  return parts.join(" + ")+". "+(def.flavor||"");
+}
+/* Mischief per kill, by the tier of the wave the critter died in:
+   4 per critter in Tier I, +4 each tier; golden x5, boss x15.
+   Sized against the menus: a Tier I turn earns ~250-450, Tier V
+   ~4,700-6,100, Endless enough to bump into the 10,000 cap. */
+function vsMischiefGain(e){
+  var tier=vsTierForWave(((e&&e.waveIdx)!=null?e.waveIdx:0)+1);
+  var base=4*tier;
+  return isBoss(e)?base*15:(e.golden?base*5:base);
+}
+function vsClampMischief(v){
+  return Math.max(0,Math.min(VS_MISCHIEF_CAP,Math.floor(v||0)));
+}
+function vsMischiefText(v){
+  var n=vsClampMischief(v);
+  return fmt(n)+(n>=VS_MISCHIEF_CAP?" / "+fmt(VS_MISCHIEF_CAP)+" MAX":"");
+}
 function vsNum(v,lo,hi,fb){
   return (typeof v==="number"&&isFinite(v))?Math.max(lo,Math.min(hi,v)):(fb==null?lo:fb);
 }
@@ -18323,7 +18525,8 @@ function vsSabotageGroups(queue,waveIdx){
   (queue||[]).forEach(function(q){
     if(q.at!==waveIdx) return;
     var def=VS_SAB_BY_ID[q.id]; if(!def) return;
-    def.groups.forEach(function(g){ out.push(g); });
+    vsSabotageScaledGroups(def,vsTierForWave(waveIdx+1))
+      .forEach(function(g){ out.push(g); });
   });
   return out;
 }
@@ -18516,7 +18719,7 @@ function vsTowerCompact(t){
 }
 function vsPlayerCompact(p){
   return [String(p.name||"Player").slice(0,16),p.wave||0,Math.floor(p.lemonade||0),
-    p.lives||0,p.maxLives||0,Math.round((p.mischief||0)*2),p.kills||0,p.leaked||0,
+    p.lives||0,p.maxLives||0,vsClampMischief(p.mischief)*2,p.kills||0,p.leaked||0,
     p.alive===false?0:1,p.diedWave||0,p.nextPerkWave||10,
     (p.perks||[]).map(function(id){
       return PERKS.map(function(pk){return pk.id;}).indexOf(id); })
@@ -18826,24 +19029,25 @@ function vsNextPerkFor(n){
   for(var i=0;i<n;i++) v=v<40?v+10:v+15;
   return v;
 }
-function vsWriteQueue3(w,queue,wave){
-  var q=(queue||[]).filter(function(x){ return x[0]>=0&&x[0]<8; });
+function vsWriteQueue3(w,queue,wave,version){
+  var q=(queue||[]).filter(function(x){
+    return x[0]>=0&&(version>=4?x[0]<VS_SABOTAGE.length:x[0]<8); });
   if(q.length<3) w.bits(q.length,2);
   else { w.bits(3,2); w.int(q.length-3); }
   q.forEach(function(x){
-    w.bits(x[0],3);
+    if(version>=4) w.int(x[0]); else w.bits(x[0],3);
     var off=x[1]-wave;
     if(off>=0&&off<=6) w.bits(off,3);
     else { w.bits(7,3); w.zig(off); }
   });
 }
-function vsReadQueue3(r,wave){
+function vsReadQueue3(r,wave,version){
   var n=r.bits(2);
   if(n===3) n=3+r.int();
   if(n>8) throw new Error("too much sabotage");
   var q=[];
   for(var i=0;i<n;i++){
-    var id=r.bits(3), off=r.bits(3);
+    var id=version>=4?r.int():r.bits(3), off=r.bits(3);
     if(off===7) off=r.zig();
     q.push([id,wave+off]);
   }
@@ -18884,12 +19088,12 @@ function vsReadTypeIdx3(r){
   var ext=r.bits(3);
   return ext===7?38+r.int():31+ext;
 }
-function vsWritePlayer3(w,a,cols,mapId,diff){
+function vsWritePlayer3(w,a,cols,mapId,diff,version){
   w.name(a[0]);
   if(vsFreshTuple(a,mapId,diff)){
     /* untouched house: only mischief + queued sabotage can differ
        from the known starting state */
-    w.bit(1); w.int(a[5]); vsWriteQueue3(w,a[14],0);
+    w.bit(1); w.int(a[5]); vsWriteQueue3(w,a[14],0,version);
     return;
   }
   w.bit(0);
@@ -18907,7 +19111,7 @@ function vsWritePlayer3(w,a,cols,mapId,diff){
   else { w.bit(1); w.int(a[10]); }
   w.int(a[12][0]); w.int(a[12][1]); w.int(a[12][2]);
   w.int(a[13]);
-  vsWriteQueue3(w,a[14],a[1]);
+  vsWriteQueue3(w,a[14],a[1],version);
   w.int(a[16][0]); w.int(a[16][1]); w.int(a[16][2]); w.int(a[16][3]);
   if(Array.isArray(a[17])){
     w.bit(1);
@@ -18952,11 +19156,11 @@ function vsWritePlayer3(w,a,cols,mapId,diff){
     }
   });
 }
-function vsReadPlayer3(r,cols,mapId,diff){
+function vsReadPlayer3(r,cols,mapId,diff,version){
   var d=DIFFS[diff];
   var name=r.name();
   if(r.bit()){
-    var misch=r.int(), queue=vsReadQueue3(r,0);
+    var misch=r.int(), queue=vsReadQueue3(r,0,version);
     var lem=d.lemonade+((MAPS[mapId]&&MAPS[mapId].startBonus)||0);
     return [name,0,lem,d.lives,d.lives,misch,0,0,1,0,10,[],[0,0,0],0,
       queue,[],[0,0,0,0],0];
@@ -18978,7 +19182,7 @@ function vsReadPlayer3(r,cols,mapId,diff){
   a[10]=r.bit()?r.int():vsNextPerkFor(a[11].length);
   a[12]=[r.int(),r.int(),r.int()];
   a[13]=r.int();
-  a[14]=vsReadQueue3(r,a[1]);
+  a[14]=vsReadQueue3(r,a[1],version);
   a[16]=[r.int(),r.int(),r.int(),r.int()];
   if(r.bit()){
     var mvpName;
@@ -19050,7 +19254,8 @@ function vsReasonInfo(players,winner,turn){
   return wp.name+" survived round "+round+" — the round that darkened "
     +lp.name+"'s house.";
 }
-function vsEncodeRaw3(match){
+function vsEncodeRaw3(match,version){
+  version=version||3;
   var w=vsBitWriter();
   var seed=Math.max(0,Math.floor(match.seed||0));
   if(seed<131072){ w.bits(0,2); w.bits(seed,17); }
@@ -19079,21 +19284,101 @@ function vsEncodeRaw3(match){
   }
   var cols=(MAPS[match.map]&&MAPS[match.map].cols)||13;
   match.players.forEach(function(p){
-    vsWritePlayer3(w,vsPlayerCompact(p),cols,match.map,match.diff);
+    vsWritePlayer3(w,vsPlayerCompact(p),cols,match.map,match.diff,version);
   });
+  if(version>=4) vsWriteRecap(w,match.lastRecap||null);
   return w.done();
 }
+/* ---- turn recap codec (v1.19.0, PD4 only) ----
+   Compact aggregates of the last completed 5-wave turn, so the next
+   player sees what happened before they build. Lemonade is stored in
+   10s and MVP damage in 100s — a recap is a quick scan, not gospel —
+   which keeps the code growth to a few dozen characters. */
+function vsWriteRecapList(w,list){
+  var items=(list||[]).slice(0,16);
+  w.int(items.length);
+  items.forEach(function(pair){
+    vsWriteTypeIdx3(w,Math.max(0,pair[0]|0));
+    w.int(Math.max(0,pair[1]|0));
+  });
+}
+function vsReadRecapList(r){
+  var n=r.int();
+  if(n>16) throw new Error("recap list too long");
+  var out=[];
+  for(var i=0;i<n;i++) out.push([vsReadTypeIdx3(r),r.int()]);
+  return out;
+}
+function vsWriteRecap(w,rec){
+  if(!rec){ w.bit(0); return; }
+  w.bit(1);
+  w.bit(rec.by?1:0);
+  w.int(rec.round||1); w.int(rec.waveFrom||0); w.int(rec.waveTo||0);
+  w.bit(rec.died?1:0);
+  w.int(rec.livesFrom||0); w.int(rec.livesTo||0);
+  w.int(rec.kills||0); w.int(rec.leaked||0); w.int(rec.lightsLost||0);
+  w.int(Math.round((rec.lemEarned||0)/10));
+  w.int(Math.round((rec.lemSpent||0)/10));
+  w.int(rec.mischiefEarned||0); w.int(rec.mischiefWasted||0);
+  var ab=rec.abilities||[0,0,0];
+  w.int(ab[0]||0); w.int(ab[1]||0); w.int(ab[2]||0);
+  w.int((rec.perk==null?-1:rec.perk)+1);
+  var faced=(rec.sabFaced||[]).slice(0,8);
+  w.int(faced.length);
+  faced.forEach(function(idx){ w.int(idx); });
+  w.int(rec.sabSpawned||0); w.int(rec.sabKilled||0);
+  w.int(rec.sabLeaked||0); w.int(rec.sabLights||0);
+  vsWriteRecapList(w,rec.built);
+  vsWriteRecapList(w,rec.upgraded);
+  vsWriteRecapList(w,rec.sold);
+  if(rec.mvpType!=null&&rec.mvpType>=0){
+    w.bit(1); vsWriteTypeIdx3(w,rec.mvpType);
+    w.int(Math.round((rec.mvpDmg||0)/100)); w.int(rec.mvpKills||0);
+  }else w.bit(0);
+  var waves=(rec.waves||[]).slice(0,5);
+  w.int(waves.length);
+  waves.forEach(function(wv){
+    w.int(wv[0]||0); w.int(wv[1]||0); w.int(wv[2]||0);
+  });
+}
+function vsReadRecap(r){
+  if(!r.bit()) return null;
+  var rec={by:r.bit(),round:r.int(),waveFrom:r.int(),waveTo:r.int(),
+    died:!!r.bit(),livesFrom:r.int(),livesTo:r.int(),
+    kills:r.int(),leaked:r.int(),lightsLost:r.int(),
+    lemEarned:r.int()*10,lemSpent:r.int()*10,
+    mischiefEarned:r.int(),mischiefWasted:r.int(),
+    abilities:[r.int(),r.int(),r.int()],perk:r.int()-1,
+    sabFaced:[],sabSpawned:0,sabKilled:0,sabLeaked:0,sabLights:0};
+  var nFaced=r.int();
+  if(nFaced>8) throw new Error("recap sabotage too long");
+  for(var i=0;i<nFaced;i++) rec.sabFaced.push(r.int());
+  rec.sabSpawned=r.int(); rec.sabKilled=r.int();
+  rec.sabLeaked=r.int(); rec.sabLights=r.int();
+  rec.built=vsReadRecapList(r);
+  rec.upgraded=vsReadRecapList(r);
+  rec.sold=vsReadRecapList(r);
+  if(r.bit()){
+    rec.mvpType=vsReadTypeIdx3(r);
+    rec.mvpDmg=r.int()*100; rec.mvpKills=r.int();
+  }else{ rec.mvpType=-1; rec.mvpDmg=0; rec.mvpKills=0; }
+  var nWaves=r.int();
+  if(nWaves>5) throw new Error("recap waves too long");
+  rec.waves=[];
+  for(var wi=0;wi<nWaves;wi++)
+    rec.waves.push([r.int(),r.int(),r.int()]);
+  return rec;
+}
+function vsEncodeRaw4(match){ return vsEncodeRaw3(match,4); }
 function vsCode3(prefix,bytes){
   var text=vsB64EncBytes(bytes);
   return prefix+"."+text+"."+vsChecksum4(text);
 }
 function vsEncode(match){
-  var code3=vsCode3("PD3",vsEncodeRaw3(match));
-  var raw=vsEncodeRaw(match);
-  var squeezed=vsLzCompress(raw);
-  var code2=squeezed.length<raw.length?vsCodeFromBody(1,squeezed)
-    :vsCodeFromBody(0,raw);
-  return code3.length<=code2.length?code3:code2;
+  /* v1.19.0: new codes are PD4 (tiered sabotage queue + turn recap).
+     The old PDVS2 byte form is decode-only now — it has nowhere to
+     put the recap, and its mischief scale is the pre-1.19 one. */
+  return vsCode3("PD4",vsEncodeRaw4(match));
 }
 /* Best-effort upgrade: native deflate (CompressionStream) over
    either payload — bit-packed (PD3Z) or v2 bytes (PDVS2 flag 2).
@@ -19123,19 +19408,11 @@ function vsDeflateBytes(raw,cb){
   })();
 }
 function vsTryDeflateCode(match,cb){
-  var raw3,raw2;
-  try{ raw3=vsEncodeRaw3(match); raw2=vsEncodeRaw(match); }
+  var raw4;
+  try{ raw4=vsEncodeRaw4(match); }
   catch(e){ cb(null); return; }
-  vsDeflateBytes(raw3,function(packed3){
-    vsDeflateBytes(raw2,function(packed2){
-      var best=null;
-      if(packed3) best=vsCode3("PD3Z",packed3);
-      if(packed2){
-        var code2=vsCodeFromBody(2,packed2);
-        if(!best||code2.length<best.length) best=code2;
-      }
-      cb(best);
-    });
+  vsDeflateBytes(raw4,function(packed){
+    cb(packed?vsCode3("PD4Z",packed):null);
   });
 }
 /* Synchronous inflate (RFC 1951) so deflate-packed codes decode on
@@ -19284,7 +19561,8 @@ function vsDecodeV2(bodyText){
     w:winnerCode===3?2:(winnerCode===0?-1:winnerCode-1),
     rs:reason,p:players};
 }
-function vsDecodeV3(bodyText,deflated){
+function vsDecodeV3(bodyText,deflated,version){
+  version=version||3;
   var bytes=vsB64DecBytes(bodyText);
   var raw=deflated?vsInflate(bytes):bytes;
   var r=vsBitReader(raw);
@@ -19303,8 +19581,9 @@ function vsDecodeV3(bodyText,deflated){
   }
   if(!MAPS[map]||!DIFFS[diff]) throw new Error("unknown map or difficulty");
   var cols=MAPS[map].cols||13;
-  var players=[vsReadPlayer3(r,cols,map,diff),
-               vsReadPlayer3(r,cols,map,diff)];
+  var players=[vsReadPlayer3(r,cols,map,diff,version),
+               vsReadPlayer3(r,cols,map,diff,version)];
+  var recap=version>=4?vsReadRecap(r):null;
   if(over&&reasonKind!==2){
     if(reasonKind===1&&winner!=="draw"&&winner!=null)
       reason=players[1-winner][0]+" forfeited the duel.";
@@ -19316,10 +19595,10 @@ function vsDecodeV3(bodyText,deflated){
       reason=vsReasonInfo(info,winner,turn);
     }
   }
-  return {v:3,i:"",s:seed,m:map,d:diff,
+  return {v:version,i:"",s:seed,m:map,d:diff,
     st:starter,t:turn,r:0,mv:0,o:over?1:0,
     w:winner==="draw"?2:(winner==null?-1:winner),
-    rs:reason,p:players};
+    rs:reason,p:players,recap:recap};
 }
 function vsPathCells(mapId){
   var cells={};
@@ -19423,29 +19702,38 @@ function vsSanitizePlayer(a,mapId,diff,idx){
 function vsDecode(text){
   if(!text||typeof text!=="string")
     return {error:"Paste the match code your opponent sent you."};
-  var m=text.match(/(PD3Z?|PDVS[12])\.([A-Za-z0-9_-]+)\.([A-Za-z0-9]+)/);
-  if(!m) return {error:"That doesn't look like a Porch Defense match code — it should start with PD3. Copy the whole code (or the whole duel message) and try again."};
+  var m=text.match(/(PD[34]Z?|PDVS[12])\.([A-Za-z0-9_-]+)\.([A-Za-z0-9]+)/);
+  if(!m) return {error:"That doesn't look like a Porch Defense match code — it should start with PD4. Copy the whole code (or the whole duel message) and try again."};
   var prefix=m[1], body=m[2], chk=m[3];
-  var chkOk=prefix.indexOf("PD3")===0?vsChecksum4(body)===chk
+  var chkOk=prefix.indexOf("PDVS")!==0?vsChecksum4(body)===chk
     :vsChecksum(body)===chk;
   if(!chkOk)
     return {error:"This code looks damaged or incomplete (checksum mismatch). Ask your opponent to send it again in full — one missing character breaks it."};
   var payload;
   try{
-    payload=prefix==="PD3"?vsDecodeV3(body,false)
-      :prefix==="PD3Z"?vsDecodeV3(body,true)
+    payload=prefix==="PD4"?vsDecodeV3(body,false,4)
+      :prefix==="PD4Z"?vsDecodeV3(body,true,4)
+      :prefix==="PD3"?vsDecodeV3(body,false,3)
+      :prefix==="PD3Z"?vsDecodeV3(body,true,3)
       :prefix==="PDVS2"?vsDecodeV2(body)
       :JSON.parse(vsB64Dec(body)); /* PDVS1: v1.15.0 codes still work */
   }
   catch(e){ return {error:"This code couldn't be read. It may have been cut off in transit — ask for a fresh copy."}; }
   if(!payload||typeof payload!=="object")
     return {error:"This code couldn't be read. Ask your opponent to send it again."};
-  if(payload.v!==1&&payload.v!==2&&payload.v!==3)
+  if(payload.v!==1&&payload.v!==2&&payload.v!==3&&payload.v!==4)
     return {error:"This code is from a newer version of Porch Defense. Update the game, then try again."};
   if(!MAPS[payload.m]||!DIFFS[payload.d]||!Array.isArray(payload.p)||payload.p.length!==2)
     return {error:"This code is missing its match details. Ask your opponent to send it again."};
   var players=[vsSanitizePlayer(payload.p[0],payload.m,payload.d,0),
                vsSanitizePlayer(payload.p[1],payload.m,payload.d,1)];
+  /* Pre-v1.19 codes (PD3/PDVS) carry the old mischief scale and no
+     recap: triple balances into the new economy (clamped at the
+     10,000 cap) and let the recap start with the next turn played. */
+  var legacy=prefix.indexOf("PD4")!==0;
+  if(legacy) players.forEach(function(p){
+    if(p) p.mischief=vsClampMischief((p.mischief||0)*3);
+  });
   if(!players[0]||!players[1])
     return {error:"This code's houses couldn't be read. Ask your opponent to send it again."};
   var turn=payload.t===1?1:0;
@@ -19457,7 +19745,8 @@ function vsDecode(text){
     over:!!payload.o,
     winner:payload.w===2?"draw":(payload.w===0||payload.w===1)?payload.w:null,
     reason:typeof payload.rs==="string"?payload.rs.slice(0,140):"",
-    players:players,playing:false,lastCode:m[0]};
+    players:players,playing:false,lastCode:m[0],
+    lastRecap:payload.recap||null,legacy:legacy};
   if(match.over&&match.winner==null) match.over=false;
   return {match:match};
 }
@@ -19480,7 +19769,7 @@ function vsRoundText(round){
 }
 function vsPlayerLine(p){
   return "<b>"+vsEsc(p.name)+"</b> · wave "+p.wave+" cleared · 💡 "+p.lives
-    +"/"+p.maxLives+" · 🍋 "+fmt(p.lemonade)+" · 😈 "+Math.floor(p.mischief||0)
+    +"/"+p.maxLives+" · 🍋 "+fmt(p.lemonade)+" · 😈 "+vsMischiefText(p.mischief)
     +" mischief · score "+vsScore(p)+(p.alive?"":" · 🌑 dark"
       +(p.diedWave?" (fell on wave "+p.diedWave+")":""));
 }
@@ -19495,8 +19784,10 @@ function vsQueueText(p){
   if(!p.queue||!p.queue.length) return "";
   return p.queue.map(function(q){
     var def=VS_SAB_BY_ID[q.id];
-    return def.icon+" <b>"+def.name+"</b> on wave "+(q.at+1);
-  }).join(" · ");
+    if(!def) return "";
+    return def.icon+" <b>"+def.name+"</b> ("+vsTierLabel(vsTierForWave(q.at+1))
+      +") on wave "+(q.at+1);
+  }).filter(Boolean).join(" · ");
 }
 function vsShowSheet(mode,html){
   vsSheetMode=mode;
@@ -19535,7 +19826,7 @@ function vsFreshPlayer(name,diff,mapId,mischief){
   var d=DIFFS[diff];
   return {name:name,wave:0,
     lemonade:d.lemonade+((MAPS[mapId]&&MAPS[mapId].startBonus)||0),
-    lives:d.lives,maxLives:d.lives,mischief:mischief||0,kills:0,leaked:0,
+    lives:d.lives,maxLives:d.lives,mischief:vsClampMischief(mischief),kills:0,leaked:0,
     alive:true,diedWave:0,nextPerkWave:10,perks:[],
     abilities:{blast:0,surge:0,rush:0},surgeT:0,queue:[],towers:[],
     stats:{earned:0,spent:0,built:0,combos:0},mvp:null,score:0};
@@ -19544,12 +19835,12 @@ function vsNewMatch(mapId,diff,names,starter){
   starter=starter===1?1:0;
   var players=[vsFreshPlayer(names[0],diff,mapId,0),
                vsFreshPlayer(names[1],diff,mapId,0)];
-  players[1-starter].mischief=25; /* second house starts with a little mischief */
+  players[1-starter].mischief=75; /* second house starts with a little mischief */
   var seed=Math.floor(Math.random()*100000);
   return {v:1,id:"duel-"+seed,
     seed:seed,map:mapId,diff:diff,
     starter:starter,turn:starter,round:1,moves:0,over:false,winner:null,
-    reason:"",players:players,playing:false,lastCode:""};
+    reason:"",players:players,playing:false,lastCode:"",lastRecap:null,legacy:false};
 }
 function vsRenderBar(){
   var bar=$("vsBar"); if(!bar) return;
@@ -19560,7 +19851,7 @@ function vsRenderBar(){
     ? "⚔ Duel finished — "+(VS.winner==="draw"?"a draw!"
         :vsEsc(VS.players[VS.winner].name)+" wins!")
     : "⚔ "+vsRoundText(VS.round)+" · "+vsEsc(me.name)+"'s house · 😈 "
-      +Math.floor(me.mischief||0)+" mischief · vs "+vsEsc(op.name)
+      +vsMischiefText(me.mischief)+" mischief · vs "+vsEsc(op.name)
       +" 💡"+op.lives+" · wave "+op.wave;
   var el=$("vsBarTxt");
   if(el&&el.innerHTML!==txt) el.innerHTML=txt;
@@ -19573,12 +19864,18 @@ function vsWaveLabel(){
 function vsEarnMischief(e){
   if(!VS||VS.over) return;
   var p=VS.players[VS.turn];
-  var gain=isBoss(e)?10:(e.golden?5:1);
-  p.mischief=Math.min(VS_MISCHIEF_CAP,(p.mischief||0)+gain);
+  var gain=vsMischiefGain(e);
+  var before=vsClampMischief(p.mischief);
+  p.mischief=Math.min(VS_MISCHIEF_CAP,before+gain);
+  if(vsTrack){
+    vsTrack.mischiefEarned+=p.mischief-before;
+    vsTrack.mischiefWasted+=gain-(p.mischief-before); /* overflow past 10,000 is lost */
+  }
   vsRenderBar();
 }
 function vsSnapshot(){
   var p=VS.players[VS.turn];
+  p.mischief=vsClampMischief(p.mischief);
   p.wave=S.wave; p.lemonade=Math.floor(S.lemonade);
   p.lives=S.lives; p.maxLives=S.maxLives;
   p.perks=S.perks.slice(); p.nextPerkWave=S.nextPerkWave;
@@ -19599,6 +19896,168 @@ function vsSnapshot(){
   if(!p.alive&&!p.diedWave) p.diedWave=S.wave+1;
   p.score=vsScore(p);
   return p;
+}
+/* ---- turn recap tracking (v1.19.0) ----
+   Compact aggregates recorded during a duel turn and carried in the
+   PD4 code as match.lastRecap, so the next player gets a quick
+   "what just happened" before they build. Only counts and tower-type
+   tallies are kept — the code stays small. */
+var vsTrack=null;
+function vsTrackStart(){
+  var p=VS.players[VS.turn];
+  vsTrack={by:VS.turn,round:VS.round,waveFrom:S.wave,
+    livesFrom:S.lives,killsFrom:S.kills,leakedFrom:S.leaked,
+    lemEarnedFrom:S.stats.earned,lemSpentFrom:S.stats.spent,
+    mischiefEarned:0,mischiefWasted:0,
+    built:{},upgraded:{},sold:{},abilities:[0,0,0],perk:-1,
+    sabFaced:(p.queue||[]).map(function(q){
+      return VS_SABOTAGE.map(function(d){return d.id;}).indexOf(q.id);
+    }).filter(function(i){return i>=0;}),
+    sabSpawned:0,sabKilled:0,sabLeaked:0,sabLights:0,
+    waves:{},towerBase:{}};
+  S.towers.forEach(function(t){
+    vsTrack.towerBase[t.c+","+t.r+","+t.type]=
+      {dmg:t.dmgDealt||0,kills:t.kills||0};
+  });
+}
+function vsTrackWave(e){
+  var idx=(e&&e.waveIdx!=null)?e.waveIdx:S.wave;
+  if(!vsTrack.waves[idx]) vsTrack.waves[idx]=[0,0,0];
+  return vsTrack.waves[idx];
+}
+function vsTrackKill(e){
+  if(!vsTrack) return;
+  vsTrackWave(e)[0]++;
+  if(e.sabotage) vsTrack.sabKilled++;
+}
+function vsTrackLeak(e,lights){
+  if(!vsTrack) return;
+  var w=vsTrackWave(e); w[1]++; w[2]+=lights||0;
+  if(e.sabotage){ vsTrack.sabLeaked++; vsTrack.sabLights+=lights||0; }
+}
+function vsTrackSabSpawn(){ if(vsTrack) vsTrack.sabSpawned++; }
+function vsTrackBuild(type){ if(vsTrack) vsTrack.built[type]=(vsTrack.built[type]||0)+1; }
+function vsTrackUpgrade(type){ if(vsTrack) vsTrack.upgraded[type]=(vsTrack.upgraded[type]||0)+1; }
+function vsTrackSell(type){ if(vsTrack) vsTrack.sold[type]=(vsTrack.sold[type]||0)+1; }
+function vsTrackAbility(kind){
+  if(!vsTrack) return;
+  var i=kind==="blast"?0:kind==="surge"?1:2;
+  vsTrack.abilities[i]++;
+}
+function vsTrackPerk(id){
+  if(!vsTrack) return;
+  var i=PERKS.map(function(pk){return pk.id;}).indexOf(id);
+  if(i>=0) vsTrack.perk=i;
+}
+function vsRecapTally(obj){
+  return Object.keys(obj||{}).map(function(type){
+    return [TOWER_ORDER.indexOf(type),obj[type]];
+  }).filter(function(pair){ return pair[0]>=0; })
+    .sort(function(a,b){ return b[1]-a[1]; }).slice(0,8);
+}
+function vsFinalizeRecap(died){
+  if(!VS||!vsTrack) return null;
+  var t=vsTrack;
+  var waves=[];
+  for(var idx=t.waveFrom;idx<t.waveFrom+VS_ROUND_WAVES;idx++){
+    var w=t.waves[idx];
+    if(w) waves.push(w);
+    else if(idx<S.wave||(died&&idx===S.wave)) waves.push([0,0,0]);
+  }
+  /* turn MVP: biggest damage dealt this turn (baseline at load) */
+  var mvpType=-1,mvpDmg=0,mvpKills=0;
+  S.towers.forEach(function(tw){
+    var base=t.towerBase[tw.c+","+tw.r+","+tw.type]||{dmg:0,kills:0};
+    var dmg=Math.max(0,Math.round((tw.dmgDealt||0)-base.dmg));
+    if(dmg>mvpDmg){
+      mvpDmg=dmg; mvpType=TOWER_ORDER.indexOf(tw.type);
+      mvpKills=Math.max(0,(tw.kills||0)-base.kills);
+    }
+  });
+  var rec={by:t.by,round:t.round,waveFrom:t.waveFrom,waveTo:S.wave,
+    died:!!died,livesFrom:t.livesFrom,livesTo:S.lives,
+    kills:Math.max(0,S.kills-t.killsFrom),
+    leaked:Math.max(0,S.leaked-t.leakedFrom),
+    lightsLost:Math.max(0,t.livesFrom-S.lives),
+    lemEarned:Math.max(0,S.stats.earned-t.lemEarnedFrom),
+    lemSpent:Math.max(0,S.stats.spent-t.lemSpentFrom),
+    mischiefEarned:t.mischiefEarned,mischiefWasted:t.mischiefWasted,
+    abilities:t.abilities.slice(),perk:t.perk,
+    sabFaced:t.sabFaced.slice(),sabSpawned:t.sabSpawned,
+    sabKilled:t.sabKilled,sabLeaked:t.sabLeaked,sabLights:t.sabLights,
+    built:vsRecapTally(t.built),upgraded:vsRecapTally(t.upgraded),
+    sold:vsRecapTally(t.sold),
+    mvpType:mvpType,mvpDmg:mvpDmg,mvpKills:mvpKills,waves:waves};
+  VS.lastRecap=rec;
+  vsTrack=null;
+  return rec;
+}
+function vsRecapTallyText(list){
+  if(!list||!list.length) return "none";
+  return list.map(function(pair){
+    var type=TOWER_ORDER[pair[0]];
+    var name=(type&&TOWERS[type])?TOWERS[type].name:"Tower";
+    return vsEsc(name)+(pair[1]>1?" ×"+pair[1]:"");
+  }).join(", ");
+}
+function vsRecapHTML(rec,title,dismissible){
+  if(!rec||!VS) return "";
+  var who=VS.players[rec.by]?VS.players[rec.by].name:"Opponent";
+  var waveTxt=rec.died
+    ? "fell on wave "+(rec.waveTo+1)+" (held through "+rec.waveTo+")"
+    : "held waves "+(rec.waveFrom+1)+"–"+rec.waveTo;
+  var abNames=["☀ Blast","≋ Surge","🍋 Rush"];
+  var abTxt=rec.abilities.map(function(n,i){
+    return n?abNames[i]+" ×"+n:null;
+  }).filter(Boolean).join(" · ")||"none";
+  var perkTxt=(rec.perk>=0&&PERKS[rec.perk])
+    ? PERKS[rec.perk].icon+" "+vsEsc(PERKS[rec.perk].name) : "none";
+  var sabTxt="none faced";
+  if(rec.sabFaced&&rec.sabFaced.length){
+    var names=rec.sabFaced.map(function(i){
+      var def=VS_SABOTAGE[i];
+      return def?def.icon+" "+vsEsc(def.name):"sabotage";
+    }).join(" · ");
+    sabTxt=names+" — stopped "+rec.sabKilled+" of "+rec.sabSpawned
+      +" critters, "+rec.sabLeaked+" leaked"
+      +(rec.sabLights?" (−"+rec.sabLights+" 💡)":"")
+      +(rec.sabSpawned-rec.sabKilled-rec.sabLeaked>0
+        ? ", "+(rec.sabSpawned-rec.sabKilled-rec.sabLeaked)+" still standing":"");
+  }
+  var mvpTxt="—";
+  if(rec.mvpType>=0&&TOWER_ORDER[rec.mvpType]&&TOWERS[TOWER_ORDER[rec.mvpType]])
+    mvpTxt=vsEsc(TOWERS[TOWER_ORDER[rec.mvpType]].name)+" · "
+      +fmt(rec.mvpDmg)+" dmg · "+rec.mvpKills+" shooed";
+  var chips=(rec.waves||[]).map(function(w,i){
+    var hurt=w[2]>0;
+    return '<span class="vsWaveChip'+(hurt?" hurt":"")+'">W'+(rec.waveFrom+1+i)
+      +" "+(hurt?"💡−"+w[2]:"✓")+" · "+w[0]+" shooed"
+      +(w[1]?" · "+w[1]+" leaked":"")+"</span>";
+  }).join("");
+  return '<div class="vsRecap" id="vsRecapCard">'
+    +(dismissible?'<button class="vsRecapHide" data-vs-action="recap-hide" aria-label="Hide recap">✕</button>':"")
+    +"<h3>"+vsEsc(title||("📋 "+who+"'s last turn"))+"</h3>"
+    +'<div class="vsRecapGrid">'
+    +'<div><span class="rk">Waves</span> '+waveTxt+"</div>"
+    +'<div><span class="rk">Lights</span> 💡 '+rec.livesFrom+" → "+rec.livesTo
+      +(rec.lightsLost?" (−"+rec.lightsLost+")":" (untouched)")+"</div>"
+    +'<div><span class="rk">Critters</span> '+fmt(rec.kills)+" shooed · "
+      +fmt(rec.leaked)+" leaked</div>"
+    +'<div><span class="rk">Lemonade</span> 🍋 +'+fmt(rec.lemEarned)
+      +" earned · "+fmt(rec.lemSpent)+" spent</div>"
+    +'<div><span class="rk">Mischief</span> 😈 +'+fmt(rec.mischiefEarned)+" earned"
+      +(rec.mischiefWasted?" · "+fmt(rec.mischiefWasted)+" lost at the 10,000 cap":"")
+      +"</div>"
+    +'<div><span class="rk">MVP tower</span> '+mvpTxt+"</div>"
+    +'<div><span class="rk">Built</span> '+vsRecapTallyText(rec.built)+"</div>"
+    +'<div><span class="rk">Upgraded</span> '+vsRecapTallyText(rec.upgraded)+"</div>"
+    +'<div><span class="rk">Sold</span> '+vsRecapTallyText(rec.sold)+"</div>"
+    +'<div><span class="rk">Abilities</span> '+abTxt+"</div>"
+    +'<div><span class="rk">Perk drafted</span> '+perkTxt+"</div>"
+    +"</div>"
+    +'<div style="margin-top:5px"><span class="rk">Sabotage faced</span> '+sabTxt+"</div>"
+    +(chips?'<div class="vsTimeline">'+chips+"</div>":"")
+    +"</div>";
 }
 function vsLoadBoard(){
   var p=VS.players[VS.turn];
@@ -19644,6 +20103,7 @@ function vsLoadBoard(){
     .replace(/^<b>(Wave|Endless wave) \d+\.<\/b>/,"<b>Next:</b>");
   setMusicTrack(currentMapId);
   VS.playing=true;
+  vsTrackStart();
   vsRenderBar();
   refreshUI();
 }
@@ -19660,6 +20120,12 @@ function vsShowIntro(){
     +", then spend your mischief and send the duel back to "
     +vsEsc(op.name)+". Longest survival wins.</p>"
     +vsSummaryHTML()
+    +((VS.lastRecap&&VS.lastRecap.by!==VS.turn)
+      ? vsRecapHTML(VS.lastRecap,"📋 "+op.name+"'s last turn — waves "
+          +(VS.lastRecap.waveFrom+1)+"–"+(VS.lastRecap.waveFrom+VS_ROUND_WAVES),true)
+      : (VS.legacy&&(p.wave>0||op.wave>0)
+        ? '<p class="vsSub">📋 No recap in this older duel code — recaps start with the next turn played.</p>'
+        : ""))
     +(sab?'<p class="vsWarn">😈 Sabotage incoming: '+sab
       +". It's in the wave preview too — build for it.</p>":"")
     +(!op.alive?'<p class="vsWarn">🌑 '+vsEsc(op.name)
@@ -19689,6 +20155,7 @@ function vsEndTurn(died){
   S.auto=false; S.paused=true;
   var spender=VS.turn;
   vsSnapshot();
+  vsFinalizeRecap(died);
   var decision=vsDecide(VS,spender,died,VS.round);
   vsPending={spender:spender,died:!!died,decision:decision,bought:[]};
   VS.playing=false;
@@ -19707,11 +20174,52 @@ function vsEndTurn(died){
   sfx(died?"defeat":"achievement");
   vsShowSabotage();
 }
+/* Recommended sabotage (v1.19.0): simple, readable logic, shown with
+   its reason and never auto-selected. Low lights -> the boss; thin
+   splash coverage -> the swarm; otherwise the strongest affordable
+   non-gamble pick; nothing affordable -> the cheapest, to save for. */
+function vsRecommendSabotage(menu,remaining,opp,bought){
+  var bossPicked=bought.some(function(id){ return VS_SAB_BY_ID[id].boss; });
+  function usable(def){
+    return remaining>=def.cost&&!(def.boss&&bossPicked)
+      &&bought.length<VS_MAX_SAB_PER_SEND;
+  }
+  var byRole={};
+  menu.forEach(function(def){ byRole[def.role]=def; });
+  if(opp.lives<=5&&byRole.Boss&&usable(byRole.Boss))
+    return {id:byRole.Boss.id,reason:"their lights are low (💡 "+opp.lives+")"};
+  var splashTypes={sprinkler:1,mortar:1,bubble:1,zapper:1,teslacoil:1,
+    flyswatter:1,tennismachine:1,leafblower:1,bbqgrill:1,
+    grandfountain:1,packagecannon:1};
+  var splash=(opp.towers||[]).filter(function(t){ return splashTypes[t.type]; }).length;
+  if(splash<2&&byRole.Swarm&&usable(byRole.Swarm))
+    return {id:byRole.Swarm.id,reason:"thin splash coverage on their porch"};
+  var affordable=menu.filter(usable);
+  var nonGamble=affordable.filter(function(d){ return d.role!=="Gamble"; });
+  var pool=nonGamble.length?nonGamble:affordable;
+  if(pool.length){
+    var best=pool.slice().sort(function(a,b){ return b.cost-a.cost; })[0];
+    return {id:best.id,reason:"strongest you can afford right now"};
+  }
+  var cheapest=menu.slice().sort(function(a,b){ return a.cost-b.cost; })[0];
+  return {id:cheapest.id,reason:"closest to affordable — save up for it"};
+}
+function vsSelectedTotal(){
+  return (vsPending?vsPending.bought:[]).reduce(function(n,id){
+    return n+VS_SAB_BY_ID[id].cost;
+  },0);
+}
 function vsShowSabotage(){
   var spender=VS.players[vsPending.spender];
   var opp=VS.players[vsPending.decision.nextTurn];
   var bought=vsPending.bought;
+  var tier=vsSabotageTier(opp.wave);
+  var menu=vsSabotageMenu(tier);
+  var total=vsSelectedTotal();
+  var remaining=vsClampMischief(spender.mischief)-total;
   var bossBought=bought.some(function(id){ return VS_SAB_BY_ID[id].boss; });
+  var rec=vsRecommendSabotage(menu,remaining,opp,bought);
+  var nextTierWave=tier*10+1;
   var html='<h2>'+(vsPending.died?"🌑 The lights went out":"⚔ Round "+VS.round+" held!")
     +"</h2>"
     +'<p class="vsSub">'
@@ -19720,33 +20228,82 @@ function vsShowSabotage(){
         +vsEsc(opp.name)+" must survive "+vsRoundText(VS.round)+" to win — "
         +"but your mischief still spends. Revenge is a dish best served with beetles."
       : vsEsc(spender.name)+" cleared wave "+spender.wave+". Now make "
-        +vsEsc(opp.name)+"'s round harder: spend mischief on sabotage for "
+        +vsEsc(opp.name)+"'s round harder: pick sabotage for "
         +vsRoundText(Math.floor(opp.wave/VS_ROUND_WAVES)+1)+".")
     +"</p>"
+    +((VS.lastRecap&&VS.lastRecap.by===vsPending.spender)
+      ? vsRecapHTML(VS.lastRecap,"📋 Your turn recap",true) : "")
     +vsSummaryHTML()
-    +'<p class="vsMischief">😈 <b>'+Math.floor(spender.mischief)
-    +" mischief</b> to spend · up to "+VS_MAX_SAB_PER_SEND
-    +" sabotage ("+bought.length+" queued)</p>"
+    +'<div class="vsTierBar">😈 <b>Sabotage '+vsTierLabel(tier)+"</b> · "
+    +vsTierWaveRange(tier)+" — the menu levels up every 10 waves."
+    +'<span class="vsDim">'
+    +(tier<6
+      ? vsTierLabel(tier+1)+" unlocks at wave "+nextTierWave+"."
+      : "Endless Court: prices hold at the 10,000 cap, critters keep scaling — next step up at wave "+nextTierWave+".")
+    +" Kills pay "+(4*tier)+" mischief each this tier (golden ×5, boss ×15).</span></div>"
+    +'<div class="vsWallet"><span>😈 <b>'+vsMischiefText(spender.mischief)
+    +"</b> mischief</span>"
+    +"<span>Selected <b>"+fmt(total)+"</b></span>"
+    +"<span>Left after sending <b>"+fmt(remaining)+"</b></span>"
+    +"<span>Picks <b>"+bought.length+" / "+VS_MAX_SAB_PER_SEND+"</b></span>"
+    +(vsClampMischief(spender.mischief)>=VS_MISCHIEF_CAP
+      ? '<span class="maxed">At the 10,000 cap — overflow is lost, spend it!</span>' : "")
+    +"</div>"
     +'<div class="vsShop">';
-  VS_SABOTAGE.forEach(function(def){
-    var afford=spender.mischief>=def.cost;
+  menu.forEach(function(def){
+    var picked=bought.filter(function(id){ return id===def.id; }).length;
+    var afford=remaining>=def.cost;
     var capped=bought.length>=VS_MAX_SAB_PER_SEND||(def.boss&&bossBought);
-    html+='<button class="vsSab" data-vs-action="buy" data-vs-id="'+def.id+'"'
-      +((!afford||capped)?" disabled":"")
-      +' aria-label="Send '+vsEsc(def.name)+" for "+def.cost+' mischief">'
+    var disabled=!afford||capped;
+    var arriveWave=opp.wave+def.off+1;
+    var meta;
+    if(def.boss&&bossBought)
+      meta='<span class="need">One boss per turn — remove it from the tray to swap.</span>';
+    else if(bought.length>=VS_MAX_SAB_PER_SEND&&!picked)
+      meta='<span class="need">All '+VS_MAX_SAB_PER_SEND+' picks used — remove one to swap.</span>';
+    else if(!afford)
+      meta='<span class="need">Need '+fmt(def.cost-remaining)+' more mischief.</span>';
+    else meta='<span class="ok">Tap to add'+(picked?" another":"")+'.</span>';
+    html+='<button class="vsSab'+(afford&&!capped?" afford":"")
+      +(picked?" picked":"")+(rec&&rec.id===def.id?" rec":"")
+      +'" data-vs-action="buy" data-vs-id="'+def.id+'"'
+      +(disabled?" disabled":"")
+      +' aria-label="Select '+vsEsc(def.name)+" for "+fmt(def.cost)
+      +' mischief, arrives wave '+arriveWave+'">'
+      +(picked?'<span class="vsSabCount">×'+picked+" picked</span>":"")
       +'<span class="vsSabIcon">'+def.icon+'</span>'
       +'<span class="vsSabBody"><span class="vsSabName">'+def.name
-      +' <span class="vsSabCost">😈 '+def.cost+"</span></span>"
-      +'<span class="vsSabDesc">'+def.desc+"</span></span></button>";
+      +' <span class="vsSabCost">😈 '+fmt(def.cost)+"</span>"
+      +'<span class="vsSabTag">'+def.role+" · Tier "+vsRoman(tier)+"</span>"
+      +(rec&&rec.id===def.id
+        ? '<span class="vsSabTag recTag">⭐ Recommended</span>' : "")
+      +"</span>"
+      +'<span class="vsSabDesc">'+vsEsc(vsSabotageDesc(def,tier))+"</span>"
+      +'<span class="vsSabMeta">📍 Arrives wave '+arriveWave
+      +" · wave "+(def.off+1)+" of their turn"
+      +(rec&&rec.id===def.id?" · ⭐ "+vsEsc(rec.reason):"")
+      +"<br>"+meta+"</span>"
+      +"</span></button>";
   });
   html+="</div>";
-  if(bought.length)
-    html+='<p class="vsSub">Queued for '+vsEsc(opp.name)+": "
-      +vsQueueText(opp)+'</p>'
-      +'<button class="vsGhost" data-vs-action="undo">↩ Undo last sabotage</button>';
+  if(bought.length){
+    html+='<div class="vsTray"><b>Queued for '+vsEsc(opp.name)+"</b> — "
+      +"nothing is spent until you send. Tap ✕ to take a pick back.";
+    bought.forEach(function(id,i){
+      var def=VS_SAB_BY_ID[id];
+      html+='<div class="vsTrayRow"><span>'+def.icon+" <b>"+def.name+"</b> · 😈 "
+        +fmt(def.cost)+" · arrives wave "+(opp.wave+def.off+1)+"</span>"
+        +'<button class="vsTrayX" data-vs-action="unbuy" data-vs-id="'+i
+        +'" aria-label="Remove '+vsEsc(def.name)+'">✕</button></div>';
+    });
+    html+='<div class="vsTrayBtns">'
+      +'<button data-vs-action="undo">↩ Undo last pick</button>'
+      +'<button data-vs-action="clear-sab">Clear all picks</button></div></div>';
+  }
   html+='<button class="vsPrimary" data-vs-action="send">'
-    +(bought.length?"📤 Done — get the link for "+vsEsc(opp.name)
-      :"Skip sabotage — get the link for "+vsEsc(opp.name))
+    +(bought.length
+      ? "📤 Send "+bought.length+" sabotage (😈 "+fmt(total)+") — get the link for "+vsEsc(opp.name)
+      : "Skip sabotage — get the link for "+vsEsc(opp.name))
     +"</button>";
   vsShowSheet("sabotage",html);
 }
@@ -19755,35 +20312,57 @@ function vsBuySabotage(id){
   var def=VS_SAB_BY_ID[id]; if(!def) return;
   var spender=VS.players[vsPending.spender];
   var opp=VS.players[vsPending.decision.nextTurn];
+  if(def.tier!==Math.min(vsSabotageTier(opp.wave),6)){
+    toast("That sabotage isn't on this tier's menu."); sfx("error"); return; }
   if(vsPending.bought.length>=VS_MAX_SAB_PER_SEND){
-    toast("At most "+VS_MAX_SAB_PER_SEND+" sabotage per round."); return; }
-  if(def.boss&&vsPending.bought.some(function(x){return VS_SAB_BY_ID[x].boss;})){
-    toast("One mini-boss per round is plenty rude."); return; }
-  if(spender.mischief<def.cost){
-    toast("Not enough mischief for "+def.name+" ("+def.cost+").");
+    toast("At most "+VS_MAX_SAB_PER_SEND+" sabotage per turn — remove a pick to swap.");
     sfx("error"); return; }
-  spender.mischief-=def.cost;
-  opp.queue.push({id:id,at:opp.wave+def.off});
+  if(def.boss&&vsPending.bought.some(function(x){return VS_SAB_BY_ID[x].boss;})){
+    toast("One boss per turn is plenty rude."); sfx("error"); return; }
+  var remaining=vsClampMischief(spender.mischief)-vsSelectedTotal();
+  if(remaining<def.cost){
+    toast("Not enough mischief for "+def.name+" — need "
+      +fmt(def.cost-remaining)+" more.");
+    sfx("error"); return; }
+  /* Selection only: mischief is deducted and the queue is written in
+     vsFinishSend, so picks can be undone/cleared freely until then. */
   vsPending.bought.push(id);
   sfx("coin"); buzz(15);
   vsShowSabotage();
 }
 function vsUndoSabotage(){
   if(!vsPending||!vsPending.bought.length) return;
-  var id=vsPending.bought.pop();
-  var spender=VS.players[vsPending.spender];
-  var opp=VS.players[vsPending.decision.nextTurn];
-  spender.mischief=Math.min(VS_MISCHIEF_CAP,spender.mischief+VS_SAB_BY_ID[id].cost);
-  for(var i=opp.queue.length-1;i>=0;i--)
-    if(opp.queue[i].id===id){ opp.queue.splice(i,1); break; }
+  vsPending.bought.pop();
+  sfx("click");
+  vsShowSabotage();
+}
+function vsRemoveSabotage(index){
+  if(!vsPending) return;
+  var i=parseInt(index,10);
+  if(!(i>=0&&i<vsPending.bought.length)) return;
+  vsPending.bought.splice(i,1);
+  sfx("click");
+  vsShowSabotage();
+}
+function vsClearSabotage(){
+  if(!vsPending||!vsPending.bought.length) return;
+  vsPending.bought=[];
   sfx("click");
   vsShowSabotage();
 }
 function vsFinishSend(){
   if(!vsPending) return;
+  var spender=VS.players[vsPending.spender];
+  var opp=VS.players[vsPending.decision.nextTurn];
+  var total=vsSelectedTotal();
+  spender.mischief=vsClampMischief(vsClampMischief(spender.mischief)-total);
+  vsPending.bought.forEach(function(id){
+    opp.queue.push({id:id,at:opp.wave+VS_SAB_BY_ID[id].off});
+  });
   VS.turn=vsPending.decision.nextTurn;
   VS.round=Math.floor(VS.players[VS.turn].wave/VS_ROUND_WAVES)+1;
   VS.moves++;
+  VS.legacy=false;
   VS.lastCode=vsEncode(VS);
   vsSaveLocal(VS.lastCode);
   vsPending=null;
@@ -20259,6 +20838,7 @@ function vsShowOver(){
     "<h2>"+title+"</h2>"
     +'<p class="vsSub">'+vsEsc(VS.reason||"")+"</p>"
     +vsSummaryHTML()
+    +(VS.lastRecap?vsRecapHTML(VS.lastRecap,"📋 Last turn recap",true):"")
     +'<p class="vsSub">Send the result back so the other phone sees '
     +"it too, or run it back with a rematch (the other house "
     +"starts).</p>"
@@ -20304,7 +20884,9 @@ function vsRenderCreate(){
     +"other phone — they tap it and play. "
     +"They defend their own house, send it back, and so on — longest "
     +"survival wins. No account, no server: the code <i>is</i> the match. "
-    +"The second house starts with 😈 25 mischief.</p>"
+    +"The second house starts with 😈 75 mischief. Sabotage levels up "
+    +"every 10 waves, mischief caps at 10,000, and every turn carries "
+    +"a quick recap of the last 5 waves.</p>"
     +'<label class="vsLabel" for="vsName1">Your name (plays first)</label>'
     +'<input id="vsName1" class="vsInput" maxlength="16" value="Player 1" autocomplete="off" />'
     +'<label class="vsLabel" for="vsName2">Opponent name</label>'
@@ -20336,7 +20918,7 @@ function vsShowJoin(){
       +"phone. Importing a code replaces it — unsent progress is lost.</p>":"")
     +'<label class="vsLabel" for="vsCodeIn">Match code</label>'
     +'<textarea id="vsCodeIn" class="vsCode" rows="4" '
-    +'placeholder="PD3.…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>'
+    +'placeholder="PD4.…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>'
     +'<p class="vsError" id="vsJoinError" role="alert"></p>'
     +'<button class="vsPrimary" data-vs-action="join-go">▶ Open this duel</button>'
     +'<button class="vsGhost" data-vs-action="menu">⌂ Back</button>');
@@ -20364,10 +20946,11 @@ function vsShowStatus(){
     "<h2>⚔ VS Duel</h2>"
     +vsSummaryHTML()
     +(sab?'<p class="vsWarn">😈 Sabotage headed for '+vsEsc(me.name)+": "+sab+"</p>":"")
-    +'<p class="vsSub">Kills earn 😈 mischief (1 per critter, 5 per golden, 10 per boss). '
-    +"After your round, spend it to queue sabotage into your opponent's "
-    +"next round, then send them the challenge link. Your solo run, bests, and "
-    +"daily are untouched by the duel.</p>"
+    +'<p class="vsSub">Kills earn 😈 mischief (4 per critter in waves 1–10, '
+    +"+4 each 10-wave tier; golden ×5, boss ×15), capped at 10,000. "
+    +"After your round, pick sabotage cards — the menu levels up every "
+    +"10 waves — then send the challenge link with your turn recap. "
+    +"Your solo run, bests, and daily are untouched by the duel.</p>"
     +(VS.over
       ? '<button class="vsPrimary" data-vs-action="view-over">🏆 View result &amp; send</button>'
       : VS.playing
@@ -20486,9 +21069,10 @@ function vsRenderCard(){
     return;
   }
   desc.innerHTML="Two houses, same map and waves, alternating rounds of 5. "
-    +"Kills earn 😈 mischief for sabotage. Send a challenge link between "
-    +"two phones — they tap and play — or pass-and-play on one. "
-    +"Longest survival wins.";
+    +"Kills earn 😈 mischief (cap 10,000) for sabotage that levels up "
+    +"every 10 waves, and every turn sends a quick recap. Send a "
+    +"challenge link between two phones — they tap and play — or "
+    +"pass-and-play on one. Longest survival wins.";
   btns.innerHTML='<button data-vs-action="create">⚔ Create duel</button>'
     +'<button data-vs-action="join">📨 Join / paste code</button>';
 }
@@ -20507,7 +21091,11 @@ function vsHandleAction(action,id){
   else if(action==="play") vsStartTurn();
   else if(action==="pass"){ sfx("click"); vsShowIntro(); }
   else if(action==="buy") vsBuySabotage(id);
+  else if(action==="unbuy") vsRemoveSabotage(id);
+  else if(action==="clear-sab") vsClearSabotage();
   else if(action==="undo") vsUndoSabotage();
+  else if(action==="recap-hide"){ sfx("click");
+    var rc=$("vsRecapCard"); if(rc) rc.remove(); }
   else if(action==="send"){ sfx("coin"); vsFinishSend(); }
   else if(action==="share") vsShareChallenge();
   else if(action==="copy-link"){
@@ -20575,9 +21163,9 @@ document.addEventListener("click",function(ev){
 var vsHandledUrlCode=null; /* code already acted on; stops retry loops */
 function vsExtractCode(text){
   if(!text) return null;
-  var re=/(?:^|[#?&/])vs=((?:PD3Z?|PDVS[12])\.[A-Za-z0-9_-]+\.[A-Za-z0-9]+)/;
+  var re=/(?:^|[#?&/])vs=((?:PD[34]Z?|PDVS[12])\.[A-Za-z0-9_-]+\.[A-Za-z0-9]+)/;
   var m=text.match(re)
-    ||text.match(/^#?((?:PD3Z?|PDVS[12])\.[A-Za-z0-9_-]+\.[A-Za-z0-9]+)/);
+    ||text.match(/^#?((?:PD[34]Z?|PDVS[12])\.[A-Za-z0-9_-]+\.[A-Za-z0-9]+)/);
   if(m) return m[1];
   try{
     var dec=decodeURIComponent(text); /* %2E dots etc. from re-encoding */
@@ -20673,7 +21261,7 @@ function vsOpenChallengeCode(code){
       +"link</b> and send a fresh one — or paste the code here.</p>"
       +'<label class="vsLabel" for="vsCodeIn">Match code</label>'
       +'<textarea id="vsCodeIn" class="vsCode" rows="4" '
-      +'placeholder="PD3.…" autocomplete="off" autocapitalize="off" '
+      +'placeholder="PD4.…" autocomplete="off" autocapitalize="off" '
       +'spellcheck="false"></textarea>'
       +'<p class="vsError" id="vsJoinError" role="alert"></p>'
       +'<button class="vsPrimary" data-vs-action="join-go">▶ Open this duel</button>'
@@ -21119,6 +21707,11 @@ link:vsChallengeLink,message:vsChallengeMessage,qr:vsQrMatrix,share:vsShareChall
 openLink:vsOpenChallengeCode,codeFromUrl:vsCodeFromUrl,tryOpenUrl:vsTryOpenUrlDuel,shareableBase:vsShareableBase,shareBlock:vsShareBlockHTML,
 deflateCode:vsTryDeflateCode,inflate:vsInflate,
 decide:vsDecide,sabotage:VS_SABOTAGE,newMatch:vsNewMatch,
+tierForWave:vsTierForWave,sabotageTier:vsSabotageTier,sabotageMenu:vsSabotageMenu,
+sabotageDesc:vsSabotageDesc,mischiefGain:vsMischiefGain,mischiefCap:VS_MISCHIEF_CAP,
+recommend:vsRecommendSabotage,recapHTML:vsRecapHTML,showSabotage:vsShowSabotage,
+buySabotage:vsBuySabotage,undoSabotage:vsUndoSabotage,clearSabotage:vsClearSabotage,
+removeSabotage:vsRemoveSabotage,finishSend:vsFinishSend,pending:function(){return vsPending;},
 create:function(mapId,diff,names,starter){
   VS=vsNewMatch(mapId,diff,names,starter); VS.lastCode=vsEncode(VS);
   vsSaveLocal(VS.lastCode); vsPending=null; renderStartMenu(); vsShowIntro();
