@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Porch Defense — a cozy 3D tower defense game. Hold the string lights through 50 waves of garden critters across seven maps, with 44 towers — including nine Rares: Biscuit the rare dog, the Gnome Exterminator, the roaming Porch Roomba, a Lemon Tree that turns golden, the mystery Package Cannon, a chain-lightning Tesla Coil, the Grand Fountain, a flaming-coal BBQ Grill, and the roaming Giant Rooster — plus a Chicken Coop whose hens come out to peck, a Fly Swatter, Citronella Candle, Leaf Blower, Tennis Ball Machine, and four new Support towers — Dog House, Extension Cord, Tool Bench, and Salt Barrel — plus neighbor synergies, perk drafts, challenge mutators, a daily challenge, and a turn-based VS Duel by challenge link." />
+<meta name="description" content="Porch Defense — a cozy 3D tower defense game. Hold the string lights through 50 waves of garden critters across seven maps, with 44 towers — including nine Rares: Biscuit the rare dog, the Gnome Exterminator, the roaming Porch Roomba, a Lemon Tree that turns golden, the mystery Package Cannon, a chain-lightning Tesla Coil, the Grand Fountain, a flaming-coal BBQ Grill, and the roaming Giant Rooster — plus a Chicken Coop whose hens come out to peck, a Fly Swatter, Citronella Candle, Leaf Blower, Tennis Ball Machine, and four new Support towers — Dog House, Extension Cord, Tool Bench, and Salt Barrel — plus neighbor synergies, perk drafts, challenge mutators, a daily challenge, and turn-based VS Duel cloud rooms (one invite, then turns in-game) with a challenge-link backup." />
 <meta name="theme-color" content="#241738" />
 <link rel="canonical" href="https://cozygaming-ui.github.io/Porch-Defense/" />
 <!-- Link preview card (v1.15.8, image path v1.15.9): messaging apps read
@@ -943,6 +943,48 @@
     box-shadow:0 8px 26px rgba(0,0,0,.5);}
   .vsQrCap{color:var(--dim);font-size:12.5px;font-weight:700;text-align:center;
     line-height:1.45;max-width:320px;}
+  /* v1.20.0: cloud duel rooms */
+  .cloudRooms{display:flex;flex-direction:column;gap:8px;margin-top:4px;}
+  .cloudRoom{display:flex;flex-direction:column;gap:3px;width:100%;
+    text-align:left;padding:11px 13px;min-height:64px;border-radius:15px;
+    background:linear-gradient(180deg,rgba(80,56,120,.95),rgba(50,35,80,.95));
+    border:1.5px solid rgba(143,227,192,.4);color:inherit;font:inherit;
+    cursor:pointer;}
+  .cloudRoomTop{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .cloudPill{display:inline-block;font-size:11.5px;font-weight:900;
+    border-radius:999px;padding:2px 10px;white-space:nowrap;
+    background:rgba(70,45,30,.7);border:1px solid rgba(255,201,94,.55);
+    color:#ffe9b0;}
+  .cloudPill.turn{background:linear-gradient(180deg,#ffd97a,#f5a03a);
+    color:#3a1e05;border-color:#ffe1a0;}
+  .cloudPill.wait{background:rgba(58,30,52,.8);
+    border-color:rgba(255,143,171,.55);color:#ffd0dd;}
+  .cloudPill.done{background:rgba(34,22,56,.8);color:var(--dim);}
+  .cloudCode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:12px;font-weight:800;color:var(--dim);letter-spacing:.08em;}
+  .cloudRoomVs{font-size:15px;font-weight:800;color:var(--ink);}
+  .cloudRoomVs b{color:var(--gold);}
+  .cloudRoomMeta{font-size:12.5px;font-weight:600;color:var(--dim);
+    line-height:1.45;}
+  .cloudBigCode{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+    font-size:clamp(34px,10vw,46px);font-weight:900;letter-spacing:.14em;
+    text-align:center;color:#ffe9b0;background:rgba(20,12,38,.75);
+    border:1.5px dashed rgba(255,201,94,.6);border-radius:16px;
+    padding:12px 8px;margin:10px 0;}
+  .cloudJoinRow{display:flex;gap:8px;}
+  .cloudJoinRow .cloudCodeInput{flex:1;min-width:0;text-transform:uppercase;
+    letter-spacing:.1em;}
+  .cloudJoinRow button{flex:0 0 auto;min-height:48px;padding:0 22px;
+    border-radius:13px;font-size:15px;font-weight:800;}
+  .cloudListHead{display:flex;align-items:center;gap:8px;margin:16px 0 6px;
+    font-size:15px;font-weight:900;color:var(--gold);}
+  .cloudListHead span{flex:1;min-width:0;}
+  .cloudListHead button{flex:0 0 auto;min-height:42px;padding:0 16px;
+    border-radius:12px;font-size:13.5px;font-weight:800;}
+  .cloudLinkBtn{display:inline-block;margin-top:8px;min-height:42px;
+    line-height:42px;padding:0 16px;border-radius:12px;font-weight:800;
+    background:linear-gradient(180deg,#ffd97a,#f5a03a);color:#3a1e05;
+    text-decoration:none;}
 </style>
 </head>
 <body>
@@ -1160,13 +1202,14 @@
           <li><b>Bug Zapper</b> chains lightning through packs. <b>Box Fan</b> slows and pushes back light critters. <b>Cooler</b> chills and periodically freezes. <b>Firework Mortar</b> lobs big splash shells. <b>Flypaper</b> goes on the rug itself: heavy slow and damage until it wears out.</li>
           <li><b>Upgrades:</b> tap a placed tower to upgrade it to level 2 and 3 (more damage, range, and a stronger signature effect), switch its <b>targeting</b> (First / Last / Strong / Close), or sell it back. <b>Selling (v1.9.0):</b> a tower that hasn't killed anything yet sells for a <b>full refund</b> of everything invested — placement, upgrades, and Tier-4 path — so a misplaced tower costs nothing to take back. Once it gets its <b>first kill</b>, selling returns <b>70%</b> of everything invested. The Lemonade Stand works the same way by payout instead: full refund until its <b>first payout</b>, 70% after. Support towers count kills only. The sell button always shows the exact amount, and labels a full refund while you still have one. The ♻️ Full Refunds perk makes every sale 100%, kills or not.</li>
           <li><b>Tier-4 paths (v1.8.0):</b> a level-3 tower can take one of <b>two branching paths</b> — a permanent identity choice that changes how it fights <i>and</i> how it looks (warm coral trim vs cool blue trim, with the path's icon floating over it). Twin Barrels or Long Barrel for the Salt Gatling, Zoomies Boots or Mega BOOF for Biscuit, Bear Trap or Cheese Wheel for the Rat Trap, Deadeye or Salt Shrapnel for the Salt Sniper… every one of the 44 towers forks differently. Paths cost about 1.75× the level-3 upgrade, so they're a late-campaign / Endless purchase. The choice is permanent for that tower — sell and rebuild if you want the other road. Tap a level-3 tower to see both options with prices.</li>
-          <li><b>⚔ VS Duel:</b> two houses, turn-based. Both players defend the <b>same map on the same seed</b> (identical night events and golden critters), each with their own towers, lemonade, lights, perks, and ability cooldowns, in alternating <b>rounds of 5 waves</b>. Kills earn <b>😈 mischief</b> — 4 per critter in waves 1–10, +4 more per critter every 10 waves after that (golden ×5, boss ×15) — <b>capped at 10,000</b>; overflow past the cap is lost, so spend it. After your round you pick <b>sabotage</b> from cards (max 3 picks, one boss): tap to select, check the tray, undo or clear freely — nothing is spent until you send. The menu <b>levels up every 10 waves</b> (Tier I moths/rats/beetles/mantis → Tier II wasps/spiders/ladybugs/King Beetle → Tier III bats/hornets/tarantulas/Stink King → Tier IV crows/widows/centipedes/Fox → Tier V bee storm/June bugs/tarantula brood/Coyote → Tier VI Endless Court past wave 50, scaling forever), each card showing exactly what it sends and which wave of their turn it lands on, telegraphed in their wave preview too. Your turn also sends a <b>quick recap</b> of your 5 waves — lights, leaks, builds, abilities, sabotage faced, MVP, wave-by-wave timeline — which the other player sees before they build. Then tap the big <b>📤 Send challenge link</b> button and pick Messages — the other phone taps the link and the duel opens right at their turn, nothing to copy or paste. (The link points at the game's public home, so it works no matter where you sent it from. A tiny match code stays tucked away as backup, and <b>VS Duel → Join</b> still opens a pasted code — including old PD3/PDVS codes.) A QR code covers same-room play. Pass-and-play on one phone works too. <b>Longest survival wins:</b> if the first player to play a round loses their lights, the other must survive that same round to win; if both fall in it, survival wave, then score, then kills decide. Past wave 50 the duel rolls into endless scaling until a house falls. The second house starts with 😈 75 mischief. No server and no account — the code is the match, and its checksum catches copy-paste damage (it's a friendly game, not a vault). A duel never touches your solo run save, bests, or daily.</li>
+          <li><b>⚔ VS Duel:</b> two houses, turn-based. Both players defend the <b>same map on the same seed</b> (identical night events and golden critters), each with their own towers, lemonade, lights, perks, and ability cooldowns, in alternating <b>rounds of 5 waves</b>. Kills earn <b>😈 mischief</b> — 4 per critter in waves 1–10, +4 more per critter every 10 waves after that (golden ×5, boss ×15) — <b>capped at 10,000</b>; overflow past the cap is lost, so spend it. After your round you pick <b>sabotage</b> from cards (max 3 picks, one boss): tap to select, check the tray, undo or clear freely — nothing is spent until you send. The menu <b>levels up every 10 waves</b> (Tier I moths/rats/beetles/mantis → Tier II wasps/spiders/ladybugs/King Beetle → Tier III bats/hornets/tarantulas/Stink King → Tier IV crows/widows/centipedes/Fox → Tier V bee storm/June bugs/tarantula brood/Coyote → Tier VI Endless Court past wave 50, scaling forever), each card showing exactly what it sends and which wave of their turn it lands on, telegraphed in their wave preview too. Your turn also sends a <b>quick recap</b> of your 5 waves — lights, leaks, builds, abilities, sabotage faced, MVP, wave-by-wave timeline — which the other player sees before they build. <b>☁ Cloud Duels (v1.20.0)</b> are the easy way: create a room, send <b>one invite link</b> (or the short room code), and once your opponent joins, every turn is submitted right in the game — no challenge link back and forth. Your <b>My cloud duels</b> list shows whose turn it is, the last recap, and refreshes while it's open (there's no push notification, so check back). You can play waves 1–5 before your opponent even joins; your turn waits in the room. The original <b>link/code duel stays as backup</b>: tap <b>📤 Send challenge link</b> and pick Messages, or paste a PD4 code under <b>VS Duel → Join</b> — including old PD3/PDVS codes. A QR code covers same-room play, and pass-and-play on one phone works too. <b>Longest survival wins:</b> if the first player to play a round loses their lights, the other must survive that same round to win; if both fall in it, survival wave, then score, then kills decide. Past wave 50 the duel rolls into endless scaling until a house falls. The second house starts with 😈 75 mischief. Cloud Duels need no account, email, or password — a guest ID lives on your device — but they do store your display name, that guest ID, and each duel's state, recap, sabotage, and timestamps on Cloudflare so turns can wait for you. Waiting rooms expire after 7 days, active and finished rooms after 30 days without a turn, and <b>Leave/delete</b> in a room removes your side sooner. Clearing your browser storage loses the guest ID and old rooms may be inaccessible. Solo play and link/code duels collect nothing and stay on your device; a link code's checksum catches copy-paste damage (it's a friendly game, not a vault). A duel never touches your solo run save, bests, or daily.</li>
           <li><b>Abilities</b> recharge only while a wave is running — cooldowns pause between waves (⏸), so there's no waiting out Lemonade Rush for free lemonade: <b>Porch Light Blast</b> (v1.14.7) <b>instantly kills every non-boss critter on the map</b> — burrowed, camo, mid-leap, golden, even the beaver dam; kills pay normal lemonade and credit the tower that last hit them, and ladybugs' split babies get zapped too. <b>Bosses and mini-bosses survive</b> but take a heavy chunk — <b>25% of their max health</b> (never lethal). <b>Sprinkler Surge</b> hoses the whole rug back <b>and every tower attacks twice as fast for 10 seconds</b> — Biscuit, the Gnome, and the Roomba included; continuous towers (hose, fan, vacuum, heater, laser, gatling stream, Roomba suction) deal double per second, cooldown towers cycle twice as often. Re-casting Surge refreshes the 10 seconds, never stacks to 4×, and the timer pauses between waves like the cooldowns. Lemonade Rush pays out instantly. <b>Call the next wave early</b> once everything has spawned for bonus lemonade, or toggle <b>Auto</b> and let waves roll.</li>
           <li>Drag to orbit the 3D porch, pinch or scroll to zoom — zoom in close and dragging scrolls across the map instead (on The Fountain Garden XL — side-on like the other maps, gate left and house right — dragging always scrolls along the grounds; ⌂ Reset view frames the whole estate). <b>Spin the map left or right</b> (v1.14.4) with a <b>two-finger twist</b> (it combines with pinch-zoom), the <b>⟲ ⟳ buttons</b> by Reset view (tap to nudge, hold to keep turning), or the <b>Q / E</b> keys — up to about 60° either way on every map, and ⌂ Reset view straightens it back out. On the Fountain Garden the spin is deliberately much slower and smoother (v1.14.8) — a twist turns it only about a third as far as on the other maps, tapping ⟲ ⟳ nudges about 7°, holding turns slowly, Q / E step gently, and the angle eases toward where you set it instead of jumping, so it never feels choppy. When the whole map is framed, spinning pulls the camera back just enough to keep it in view. Cozy / Classic / Spicy set the stakes; win with lights to spare for up to three stars, then keep going in <b>Endless night</b>.</li>
           <li>More critters keep arriving: <b>ant trails</b> and <b>aphid swarms</b> (AoE checks), <b>crickets</b> that hop then pause, <b>spiders</b> that ignore slow, <b>wasps</b> that enrage when wounded, weaving <b>butterflies</b>, a tanky <b>snail</b>, <b>slugs</b> whose slime speeds up followers, a <b>centipede</b> that slows as segments die, burrowing <b>earwigs</b>, tower-chewing <b>termites</b>, a speed-buffing <b>cicada</b>, knockback-immune <b>June bugs</b>, <b>roly-polies</b> that curl and roll when first hit, and the leaping, freeze-immune <b>praying mantis</b> mini-boss.</li>
           <li>More towers: <b>Rat Trap</b> (v1.10.0) is the boss-stopper — cheese-baited, it <b>SNAPS</b> on the biggest critter in reach for <b>+50% damage against bosses</b> and <b>holds it in place</b> (bosses 3 seconds) while everything else pours it on, then re-arms; bosses shrug off repeat holds, and fliers sail right over it. <b>Bubble Machine</b> traps light critters in bubbles, <b>Patio Heater</b> (v1.9.0) auto-aims a cone of propane heat: light critters get <b>blown backward</b> by the hot blast, everything in the cone <b>catches burning</b> (and keeps burning a bit after it escapes), and moths and other low fliers roast fastest — heavy critters and bosses resist the push but still burn, <b>String Light Turret</b> rapid-fires light and sees pale moths, <b>Mothball Launcher</b> lobs mothballs whose fumes strip armor, <b>Tiki Torch</b> burns and spreads fire, <b>Speaker</b> stuns with bass, <b>Hose Cannon</b> soaks critters for +50% electric damage, <b>Scarecrow</b> frightens critters backward, <b>Vacuum</b> sucks light critters back, and <b>Moon Lamp</b> buffs nearby towers and reveals pale moths.</li>
           <li>Newer arrivals: zigzagging <b>silverfish</b>, <b>cockroaches</b> that revive once unless finished with salt (including Salt Sniper slugs or while 🧂 Salted), fire, or fireworks, hopping <b>fleas</b> ground towers can't target mid-hop, <b>ticks</b> that latch onto a tower and disable it until killed, drilling armored <b>carpenter bees</b> (anti-air!), burst-charging <b>hornets</b>, a <b>black widow</b> whose web slows nearby towers' fire rate, a knockback-immune <b>tarantula</b> tank, a lemonade-stealing <b>crow</b> (shoot it down on the way out to recover the loot), burrowing <b>gophers</b>, the feinting <b>Fox</b> boss, and — in Endless — the howling <b>Coyote</b>, whose howl speeds up everything behind it. Your active perks, mutators, support-tower buffs, and night-event effect live in the <b>Buffs tab</b> on the left edge, so they never cover the board.</li>
           <li><b>Late-Endless bosses (v1.5.0):</b> from Endless wave 25 the new royals creep into the boss rotation, and from <b>wave 100</b> they own it (two at once past Endless 75): the flying <b>Queen Bee</b> (spawns escorts, <b>bursts into a bee swarm where she dies</b>), <b>Widow Matriarch</b> (webs many towers, spiderlings on death), <b>Tarantula King</b> (sheds armor plates, faster each phase), <b>Ant Queen</b> (lays ant trails), <b>Termite King</b> (gnaws towers), <b>Scorpion</b> (stings Biscuit/your towers; salt &amp; mothball fumes strip him), <b>Rattlesnake</b> (rattles, then strikes), <b>Bobcat</b> (short leap over kill zones, long vulnerable stalk), <b>Wild Boar</b> (charges, enrages under 30%), and the <b>Beaver</b> (builds a projectile-absorbing stick dam; vulnerable while building). Bestiary has the counters.</li>
+          <li><b>v1.20.0 — ☁ Cloud Duels: one invite, then no more link tennis.</b> Create a duel room and send a single invite link (or the short room code); once your opponent joins, every 5-wave turn — sabotage cards, tray, ⭐ Recommended pick, and quick recap included — is submitted right in the game. <b>VS Duel → ☁ Cloud Duels</b> lists your rooms with <b>Your turn / Waiting / Finished</b>, opponent, map, round and waves, last-updated time, and recap availability, refreshing while the screen is open and when you come back to the tab (no push notifications). You can play waves 1–5 before your opponent joins, rematch from a finished room, forfeit, or leave/delete a room. A turn that fails to send is saved on your device and retries safely — it can't be applied twice, and a stale turn refreshes to the current room instead of overwriting it. No account, email, or password: a guest ID lives on your device (clearing browser storage loses it, and old rooms may be inaccessible). Cloud Duels store display names, guest IDs, duel state/recaps/sabotage, and timestamps on Cloudflare — waiting rooms expire after 7 days, active/finished rooms after 30 days without a turn. Solo play and the original link/code duel (PD4, plus old PD3/PDVS codes) collect nothing, stay on-device, and work exactly as before — they're the offline and pass-and-play backup. If cloud rooms can't be reached from where you're playing (for example the Muse preview), the game says so and points at the public game link instead of failing silently.</li>
           <li><b>v1.19.0 — VS Duel sabotage tiers, a 10,000 mischief cap, and turn recaps. 😈</b> The duel keeps its <b>alternating rounds of 5 waves</b>, but the sabotage menu now <b>levels up every 10 waves</b>: Tier I Porch Pests (waves 1–10: moths, rats, beetles, mantis), Tier II Garden Raiders (11–20: wasps, spiders, ladybugs, King Beetle), Tier III Night Hunters (21–30: bats, hornets, tarantulas, Stink King), Tier IV Porch Predators (31–40: crows, black widows, centipedes, the Fox), Tier V Snack Thieves (41–50: bee storm, June bugs, tarantula brood, the Coyote), and Tier VI Endless Court (51+: hornet tempest, silverfish surge, armor column, Queen Bee) — past wave 60 the Endless menu keeps the same prices but its critters keep growing in number and toughness every 10 waves. Each tier keeps the same five choices — swarm, golden gamble, rush, armor, boss (max 3 picks, one boss). <b>Mischief is rescaled and caps at exactly 10,000</b>: kills pay 4 mischief per critter in Tier I, rising by 4 each tier (golden ×5, boss ×15), so late-game menus are affordable but hoarding past the cap wastes overflow. Sabotage is now a <b>card step</b>: every card shows its cost, exactly what it sends, its tier, and which wave of their turn it lands on; unaffordable cards say how much more you need; tap to select, remove from the tray (or Undo/Clear) any time before sending — nothing is spent until you send. One card is marked <b>⭐ Recommended</b> with its reason, never auto-picked. And each turn now travels with a <b>quick recap</b>: waves held, lights before → after, critters shooed/leaked, lemonade and mischief earned, towers built/upgraded/sold, abilities and perk used, sabotage faced and whether it was stopped, the turn MVP, and a wave-by-wave mini timeline — shown to the next player before they build, and to you before you pick sabotage. Old duel codes and links (PD3/PDVS) still open; their mischief is tripled into the new scale, and they simply have no recap for the turn already played. New codes start with PD4. Solo modes and saves untouched.</li>
           <li><b>v1.18.1 — a little description on every tower card.</b> All <b>44 towers</b> now show a short descriptor under their name in the shop — 🍋 Wave income, 🏮 Slow + reveal, 🪤 Boss root, 🎯 Whole-map shot, and so on — in every tab (All · Damage · Control · Support · Rare), including a Rare that's already on board. Cards are a touch wider and uniform so names, descriptors, and prices line up while you scroll, and the shop tabs and ability buttons fit cleanly on phone and desktop. Crowded late waves also <b>ease visual effects automatically</b> (fewer particles and glow sprites, gentler render resolution and shadows on packed boards, restoring as the porch thins) to help phones stay cooler — visual only, no gameplay, price, or balance changes, and old saves and duel codes still open.</li>
           <li><b>v1.18.0 — four new Support towers! 🐾🔌🛠️🧂</b> The roster grows to <b>44 towers</b> (Support 4 → <b>8</b>, nine Rares): 🐾 <b>Dog House</b> (850) buffs Biscuit, Wiener Dog, Chicken Coop hens, and the Giant Rooster; 🔌 <b>Extension Cord</b> (750) links electric towers for range, chain jumps, and charge; 🛠️ <b>Tool Bench</b> (800) speeds veterancy XP and recovery from disables, webs, and ticks; 🧂 <b>Salt Barrel</b> (650) stocks Salt Gatling, Salt Sniper, and Package Cannon Salt Bursts, and buffed salt leaves critters <b>🧂 Salted</b>. Repeat supports diminish (100% / 35% / 15% / 5%…) with hard caps, so buff-stacking helps without becoming mandatory. Four new neighbor synergies: 🏠 Home Sweet Home, 🔋 Fully Charged, 🛠️ Handy Helper, 🧂 Salt Reserve. Everything works in Daily Challenge, autosave/Continue, and VS Duel — old saves and old duel codes still open.</li>
@@ -1226,7 +1269,7 @@
           <li><b>Music:</b> every map has its own background tune — banjo dusk on the porch, pond plinks on the back deck, dripping echoes in the basement, ukulele and birdsong in the yard, celesta and wind on the roof, a dusty music box and creaking rafters in the attic, warm estate-evening plucks and crickets in the Fountain Garden — plus a music-box lullaby on the start menu. Tunes crossfade when you switch maps; ♫ toggles music, ♪ toggles effects.</li>
           <li><b>Night events:</b> every seventh wave the night does something — a <b>Rain Shower</b> (water towers stronger, tiki fire weaker), a <b>Full Moon</b> (pale moths faster, lanterns and moon lamps stronger), <b>Wind Gusts</b> (fans and vacuums stronger, flying critters pushed back), a <b>Firefly Festival</b> (bonus lemonade per critter shooed), or a <b>Quiet Night</b> breather. The preview and banner call it before it lands.</li>
           <li><b>Golden critters:</b> now and then a fast golden moth — or, later, a golden raccoon — makes a run for the snacks trailing sparkles. Shoo it before it escapes for a big lemonade bonus.</li>
-          <li>Your <b>run stats, best waves and scores, achievements, the bestiary, your in-progress run, and daily-challenge bests</b> live in this menu and are <b>saved on this device</b> between visits, along with your sound, music, volume, and haptics settings. Bestiary entries unlock as you meet each critter. <b>Privacy:</b> no data is collected, ever — saves never leave your device, and <b>Reset saved data</b> in this menu wipes them.</li>
+          <li>Your <b>run stats, best waves and scores, achievements, the bestiary, your in-progress run, and daily-challenge bests</b> live in this menu and are <b>saved on this device</b> between visits, along with your sound, music, volume, and haptics settings. Bestiary entries unlock as you meet each critter. <b>Privacy:</b> solo play and link/code duels collect nothing — those saves never leave your device, and <b>Reset saved data</b> in this menu wipes them. ☁ Cloud Duels are the exception: they store display names, a device guest ID, and duel state/recaps/sabotage on Cloudflare (see ⚔ VS Duel above).</li>
           <li><b>Perk draft:</b> after waves 10, 20, 30, and 40 (and every 15 waves in Endless), the game pauses and offers <b>1 of 3 random perks</b> for the rest of the run — damage, range, interest, a permanently zooming wiener dog, and more. Active perks show as chips under the top HUD.</li>
           <li><b>Challenge mutators:</b> optional toggles on the start menu — No Selling, No Abilities, No Lemonade Stands, Speedy Critters, One String Light, No Upgrades, Half Lemonade. Stack them to multiply your <b>score</b> (waves cleared × 100 × mutator multiplier × a lights factor from 0.50 with no lights left to 1.00 with every light lit), shown on the end-of-run report.</li>
           <li><b>Tower veterancy:</b> towers earn XP from damage and kills (a nearby 🛠️ Tool Bench speeds XP gain), gaining up to <b>3 veteran stars</b> (+5% damage and range each). Tap a tower's <b>ⓘ</b> to see its kills, damage, and XP progress.</li>
@@ -1235,9 +1278,9 @@
           <li>50 waves in five acts. Bosses: the opossum (15), the King Beetle (25), the Stink King (35), a raccoon pair (45), and the <b>Raccoon King</b> on wave 50 — who will grab the snack bowl right off the snack table and carry it back out if you let him — stop the carrier!</li>
         </ul>
       </details>
-      <div class="credits"><b>Porch Defense</b> v1.19.0<br />
+      <div class="credits"><b>Porch Defense</b> v1.20.0<br />
       Made with lemonade, string lights, and one very good dog.<br />
-      Privacy: no data is collected, ever. Your bests, achievements, bestiary, and settings are saved only on this device.</div>
+      Privacy: solo and link/code duels collect nothing — bests, achievements, bestiary, and settings stay on this device. ☁ Cloud Duels store display names, a device guest ID, and duel state/recaps/sabotage on Cloudflare (see ⚔ VS Duel in How to play); leave/delete a room to remove your side.</div>
     </div>
   </div>
   <div id="dragStrip" role="status"></div>
@@ -1247,8 +1290,8 @@
   <div id="startMenu" class="show" role="dialog" aria-label="Porch Defense start menu">
     <div class="startPanel">
       <h1>Porch Defense</h1>
-      <p class="whatsNew">✨ v1.19.0 — VS Duel sabotage grows up: a stronger menu every 10 waves (wasps and a King Beetle by wave 11, the Coyote by wave 41, an ever-scaling Endless Court past 50), mischief now caps at 10,000, sabotage picks are tap-to-select cards with a clear tray and a ⭐ Recommended pick, and every duel turn carries a quick recap of the last 5 waves to the other phone.</p>
-      <p class="tagline">The garden is coming for the snacks — on the porch, in the basement, across the yard, over the roof, and up through the attic hatch, and through the Fountain Garden. Seven maps, each with its own tune. Hold the string lights through 50 waves, then brave the endless night — or duel another house by challenge link in the ⚔ VS Duel.</p>
+      <p class="whatsNew">✨ v1.20.0 — ☁ Cloud Duels: send one invite link or room code, then every turn is submitted in-game — no more challenge link back and forth. My cloud duels shows whose turn it is, recaps travel with each turn, and the link/code duel stays as the offline backup.</p>
+      <p class="tagline">The garden is coming for the snacks — on the porch, in the basement, across the yard, over the roof, and up through the attic hatch, and through the Fountain Garden. Seven maps, each with its own tune. Hold the string lights through 50 waves, then brave the endless night — or duel another house in a ☁ cloud room in the ⚔ VS Duel.</p>
       <div class="menuLabel">Map</div>
       <div class="mapSelect" id="startMapBar" role="group" aria-label="Choose a map">
         <button class="mapCard" data-start-map="front" aria-label="Front Porch map">
@@ -1305,8 +1348,8 @@
         <button id="dailyBtn">▶ Play today's challenge</button>
       </div>
       <div class="vsCard" id="vsCard">
-        <div class="vsTitle">⚔ VS Duel <span>two houses · turn-based · share a link</span></div>
-        <div id="vsDesc">Two houses, same map and waves, alternating rounds of 5. Kills earn 😈 mischief (cap 10,000) for sabotage that levels up every 10 waves, and every turn sends a quick recap. Send a challenge link between two phones — they tap and play — or pass-and-play on one. Longest survival wins.</div>
+        <div class="vsTitle">⚔ VS Duel <span>two houses · turn-based · ☁ cloud rooms</span></div>
+        <div id="vsDesc">Two houses, same map and waves, alternating rounds of 5. Kills earn 😈 mischief (cap 10,000) for sabotage that levels up every 10 waves, and every turn carries a quick recap. ☁ Cloud Duels: one invite, then turns in-game. Link/code backup and pass-and-play included. Longest survival wins.</div>
         <div class="vsBtns" id="vsBtns"></div>
       </div>
       <button id="resumeBtn">Resume current game</button>
@@ -1320,7 +1363,7 @@
         <button id="startMusicBtn">♫ Background tune</button>
         <button id="startHapticsBtn" class="setToggle" aria-label="Toggle haptic feedback">Haptics on</button>
       </div>
-      <div class="credits"><b>Porch Defense</b> v1.19.0 · No data collected — saves stay on your device.</div>
+      <div class="credits"><b>Porch Defense</b> v1.20.0 · Solo &amp; link duels stay on your device · ☁ Cloud Duels store duel data on Cloudflare.</div>
     </div>
   </div>
   <!-- VS Duel sheet: create / join / turn intro / sabotage / match code -->
@@ -2068,7 +2111,7 @@ function getWave(i){
    to an in-memory store and simply lasts for the session. A corrupted
    or foreign save is sanitized field-by-field, never trusted raw. */
 /* === save system start === */
-var GAME_VERSION="1.19.0";
+var GAME_VERSION="1.20.0";
 var SAVE_KEY="porch-defense-save-v1";
 var saveStore=null, storageOK=false;
 try{
@@ -18343,9 +18386,10 @@ document.addEventListener("keydown",function(ev){
    rounds of 5 waves. Each house keeps its own towers, lemonade,
    lights, perks, and ability cooldowns. Kills earn mischief, spent
    between rounds to queue sabotage critters into the opponent's next
-   round. There is no server: the whole match travels as a compact
-   tap-to-duel challenge link (tiny paste-code as backup), or
-   pass-and-play on one phone. Longest survival wins; if the first player to
+   round. Since v1.20.0 the match can live in a cloud room (one
+   invite, turns submitted in-game); the compact tap-to-duel
+   challenge link (tiny paste-code as backup) and pass-and-play
+   remain. Longest survival wins; if the first player to
    play a round dies, the other must survive that same round to win,
    and if both die in it, survival wave, then score, then kills decide.
    The solo run save, bests, and daily are never touched by a duel. */
@@ -19773,12 +19817,13 @@ function vsPlayerLine(p){
     +" mischief · score "+vsScore(p)+(p.alive?"":" · 🌑 dark"
       +(p.diedWave?" (fell on wave "+p.diedWave+")":""));
 }
-function vsSummaryHTML(){
-  if(!VS) return "";
-  return '<div class="vsSummary"><div>'+vsPlayerLine(VS.players[0])+'</div>'
-    +'<div>'+vsPlayerLine(VS.players[1])+'</div>'
-    +'<div class="vsDim">'+vsEsc(MAPS[VS.map].name)+" · "+DIFFS[VS.diff].label
-    +" · "+vsRoundText(VS.round)+" · same waves, same seed for both houses</div></div>";
+function vsSummaryHTML(match){
+  match=match||VS;
+  if(!match) return "";
+  return '<div class="vsSummary"><div>'+vsPlayerLine(match.players[0])+'</div>'
+    +'<div>'+vsPlayerLine(match.players[1])+'</div>'
+    +'<div class="vsDim">'+vsEsc(MAPS[match.map].name)+" · "+DIFFS[match.diff].label
+    +" · "+vsRoundText(match.round)+" · same waves, same seed for both houses</div></div>";
 }
 function vsQueueText(p){
   if(!p.queue||!p.queue.length) return "";
@@ -19791,6 +19836,7 @@ function vsQueueText(p){
 }
 function vsShowSheet(mode,html){
   vsSheetMode=mode;
+  if(typeof cloudSheetChanged==="function") cloudSheetChanged(mode);
   $("vsPanel").innerHTML=html;
   $("vsSheet").classList.add("show");
   var first=$("vsPanel").querySelector("input,textarea,button");
@@ -19800,10 +19846,14 @@ function vsShowSheet(mode,html){
 }
 function vsHideSheet(){
   vsSheetMode=null;
+  if(typeof cloudSheetChanged==="function") cloudSheetChanged(null);
   var el=$("vsSheet"); if(el) el.classList.remove("show");
 }
 function vsEscape(){
-  if(vsSheetMode==="create"||vsSheetMode==="join"||vsSheetMode==="status")
+  if(vsSheetMode==="cloud"||vsSheetMode==="cloud-create"
+      ||vsSheetMode==="cloud-wait"||vsSheetMode==="cloud-invite")
+    vsCloseToMenu();
+  else if(vsSheetMode==="create"||vsSheetMode==="join"||vsSheetMode==="status")
     vsCloseToMenu();
   /* sabotage / code / intro / over: choose a button, so a stray Esc
      can't drop you back onto a finished board */
@@ -20000,9 +20050,10 @@ function vsRecapTallyText(list){
     return vsEsc(name)+(pair[1]>1?" ×"+pair[1]:"");
   }).join(", ");
 }
-function vsRecapHTML(rec,title,dismissible){
-  if(!rec||!VS) return "";
-  var who=VS.players[rec.by]?VS.players[rec.by].name:"Opponent";
+function vsRecapHTML(rec,title,dismissible,match){
+  match=match||VS;
+  if(!rec||!match) return "";
+  var who=match.players[rec.by]?match.players[rec.by].name:"Opponent";
   var waveTxt=rec.died
     ? "fell on wave "+(rec.waveTo+1)+" (held through "+rec.waveTo+")"
     : "held waves "+(rec.waveFrom+1)+"–"+rec.waveTo;
@@ -20110,6 +20161,9 @@ function vsLoadBoard(){
 function vsShowIntro(){
   if(!VS) return;
   if(VS.over){ vsShowOver(); return; }
+  if(VS.cloud&&VS.turn!==VS.cloud.slot){
+    cloudOpenRoom(VS.cloud.code); return;
+  }
   var p=VS.players[VS.turn], op=VS.players[1-VS.turn];
   var sab=vsQueueText(p);
   vsShowSheet("intro",
@@ -20117,8 +20171,11 @@ function vsShowIntro(){
     +'<p class="vsSub">'+vsRoundText(VS.round)+" on "+vsEsc(MAPS[VS.map].name)
     +" ("+DIFFS[VS.diff].label+"). Defend waves "
     +((VS.round-1)*VS_ROUND_WAVES+1)+"–"+(VS.round*VS_ROUND_WAVES)
-    +", then spend your mischief and send the duel back to "
-    +vsEsc(op.name)+". Longest survival wins.</p>"
+    +(VS.cloud
+      ? ", then spend your mischief and send the turn in-game. "
+        +"Longest survival wins.</p>"
+      : ", then spend your mischief and send the duel back to "
+        +vsEsc(op.name)+". Longest survival wins.</p>")
     +vsSummaryHTML()
     +((VS.lastRecap&&VS.lastRecap.by!==VS.turn)
       ? vsRecapHTML(VS.lastRecap,"📋 "+op.name+"'s last turn — waves "
@@ -20130,11 +20187,21 @@ function vsShowIntro(){
       +". It's in the wave preview too — build for it.</p>":"")
     +(!op.alive?'<p class="vsWarn">🌑 '+vsEsc(op.name)
       +"'s lights went out in this round. Survive it and the duel is yours.</p>":"")
-    +'<label class="vsLabel" for="vsNameInput">Your name</label>'
-    +'<input id="vsNameInput" class="vsInput" maxlength="16" value="'
-    +vsEsc(p.name)+'" autocomplete="off" />'
+    +(VS.cloud&&VS.cloud.status==="waiting"
+      ? '<p class="vsSub">☁ Room <b>'+vsEsc(VS.cloud.code)
+        +"</b> — your opponent hasn't joined yet. Play now and "
+        +"your turn waits in the room, or resend the invite from "
+        +"Cloud Duels.</p>" : "")
+    +(VS.cloud
+      ? '<p class="vsSub">☁ Cloud room <b>'+vsEsc(VS.cloud.code)
+        +"</b> · playing as <b>"+vsEsc(p.name)+"</b></p>"
+      : '<label class="vsLabel" for="vsNameInput">Your name</label>'
+        +'<input id="vsNameInput" class="vsInput" maxlength="16" value="'
+        +vsEsc(p.name)+'" autocomplete="off" />')
     +'<button class="vsPrimary" data-vs-action="play">▶ Play '+vsRoundText(VS.round)+"</button>"
-    +'<button class="vsGhost" data-vs-action="menu">⌂ Menu (duel stays saved)</button>');
+    +'<button class="vsGhost" data-vs-action="menu">⌂ Menu '
+    +(VS.cloud?"(room stays in Cloud Duels)":"(duel stays saved)")
+    +"</button>");
 }
 function vsStartTurn(){
   var input=$("vsNameInput");
@@ -20163,10 +20230,19 @@ function vsEndTurn(died){
   if(decision.over){
     VS.over=true; VS.winner=decision.winner; VS.reason=decision.reason;
     VS.turn=decision.nextTurn; VS.moves++;
-    VS.lastCode=vsEncode(VS); vsSaveLocal(VS.lastCode);
     vsPending=null;
     sfx(decision.winner==="draw"?"achievement":"victory");
     buzz([40,30,80]);
+    if(VS.cloud){
+      var pending=cloudQueueTurn(VS,{
+        expectedVersion:VS.cloud.turnVersion,bought:[],
+        oppWave:VS.players[1-spender].wave,finished:true,
+        spenderSlot:spender,oppName:VS.players[1-spender].name});
+      cloudSendPending(pending,VS);
+      renderStartMenu();
+      return;
+    }
+    VS.lastCode=vsEncode(VS); vsSaveLocal(VS.lastCode);
     vsShowOver();
     renderStartMenu();
     return;
@@ -20301,9 +20377,13 @@ function vsShowSabotage(){
       +'<button data-vs-action="clear-sab">Clear all picks</button></div></div>';
   }
   html+='<button class="vsPrimary" data-vs-action="send">'
-    +(bought.length
-      ? "📤 Send "+bought.length+" sabotage (😈 "+fmt(total)+") — get the link for "+vsEsc(opp.name)
-      : "Skip sabotage — get the link for "+vsEsc(opp.name))
+    +(VS.cloud
+      ? (bought.length
+        ? "📤 Send turn + "+bought.length+" sabotage (😈 "+fmt(total)+") to "+vsEsc(opp.name)
+        : "Skip sabotage — send turn to "+vsEsc(opp.name))
+      : (bought.length
+        ? "📤 Send "+bought.length+" sabotage (😈 "+fmt(total)+") — get the link for "+vsEsc(opp.name)
+        : "Skip sabotage — get the link for "+vsEsc(opp.name)))
     +"</button>";
   vsShowSheet("sabotage",html);
 }
@@ -20352,21 +20432,33 @@ function vsClearSabotage(){
 }
 function vsFinishSend(){
   if(!vsPending) return;
-  var spender=VS.players[vsPending.spender];
+  var spenderIdx=vsPending.spender;
+  var spender=VS.players[spenderIdx];
   var opp=VS.players[vsPending.decision.nextTurn];
+  var oppWave=opp.wave;
+  var bought=vsPending.bought.slice();
   var total=vsSelectedTotal();
   spender.mischief=vsClampMischief(vsClampMischief(spender.mischief)-total);
-  vsPending.bought.forEach(function(id){
+  bought.forEach(function(id){
     opp.queue.push({id:id,at:opp.wave+VS_SAB_BY_ID[id].off});
   });
   VS.turn=vsPending.decision.nextTurn;
   VS.round=Math.floor(VS.players[VS.turn].wave/VS_ROUND_WAVES)+1;
   VS.moves++;
   VS.legacy=false;
-  VS.lastCode=vsEncode(VS);
-  vsSaveLocal(VS.lastCode);
   vsPending=null;
   vsRenderBar();
+  if(VS.cloud){
+    var pending=cloudQueueTurn(VS,{
+      expectedVersion:VS.cloud.turnVersion,bought:bought,
+      oppWave:oppWave,finished:false,spenderSlot:spenderIdx,
+      oppName:opp.name});
+    renderStartMenu();
+    cloudSendPending(pending,VS);
+    return;
+  }
+  VS.lastCode=vsEncode(VS);
+  vsSaveLocal(VS.lastCode);
   renderStartMenu();
   vsShowCode();
 }
@@ -20794,7 +20886,7 @@ function vsShareBlockHTML(){
   return html;
 }
 function vsMaybeUpgradeCode(){
-  if(!VS||!VS.lastCode) return;
+  if(!VS||!VS.lastCode||VS.cloud) return;
   var cur=VS.lastCode;
   if(VS._deflateFor===cur) return;
   VS._deflateFor=cur;
@@ -20831,9 +20923,27 @@ function vsShowCode(){
 }
 function vsShowOver(){
   if(!VS) return;
-  if(!VS.lastCode) VS.lastCode=vsEncode(VS);
   var draw=VS.winner==="draw";
   var title=draw?"🤝 A draw!":"🏆 "+vsEsc(VS.players[VS.winner].name)+" wins the duel!";
+  if(VS.cloud){
+    vsShowSheet("over",
+      "<h2>"+title+"</h2>"
+      +'<p class="vsSub">'+vsEsc(VS.reason||"")+"</p>"
+      +vsSummaryHTML()
+      +(VS.lastRecap?vsRecapHTML(VS.lastRecap,"📋 Last turn recap",true):"")
+      +'<p class="vsSub">☁ Room <b>'+vsEsc(VS.cloud.code)
+      +"</b> is finished — the result is already in the room for "
+      +"your opponent. Run it back with a rematch room (one new "
+      +"invite), or remove this room from your list.</p>"
+      +'<button class="vsPrimary" data-vs-action="cloud-rematch" '
+      +'data-vs-id="'+vsEsc(VS.cloud.code)+'">↺ Rematch — new cloud room</button>'
+      +'<button class="vsGhost" data-vs-action="cloud">☁ My cloud duels</button>'
+      +'<button class="vsDanger" data-vs-action="cloud-delete" '
+      +'data-vs-id="'+vsEsc(VS.cloud.code)+'">Remove from my list</button>'
+      +'<button class="vsGhost" data-vs-action="menu">⌂ Menu</button>');
+    return;
+  }
+  if(!VS.lastCode) VS.lastCode=vsEncode(VS);
   vsShowSheet("over",
     "<h2>"+title+"</h2>"
     +'<p class="vsSub">'+vsEsc(VS.reason||"")+"</p>"
@@ -20878,15 +20988,14 @@ function vsRenderCreate(){
       +DIFFS[id].label+"</button>";
   }).join("");
   vsShowSheet("create",
-    "<h2>⚔ Create a VS Duel</h2>"
-    +'<p class="vsSub">Two houses, same map, same waves. You play waves 1–5, '
-    +"spend mischief on sabotage, then send a challenge link to the "
-    +"other phone — they tap it and play. "
-    +"They defend their own house, send it back, and so on — longest "
-    +"survival wins. No account, no server: the code <i>is</i> the match. "
-    +"The second house starts with 😈 75 mischief. Sabotage levels up "
-    +"every 10 waves, mischief caps at 10,000, and every turn carries "
-    +"a quick recap of the last 5 waves.</p>"
+    "<h2>⚔ Create a link duel</h2>"
+    +'<p class="vsSub">The backup way: two houses, same map, same '
+    +"waves. You play waves 1–5, spend mischief on sabotage, then "
+    +"send a challenge link to the other phone — they tap it, play, "
+    +"and send it back. No account, no server: the code <i>is</i> "
+    +"the match. The second house starts with 😈 75 mischief.</p>"
+    +'<button class="vsGhost" data-vs-action="cloud">'
+    +"☁ Cloud duel instead — one invite, no link tennis</button>"
     +'<label class="vsLabel" for="vsName1">Your name (plays first)</label>'
     +'<input id="vsName1" class="vsInput" maxlength="16" value="Player 1" autocomplete="off" />'
     +'<label class="vsLabel" for="vsName2">Opponent name</label>'
@@ -20921,6 +21030,8 @@ function vsShowJoin(){
     +'placeholder="PD4.…" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>'
     +'<p class="vsError" id="vsJoinError" role="alert"></p>'
     +'<button class="vsPrimary" data-vs-action="join-go">▶ Open this duel</button>'
+    +'<button class="vsGhost" data-vs-action="cloud">'
+    +"☁ Join a cloud room with a short code instead</button>"
     +'<button class="vsGhost" data-vs-action="menu">⌂ Back</button>');
 }
 function vsJoinGo(){
@@ -20942,6 +21053,47 @@ function vsShowStatus(){
   if(!VS) return;
   var me=VS.players[VS.turn];
   var sab=vsQueueText(me);
+  if(VS.cloud){
+    var mine=VS.turn===VS.cloud.slot;
+    vsShowSheet("status",
+      "<h2>☁ Cloud Duel "+vsEsc(VS.cloud.code)+"</h2>"
+      +vsSummaryHTML()
+      +(sab&&mine?'<p class="vsWarn">😈 Sabotage headed for '
+        +vsEsc(me.name)+": "+sab+"</p>":"")
+      +'<p class="vsSub">'
+      +(VS.over?"This room is finished."
+        : VS.playing?"Your turn is in progress — finish the round, "
+          +"pick sabotage, and send it in-game."
+        : mine?"It's your turn in this room."
+        : "Waiting for "+vsEsc(me.name)
+          +" — check My cloud duels for the recap when they send.")
+      +" Kills earn 😈 mischief, capped at 10,000; sabotage levels "
+      +"up every 10 waves. Your solo run, bests, and daily are "
+      +"untouched.</p>"
+      +(VS.over
+        ? '<button class="vsPrimary" data-vs-action="view-over">🏆 View result</button>'
+        : VS.playing
+          ? '<button class="vsPrimary" data-vs-action="resume-play">▶ Back to my house</button>'
+            +'<button class="vsDanger" data-vs-action="forfeit">🏳 Forfeit the duel</button>'
+          : mine
+            ? '<button class="vsPrimary" data-vs-action="pass">▶ Play your turn</button>'
+            : '<button class="vsPrimary" data-vs-action="cloud-open" '
+              +'data-vs-id="'+vsEsc(VS.cloud.code)+'">⏳ Check the room</button>')
+      +'<button class="vsGhost" data-vs-action="cloud">☁ My cloud duels</button>'
+      +(!VS.over&&!VS.playing
+        ? '<button class="vsDanger" data-vs-action="cloud-forfeit" '
+          +'data-vs-id="'+vsEsc(VS.cloud.code)+'">🏳 Forfeit the duel</button>'
+        : "")
+      +'<button class="vsDanger" data-vs-action="cloud-delete" '
+      +'data-vs-id="'+vsEsc(VS.cloud.code)+'">'
+      +(VS.cloud.status==="waiting"&&VS.cloud.slot===0
+        ? "Delete this room"
+        : VS.over?"Remove from my list"
+        : "Leave duel (counts as forfeit)")
+      +"</button>"
+      +'<button class="vsGhost" data-vs-action="menu">⌂ Menu</button>');
+    return;
+  }
   vsShowSheet("status",
     "<h2>⚔ VS Duel</h2>"
     +vsSummaryHTML()
@@ -20973,32 +21125,41 @@ function vsExitToSoloBoard(){
   buildLights(); vsRenderBar(); refreshUI();
 }
 function vsLeave(){
+  var wasCloud=!!(VS&&VS.cloud);
   VS=null; vsPending=null;
-  vsClearLocal();
+  if(!wasCloud) vsClearLocal();
   vsHideSheet();
   vsExitToSoloBoard();
   renderStartMenu();
   showStartMenu();
-  toast("⚔ Duel left. A copied match code can still reopen it under VS Duel → Join.");
+  toast(wasCloud
+    ? "☁ Room closed here — it stays in My cloud duels."
+    : "⚔ Duel left. A copied match code can still reopen it under VS Duel → Join.");
 }
 function vsGuardLeaveSolo(btn){
   if(!VS) return true;
   if(Date.now()<vsLeaveArmUntil){
     vsLeaveArmUntil=0;
-    VS=null; vsPending=null; vsClearLocal(); vsRenderBar();
+    if(!(VS&&VS.cloud)) vsClearLocal();
+    VS=null; vsPending=null; vsRenderBar();
     return true;
   }
   vsLeaveArmUntil=Date.now()+4500;
   btn.textContent="⚠️ Tap again — leaves the duel";
   btn.classList.add("armed");
   sfx("error");
-  toast("⚠️ A VS Duel is in progress. Tap again to leave it and play solo "
-    +"(a copied match code can reopen the duel).");
+  toast(VS&&VS.cloud
+    ? "⚠️ A cloud duel turn is in progress. Tap again to leave it "
+      +"and play solo — the room stays in My cloud duels, but this "
+      +"unsent turn is lost."
+    : "⚠️ A VS Duel is in progress. Tap again to leave it and play solo "
+      +"(a copied match code can reopen the duel).");
   setTimeout(function(){ disarmOverwrite(); renderStartMenu(); },4600);
   return false;
 }
 function vsForfeit(){
   if(!VS||VS.over) return;
+  if(VS.cloud){ cloudForfeit(VS.cloud.code); return; }
   if(Date.now()>=vsForfeitArmUntil){
     vsForfeitArmUntil=Date.now()+4500;
     toast("🏳 Tap Forfeit again to concede the duel to "
@@ -21020,6 +21181,7 @@ function vsForfeit(){
 }
 function vsRematch(){
   if(!VS) return;
+  if(VS.cloud){ cloudRematch(VS.cloud.code); return; }
   var names=[VS.players[0].name,VS.players[1].name];
   var starter=1-(VS.starter||0);
   VS=vsNewMatch(VS.map,VS.diff,names,starter);
@@ -21034,6 +21196,35 @@ function vsRenderCard(){
   var desc=$("vsDesc"), btns=$("vsBtns");
   if(!desc||!btns) return;
   if(VS){
+    if(VS.cloud){
+      var mine=VS.turn===VS.cloud.slot;
+      desc.innerHTML=VS.over
+        ? "☁ Cloud duel finished: <b>"
+          +(VS.winner==="draw"?"a draw":vsEsc(VS.players[VS.winner].name)+" wins")
+          +"</b> · room "+vsEsc(VS.cloud.code)+"."
+        : "<b>"+vsEsc(VS.players[0].name)+" vs "+vsEsc(VS.players[1].name)
+          +"</b> · ☁ room "+vsEsc(VS.cloud.code)+" · "
+          +vsEsc(MAPS[VS.map].short)+" · "+vsRoundText(VS.round)
+          +" · <b>"+(VS.playing?"your turn in progress"
+            : mine?"your turn"
+            : "waiting for "+vsEsc(VS.players[VS.turn].name))+"</b>"
+          +". Solo Continue is paused while a duel is open.";
+      btns.innerHTML=
+        (VS.over
+          ? '<button data-vs-action="view-over">🏆 Result</button>'
+            +'<button data-vs-action="cloud-rematch" data-vs-id="'
+            +vsEsc(VS.cloud.code)+'">↺ Rematch</button>'
+          : VS.playing
+            ? '<button data-vs-action="resume-play">▶ Resume duel</button>'
+            : mine
+              ? '<button data-vs-action="pass">▶ Play your turn</button>'
+              : '<button data-vs-action="cloud-open" data-vs-id="'
+                +vsEsc(VS.cloud.code)+'">⏳ Check the room</button>')
+        +'<button data-vs-action="cloud">☁ Cloud Duels</button>'
+        +'<button data-vs-action="status">⚔ Duel details</button>';
+      cloudMaybeRefreshBadge(true);
+      return;
+    }
     desc.innerHTML=VS.over
       ? "Duel finished: <b>"
         +(VS.winner==="draw"?"a draw":vsEsc(VS.players[VS.winner].name)+" wins")
@@ -21050,8 +21241,10 @@ function vsRenderCard(){
           ? '<button data-vs-action="resume-play">▶ Resume duel</button>'
           : '<button data-vs-action="pass">▶ '+vsEsc(VS.players[VS.turn].name)
             +"'s turn</button>")
+      +'<button data-vs-action="cloud">☁ Cloud Duels</button>'
       +'<button data-vs-action="join">📨 Paste a code</button>'
       +'<button data-vs-action="status">⚔ Duel details</button>';
+    cloudMaybeRefreshBadge(true);
     return;
   }
   var saved=vsLoadLocalCode();
@@ -21062,23 +21255,29 @@ function vsRenderCard(){
       +" vs "+vsEsc(sm.players[1].name)+"</b> · "+vsEsc(MAPS[sm.map].short)
       +" · "+(sm.over?"finished":vsRoundText(sm.round)+" · "
         +vsEsc(sm.players[sm.turn].name)+"'s turn")+".";
-    btns.innerHTML='<button data-vs-action="resume-saved">▶ Resume saved duel</button>'
-      +'<button data-vs-action="create">⚔ New duel</button>'
+    btns.innerHTML='<button data-vs-action="cloud">☁ Cloud Duels</button>'
+      +'<button data-vs-action="resume-saved">▶ Resume saved duel</button>'
+      +'<button data-vs-action="create">⚔ New link duel</button>'
       +'<button data-vs-action="join">📨 Join / paste code</button>'
       +'<button data-vs-action="clear-saved">Clear saved</button>';
+    cloudMaybeRefreshBadge(true);
     return;
   }
   desc.innerHTML="Two houses, same map and waves, alternating rounds of 5. "
     +"Kills earn 😈 mischief (cap 10,000) for sabotage that levels up "
-    +"every 10 waves, and every turn sends a quick recap. Send a "
-    +"challenge link between two phones — they tap and play — or "
-    +"pass-and-play on one. Longest survival wins.";
-  btns.innerHTML='<button data-vs-action="create">⚔ Create duel</button>'
+    +"every 10 waves, and every turn carries a quick recap. "
+    +"☁ <b>Cloud Duels:</b> send one invite, then turns happen "
+    +"in-game — no link back and forth. The challenge-link duel "
+    +"stays as backup, pass-and-play included. Longest survival wins.";
+  btns.innerHTML='<button data-vs-action="cloud">☁ Cloud Duels</button>'
+    +'<button data-vs-action="create">⚔ Link duel</button>'
     +'<button data-vs-action="join">📨 Join / paste code</button>';
+  cloudMaybeRefreshBadge(true);
 }
 function vsHandleAction(action,id){
   ensureAudio();
-  if(action==="create"){ sfx("click"); vsShowCreate(); }
+  if(action.indexOf("cloud")===0){ cloudHandleAction(action,id); }
+  else if(action==="create"){ sfx("click"); vsShowCreate(); }
   else if(action==="join"){ sfx("click"); vsShowJoin(); }
   else if(action==="create-map"){ vsCreateSel.map=id; sfx("click");
     var n1=$("vsName1").value,n2=$("vsName2").value; vsRenderCreate();
@@ -21145,6 +21344,1301 @@ document.addEventListener("click",function(ev){
   if(!b||b.disabled) return;
   vsHandleAction(b.getAttribute("data-vs-action"),b.getAttribute("data-vs-id"));
 });
+/* ================= Cloud Duels (v1.20.0) =================
+   Persistent duel rooms on the free Cloudflare Worker + D1 backend
+   (porch-defense-duels). One invite link/code joins the room; after
+   that, turns are submitted in-game — no more link tennis. The
+   PD4 link/code duel above stays untouched as the offline /
+   pass-and-play fallback. Guest identity is device-bound: a random
+   player id + secret in localStorage, no account, email, or push.
+   The secret is never shown or logged. Solo and link duels never
+   touch the network; cloud duels store display names, the guest id,
+   duel state/recap/sabotage, and timestamps on Cloudflare. */
+/* === cloud pure start === */
+var CLOUD_API_BASE="https://porch-defense-duels.porch-defense.workers.dev";
+var CLOUD_PUBLIC_BASE="https://cozygaming-ui.github.io/Porch-Defense/";
+var CLOUD_KEY="porch-defense-cloud-v1";
+function cloudLoadStore(){
+  var out={player_id:"",player_secret:"",display_name:"",
+    invites:{},pending:null,rooms:[],lastChecked:0};
+  try{
+    var raw=saveStore.getItem(CLOUD_KEY);
+    if(!raw) return out;
+    var d=JSON.parse(raw);
+    if(!d||typeof d!=="object") return out;
+    if(typeof d.player_id==="string") out.player_id=d.player_id.slice(0,80);
+    if(typeof d.player_secret==="string")
+      out.player_secret=d.player_secret.slice(0,120);
+    if(typeof d.display_name==="string")
+      out.display_name=d.display_name.slice(0,24);
+    if(d.invites&&typeof d.invites==="object"&&!Array.isArray(d.invites)){
+      Object.keys(d.invites).slice(0,50).forEach(function(k){
+        if(typeof d.invites[k]==="string"&&d.invites[k])
+          out.invites[k.slice(0,12)]=d.invites[k].slice(0,120);
+      });
+    }
+    if(d.pending&&typeof d.pending==="object"
+        &&typeof d.pending.code==="string"
+        &&d.pending.body&&typeof d.pending.body==="object")
+      out.pending=d.pending;
+    if(Array.isArray(d.rooms)) out.rooms=d.rooms.slice(0,100);
+    if(typeof d.lastChecked==="number") out.lastChecked=d.lastChecked;
+  }catch(e){}
+  return out;
+}
+function cloudSaveStore(store){
+  try{ saveStore.setItem(CLOUD_KEY,JSON.stringify(store)); }catch(e){}
+}
+function cloudUpdateStore(fn){
+  var store=cloudLoadStore();
+  fn(store);
+  cloudSaveStore(store);
+  return store;
+}
+function cloudGuest(){
+  var s=cloudLoadStore();
+  return (s.player_id&&s.player_secret)
+    ? {id:s.player_id,secret:s.player_secret,name:s.display_name||""}
+    : null;
+}
+function cloudDisplayName(){ return cloudLoadStore().display_name||""; }
+function cloudRememberName(name){
+  name=String(name||"").replace(/[<>"']/g,"").trim().slice(0,24);
+  if(name) cloudUpdateStore(function(s){ s.display_name=name; });
+  return name;
+}
+/* Stored guest rejected (401): the old rooms belong to that guest
+   and may be inaccessible from here. Keep the display name so the
+   next create/join can mint a fresh guest in one tap. */
+function cloudExpireGuest(){
+  cloudUpdateStore(function(s){
+    s.player_id=""; s.player_secret="";
+    s.invites={}; s.pending=null; s.rooms=[]; s.lastChecked=0;
+  });
+}
+function cloudSetInvite(code,token){
+  if(!code||!token) return;
+  cloudUpdateStore(function(s){ s.invites[code]=token; });
+}
+function cloudGetInvite(code){
+  return cloudLoadStore().invites[code]||"";
+}
+function cloudClearInvite(code){
+  cloudUpdateStore(function(s){ delete s.invites[code]; });
+}
+function cloudGetPending(){ return cloudLoadStore().pending; }
+function cloudSetPending(pending){
+  cloudUpdateStore(function(s){ s.pending=pending; });
+}
+function cloudClearPending(idempotencyKey){
+  cloudUpdateStore(function(s){
+    if(!idempotencyKey||(s.pending&&s.pending.body
+        &&s.pending.body.idempotency_key===idempotencyKey))
+      s.pending=null;
+  });
+}
+function cloudRandomHex(n){
+  var out="";
+  try{
+    var bytes=new Uint8Array(n);
+    (window.crypto||crypto).getRandomValues(bytes);
+    for(var i=0;i<n;i++) out+=("0"+bytes[i].toString(16)).slice(-2);
+  }catch(e){
+    for(var j=0;j<n;j++)
+      out+=("0"+Math.floor(Math.random()*256).toString(16)).slice(-2);
+  }
+  return out;
+}
+function cloudIdempotencyKey(){
+  return "pd-"+Date.now().toString(36)+"-"+cloudRandomHex(10);
+}
+function cloudApiError(message,status,code,room){
+  var err=new Error(message);
+  err.status=status||0; err.code=code||""; err.room=room||null;
+  return err;
+}
+/* One fetch wrapper for the whole API. Network/CORS failures become
+   a friendly, actionable error (the Muse wrapper origin is not on
+   the CORS allowlist, so cloud duels there point at the public
+   game link); server errors keep their status/code/room summary. */
+function cloudApi(path,method,body,useAuth){
+  if(typeof fetch!=="function")
+    return Promise.reject(cloudNetworkError());
+  var headers={};
+  if(body!==undefined) headers["Content-Type"]="application/json";
+  if(useAuth){
+    var guest=cloudGuest();
+    if(!guest)
+      return Promise.reject(cloudApiError(
+        "No cloud guest on this device yet.",401,"no_guest"));
+    headers["Authorization"]="Bearer "+guest.id+"."+guest.secret;
+  }
+  var opts={method:method||"GET",headers:headers};
+  if(body!==undefined) opts.body=JSON.stringify(body);
+  var timer=null;
+  if(typeof AbortController!=="undefined"){
+    var ctrl=new AbortController();
+    opts.signal=ctrl.signal;
+    timer=setTimeout(function(){ try{ ctrl.abort(); }catch(e){} },15000);
+  }
+  return fetch(CLOUD_API_BASE+path,opts).then(function(res){
+    if(timer) clearTimeout(timer);
+    return res.text().then(function(text){
+      var data=null;
+      try{ data=text?JSON.parse(text):null; }catch(e){}
+      if(res.ok) return data||{};
+      var info=(data&&data.error)||{};
+      var err=cloudApiError(
+        info.message||("Cloud duel request failed ("+res.status+")."),
+        res.status,info.code||"",info.room||null);
+      if(res.status===401&&useAuth){
+        cloudExpireGuest();
+        err.guestExpired=true;
+        err.message="This device's cloud guest was no longer recognized, "
+          +"so its old rooms may be inaccessible here. Create or join a "
+          +"duel to start a fresh guest on this device.";
+      }
+      throw err;
+    });
+  },function(){
+    if(timer) clearTimeout(timer);
+    throw cloudNetworkError();
+  });
+}
+function cloudNetworkError(){
+  var err=cloudApiError(
+    "Couldn't reach the cloud duel rooms from here. Check your "
+    +"connection — and if you're in the Muse preview, open the "
+    +"public game link for cloud duels. Link/code duels still work "
+    +"either way.",0,"network");
+  err.kind="network";
+  return err;
+}
+function cloudCleanName(name){
+  return String(name||"").replace(/[<>"']/g,"").trim().slice(0,16);
+}
+function cloudEnsureGuest(name){
+  name=cloudCleanName(name);
+  var guest=cloudGuest();
+  if(guest){
+    if(name) cloudRememberName(name);
+    return Promise.resolve(guest);
+  }
+  if(!name)
+    return Promise.reject(cloudApiError(
+      "Enter your display name first — that's how your opponent "
+      +"sees your house.",400,"name_required"));
+  return cloudApi("/api/players","POST",{display_name:name},false)
+    .then(function(data){
+      if(!data||!data.player_id||!data.player_secret)
+        throw cloudApiError("The cloud didn't return a guest player.",
+          502,"bad_response");
+      cloudUpdateStore(function(s){
+        s.player_id=String(data.player_id);
+        s.player_secret=String(data.player_secret);
+        s.display_name=cloudCleanName(data.display_name||name);
+      });
+      return cloudGuest();
+    });
+}
+function cloudCreateRoom(opts){
+  return cloudEnsureGuest(opts.name).then(function(){
+    var body={display_name:cloudCleanName(opts.name),
+      map_id:opts.map,difficulty:opts.diff,
+      seed:Math.floor(Math.random()*100000),
+      game_version:GAME_VERSION};
+    var opp=cloudCleanName(opts.opponentName);
+    if(opp) body.opponent_name=opp;
+    return cloudApi("/api/rooms","POST",body,true);
+  }).then(function(data){
+    if(data&&data.room&&data.invite_token)
+      cloudSetInvite(data.room.code,data.invite_token);
+    return data;
+  });
+}
+function cloudJoinRoom(opts){
+  return cloudEnsureGuest(opts.name).then(function(){
+    var body={display_name:cloudCleanName(opts.name)};
+    if(opts.code) body.code=String(opts.code).trim().toUpperCase();
+    if(opts.invite) body.invite_token=String(opts.invite);
+    return cloudApi("/api/rooms/join","POST",body,true);
+  });
+}
+function cloudListRooms(){
+  return cloudApi("/api/rooms","GET",undefined,true).then(function(data){
+    var rooms=(data&&Array.isArray(data.rooms))?data.rooms:[];
+    cloudUpdateStore(function(s){
+      s.rooms=rooms; s.lastChecked=Date.now();
+      /* an invite is spent once the opponent has joined */
+      rooms.forEach(function(r){
+        if(r&&r.status!=="waiting") delete s.invites[r.code];
+      });
+    });
+    return rooms;
+  });
+}
+function cloudGetRoom(code){
+  return cloudApi("/api/rooms/"+encodeURIComponent(
+    String(code).trim().toUpperCase()),"GET",undefined,true)
+    .then(function(data){ return data.room; });
+}
+function cloudForfeitRoom(code){
+  return cloudApi("/api/rooms/"+encodeURIComponent(code)+"/forfeit",
+    "POST",{},true).then(function(data){ return data.room; });
+}
+function cloudRematchRoom(code,name){
+  return cloudApi("/api/rooms/"+encodeURIComponent(code)+"/rematch",
+    "POST",{display_name:cloudCleanName(name)||undefined,
+      seed:Math.floor(Math.random()*100000),
+      game_version:GAME_VERSION},true).then(function(data){
+    if(data&&data.room&&data.invite_token)
+      cloudSetInvite(data.room.code,data.invite_token);
+    return data;
+  });
+}
+function cloudDeleteRoom(code){
+  return cloudApi("/api/rooms/"+encodeURIComponent(code),
+    "DELETE",undefined,true).then(function(data){
+    cloudClearInvite(code);
+    var pending=cloudGetPending();
+    if(pending&&pending.code===code) cloudClearPending();
+    cloudUpdateStore(function(s){
+      s.rooms=s.rooms.filter(function(r){ return r.code!==code; });
+    });
+    return data;
+  });
+}
+/* ---- state conversion: the compact PD4 duel object, as JSON ---- */
+function cloudSeedNum(seed){
+  var n=parseInt(seed,10);
+  if(isFinite(n)&&String(Math.abs(n))===String(seed).replace(/^-/,""))
+    return Math.abs(n)%4294967296;
+  var h=2166136261, s=String(seed||"porch");
+  for(var i=0;i<s.length;i++){
+    h^=s.charCodeAt(i); h=Math.imul(h,16777619);
+  }
+  return (h>>>0)%100000000;
+}
+function cloudSanitizeRecap(rec){
+  if(!rec||typeof rec!=="object"||Array.isArray(rec)) return null;
+  function num(v,hi){ return Math.floor(vsNum(v,0,hi||100000000,0)); }
+  function pairs(list){
+    if(!Array.isArray(list)) return [];
+    return list.slice(0,16).filter(function(p){
+      return Array.isArray(p)&&p.length>=2;
+    }).map(function(p){ return [num(p[0],1000),num(p[1])]; });
+  }
+  var waves=[];
+  if(Array.isArray(rec.waves))
+    waves=rec.waves.slice(0,5).filter(function(w){
+      return Array.isArray(w)&&w.length>=3;
+    }).map(function(w){ return [num(w[0]),num(w[1]),num(w[2],999)]; });
+  var ab=Array.isArray(rec.abilities)?rec.abilities:[0,0,0];
+  return {by:rec.by===1?1:0,
+    round:Math.max(1,num(rec.round,100000)||1),
+    waveFrom:num(rec.waveFrom,100000),waveTo:num(rec.waveTo,100000),
+    died:!!rec.died,
+    livesFrom:num(rec.livesFrom,999),livesTo:num(rec.livesTo,999),
+    kills:num(rec.kills),leaked:num(rec.leaked),
+    lightsLost:num(rec.lightsLost,999),
+    lemEarned:num(rec.lemEarned),lemSpent:num(rec.lemSpent),
+    /* the server caps every mischief field at 10,000 */
+    mischiefEarned:Math.min(VS_MISCHIEF_CAP,num(rec.mischiefEarned)),
+    mischiefWasted:Math.min(VS_MISCHIEF_CAP,num(rec.mischiefWasted)),
+    abilities:[num(ab[0],999),num(ab[1],999),num(ab[2],999)],
+    perk:Math.floor(vsNum(rec.perk,-1,1000,-1)),
+    sabFaced:Array.isArray(rec.sabFaced)
+      ? rec.sabFaced.slice(0,8).map(function(i){ return num(i,1000); })
+      : [],
+    sabSpawned:num(rec.sabSpawned),sabKilled:num(rec.sabKilled),
+    sabLeaked:num(rec.sabLeaked),sabLights:num(rec.sabLights,999),
+    built:pairs(rec.built),upgraded:pairs(rec.upgraded),
+    sold:pairs(rec.sold),
+    mvpType:Math.floor(vsNum(rec.mvpType,-1,1000,-1)),
+    mvpDmg:num(rec.mvpDmg),mvpKills:num(rec.mvpKills),
+    waves:waves};
+}
+function cloudStateFromMatch(match){
+  match.players.forEach(function(p){
+    p.mischief=vsClampMischief(p.mischief);
+  });
+  return {v:4,seed:match.seed,map:match.map,diff:match.diff,
+    starter:match.starter||0,turn:match.turn,round:match.round,
+    moves:match.moves||0,over:!!match.over,
+    winner:match.winner==null?null:match.winner,
+    reason:String(match.reason||"").slice(0,140),
+    players:match.players.map(vsPlayerCompact),
+    mischief:match.players.map(function(p){
+      return vsClampMischief(p.mischief); })};
+}
+function cloudMatchFromRoom(room){
+  var map=MAPS[room.map_id]?room.map_id:"front";
+  var diff=DIFFS[room.difficulty]?room.difficulty:"classic";
+  var slot=room.your_slot==="opponent"?1:0;
+  var names=[cloudCleanName(room.creator_name)||"Player 1",
+             cloudCleanName(room.opponent_name)||"Opponent"];
+  var match=null, state=room.state;
+  if(state&&typeof state==="object"&&Array.isArray(state.players)
+      &&state.players.length===2){
+    var players=[vsSanitizePlayer(state.players[0],map,diff,0),
+                 vsSanitizePlayer(state.players[1],map,diff,1)];
+    if(players[0]&&players[1]){
+      players[0].name=names[0]; players[1].name=names[1];
+      if(Array.isArray(state.mischief)){
+        players[0].mischief=vsClampMischief(state.mischief[0]);
+        players[1].mischief=vsClampMischief(state.mischief[1]);
+      }
+      match={v:2,id:"cloud-"+room.code,seed:cloudSeedNum(room.seed),
+        map:map,diff:diff,
+        starter:state.starter===1?1:0,
+        turn:room.current_turn_slot==="opponent"?1:0,
+        round:1,moves:Math.floor(vsNum(state.moves,0,100000,0)),
+        over:!!state.over,
+        winner:state.winner==="draw"?"draw"
+          :(state.winner===0||state.winner===1)?state.winner:null,
+        reason:typeof state.reason==="string"
+          ?state.reason.slice(0,140):"",
+        players:players,playing:false,lastCode:"",
+        lastRecap:cloudSanitizeRecap(room.last_recap),legacy:false};
+    }
+  }
+  if(!match){
+    match=vsNewMatch(map,diff,names,0);
+    match.id="cloud-"+room.code;
+    match.seed=cloudSeedNum(room.seed);
+    match.lastRecap=cloudSanitizeRecap(room.last_recap);
+  }
+  if(room.status==="finished"||room.status==="forfeited"){
+    match.over=true;
+    if(match.winner==null){
+      var guest=cloudGuest();
+      match.winner=(guest&&room.winner_player_id===guest.id)
+        ? slot : 1-slot;
+    }
+    if(room.status==="forfeited")
+      match.reason=match.players[1-match.winner].name
+        +" forfeited the duel.";
+    else if(!match.reason)
+      match.reason=match.winner==="draw"
+        ? "Both houses went dark in the same round."
+        : match.players[match.winner].name+" wins the duel.";
+  }else{
+    match.over=false; match.winner=null;
+    match.turn=room.current_turn_slot==="opponent"?1:0;
+  }
+  match.round=Math.floor(match.players[match.turn].wave/VS_ROUND_WAVES)+1;
+  match.cloud={code:room.code,status:room.status,slot:slot,
+    turnVersion:room.turn_version||0,turnNumber:room.turn_number||0,
+    yourTurn:!!room.your_turn,
+    opponentJoined:room.status!=="waiting"&&!!room.opponent_name,
+    updatedAt:room.updated_at||"",expiresAt:room.expires_at||""};
+  return match;
+}
+function cloudSabotagePayload(bought,oppWave){
+  return {tier:Math.min(99,vsSabotageTier(oppWave||0)),
+    choices:(bought||[]).slice(0,VS_MAX_SAB_PER_SEND).map(function(id){
+      var def=VS_SAB_BY_ID[id];
+      return {id:id,arrival_wave:def?def.off+1:1,
+        cost:def?Math.min(VS_MISCHIEF_CAP,def.cost):0};
+    })};
+}
+/* Build + persist a turn submission BEFORE sending, so a retry
+   (double-tap, flaky network, app closed mid-send) replays the
+   exact same idempotency key and body instead of double-applying. */
+function cloudQueueTurn(match,opts){
+  var recap=cloudSanitizeRecap(match.lastRecap);
+  var waveFrom=recap?recap.waveFrom+1
+    : (Math.max(1,match.round)-1)*VS_ROUND_WAVES+1;
+  var body={expected_turn_version:opts.expectedVersion,
+    idempotency_key:opts.idempotencyKey||cloudIdempotencyKey(),
+    state:cloudStateFromMatch(match),
+    recap:recap,
+    sabotage:cloudSabotagePayload(opts.bought||[],opts.oppWave||0),
+    waves_from:waveFrom,waves_to:waveFrom+VS_ROUND_WAVES-1,
+    finished:!!opts.finished};
+  if(opts.finished){
+    /* the API has no draw result; the state carries the draw and
+       the client displays it from there */
+    var winnerSlot=match.winner==="draw"
+      ? (opts.spenderSlot||0) : match.winner;
+    body.winner=winnerSlot===1?"opponent":"creator";
+  }
+  var pending={code:match.cloud.code,body:body,
+    oppName:opts.oppName||"your opponent",
+    finished:!!opts.finished,createdAt:Date.now()};
+  cloudSetPending(pending);
+  return pending;
+}
+function cloudSubmitPending(pending){
+  if(!pending||!pending.code||!pending.body)
+    return Promise.reject(cloudApiError(
+      "No pending turn to send.",400,"no_pending"));
+  return cloudApi("/api/rooms/"+encodeURIComponent(pending.code)+"/turn",
+    "POST",pending.body,true).then(function(data){
+    cloudClearPending(pending.body.idempotency_key);
+    return data.room;
+  },function(err){
+    /* stale turn: the room moved on without us — the pending copy
+       is obsolete; refresh shows the current recap instead */
+    if(err&&err.status===409)
+      cloudClearPending(pending.body.idempotency_key);
+    throw err;
+  });
+}
+function cloudInviteLink(code,token){
+  var link=CLOUD_PUBLIC_BASE+"?cloud="+encodeURIComponent(code);
+  if(token) link+="&invite="+encodeURIComponent(token);
+  return link;
+}
+function cloudParseInvite(text){
+  if(!text||typeof text!=="string") return null;
+  var code=(text.match(/[?&#]cloud=([A-Za-z0-9-]{4,12})/)||[])[1];
+  if(!code) return null;
+  var invite=(text.match(/[?&#]invite=([A-Za-z0-9_-]+)/)||[])[1]||"";
+  try{ invite=decodeURIComponent(invite); }catch(e){}
+  return {code:code.toUpperCase(),invite:invite};
+}
+function cloudOpponentName(room){
+  var name=room.your_slot==="opponent"
+    ? room.creator_name : room.opponent_name;
+  return cloudCleanName(name)||"Opponent";
+}
+function cloudRoomRound(room){
+  return Math.floor((room.turn_number||0)/2)+1;
+}
+function cloudRoomStatus(room){
+  if(room.status==="expired") return {label:"⌛ Expired",kind:"done"};
+  if(room.status==="finished") return {label:"🏁 Finished",kind:"done"};
+  if(room.status==="forfeited") return {label:"🏳 Forfeited",kind:"done"};
+  if(room.status==="waiting"){
+    return room.your_turn
+      ? {label:"▶ Your turn · invite pending",kind:"turn"}
+      : {label:"⏳ Waiting for opponent to join",kind:"wait"};
+  }
+  return room.your_turn
+    ? {label:"▶ Your turn",kind:"turn"}
+    : {label:"⏳ Waiting for "+cloudOpponentName(room),kind:"wait"};
+}
+function cloudRelTime(iso){
+  var t=Date.parse(iso||"");
+  if(!isFinite(t)) return "";
+  var mins=Math.max(0,Math.round((Date.now()-t)/60000));
+  if(mins<1) return "just now";
+  if(mins<60) return mins+"m ago";
+  var hrs=Math.round(mins/60);
+  if(hrs<24) return hrs+"h ago";
+  return Math.round(hrs/24)+"d ago";
+}
+/* === cloud pure end === */
+
+/* ---- cloud UI ---- */
+var cloudRooms=cloudLoadStore().rooms||[];
+var cloudLastChecked=cloudLoadStore().lastChecked||0;
+var cloudListError="", cloudListBusy=false, cloudBusy=false;
+var cloudCreateSel=null, cloudCurrentInvite=null, cloudPendingRoom=null;
+var cloudPollTimer=null, cloudArmUntil={}, cloudBadgeFetchAt=0;
+var cloudInviteHandled=null;
+function cloudYourTurnCount(){
+  if(!cloudGuest()) return 0;
+  return cloudRooms.filter(function(r){
+    return r&&r.your_turn
+      &&(r.status==="active"||r.status==="waiting");
+  }).length;
+}
+function cloudErrorHTML(err){
+  var msg=typeof err==="string"?err
+    :(err&&err.message)||"Something went wrong.";
+  var html='<div class="vsWarn">☁️ '+vsEsc(msg);
+  if(err&&err.kind==="network")
+    html+='<br><a class="cloudLinkBtn" href="'+CLOUD_PUBLIC_BASE
+      +'" target="_blank" rel="noopener">Open the public game link</a>';
+  return html+"</div>";
+}
+function cloudPrivacyNote(){
+  return '<p class="vsDim" style="margin-top:10px">Cloud Duels store '
+    +"your display name, a guest ID for this device, and each duel's "
+    +"state, recap, sabotage, and timestamps on Cloudflare so turns "
+    +"can wait for you. No account, email, or push notifications. "
+    +"Waiting rooms expire after 7 days, active and finished rooms "
+    +"after 30 days without a turn; Leave/delete removes your side "
+    +"sooner. Clearing this browser's storage loses the guest ID — "
+    +"old rooms may then be inaccessible. Solo and link/code duels "
+    +"stay on this device.</p>";
+}
+function cloudPendingBannerHTML(){
+  var pending=cloudGetPending();
+  if(!pending) return "";
+  return '<div class="vsWarn">📤 A finished turn for room <b>'
+    +vsEsc(pending.code)+"</b> hasn't reached the cloud yet. "
+    +"Retrying is safe — it can't be applied twice."
+    +'<button class="vsPrimary" data-vs-action="cloud-retry-pending">'
+    +"↻ Retry sending that turn</button></div>";
+}
+function cloudRoomCardHTML(room){
+  var st=cloudRoomStatus(room);
+  var round=cloudRoomRound(room);
+  var mapName=(MAPS[room.map_id]&&MAPS[room.map_id].short)||room.map_id;
+  var diffName=(DIFFS[room.difficulty]&&DIFFS[room.difficulty].label)
+    ||room.difficulty;
+  var updated=cloudRelTime(room.updated_at);
+  return '<button class="cloudRoom" data-vs-action="cloud-open" '
+    +'data-vs-id="'+vsEsc(room.code)+'" aria-label="Open cloud duel '
+    +vsEsc(room.code)+" versus "+vsEsc(cloudOpponentName(room))+'">'
+    +'<span class="cloudRoomTop"><span class="cloudPill '+st.kind+'">'
+    +vsEsc(st.label)+'</span><span class="cloudCode">'
+    +vsEsc(room.code)+"</span></span>"
+    +'<span class="cloudRoomVs">vs <b>'
+    +vsEsc(cloudOpponentName(room))+"</b>"
+    +(room.status==="waiting"&&room.your_slot==="creator"
+      &&!room.opponent_name?" (not joined yet)":"")+"</span>"
+    +'<span class="cloudRoomMeta">'+vsEsc(mapName)+" · "
+    +vsEsc(diffName)+" · Round "+round+" · waves "
+    +((round-1)*VS_ROUND_WAVES+1)+"–"+(round*VS_ROUND_WAVES)
+    +((room.turn_number||0)>0?" · 📋 recap ready":"")
+    +(updated?" · updated "+updated:"")+"</span></button>";
+}
+function cloudHubHTML(){
+  var guest=cloudGuest();
+  var name=cloudDisplayName();
+  var checked=cloudLastChecked
+    ? new Date(cloudLastChecked).toLocaleTimeString([],{
+        hour:"numeric",minute:"2-digit"})
+    : "";
+  var html="<h2>☁ Cloud Duels</h2>"
+    +'<p class="vsSub">Send <b>one invite</b>, then every turn is '
+    +"submitted right here — no challenge link back and forth. "
+    +"Check back when it's your turn; there's no push notification, "
+    +"so this list refreshes while it's open.</p>"
+    +cloudPendingBannerHTML()
+    +'<label class="vsLabel" for="cloudName">Your display name</label>'
+    +'<input id="cloudName" class="vsInput" maxlength="16" value="'
+    +vsEsc(name)+'" placeholder="Your name" autocomplete="off" />'
+    +(guest?'<p class="vsDim" style="margin-top:5px">Guest player '
+      +"saved on this device — no account needed.</p>":"")
+    +'<div class="vsBtnRow">'
+    +'<button class="vsPrimary" data-vs-action="cloud-create">'
+    +"☁ Create cloud duel</button></div>"
+    +'<label class="vsLabel" for="cloudJoinCode">Join with a room code</label>'
+    +'<div class="cloudJoinRow">'
+    +'<input id="cloudJoinCode" class="vsInput cloudCodeInput" '
+    +'maxlength="12" placeholder="ABC123" autocomplete="off" '
+    +'autocapitalize="characters" spellcheck="false" />'
+    +'<button data-vs-action="cloud-join-code">Join</button></div>'
+    +'<div class="cloudListHead"><span>My cloud duels'
+    +(cloudYourTurnCount()
+      ? " · <b>"+cloudYourTurnCount()+" your turn</b>":"")
+    +"</span>"
+    +'<button data-vs-action="cloud-refresh"'
+    +(cloudListBusy?" disabled":"")+">"
+    +(cloudListBusy?"Checking…":"↻ Refresh")+"</button></div>"
+    +(checked?'<p class="vsDim">Last checked '+checked
+      +" · auto-refreshes about every 25 seconds while this screen "
+      +"is open.</p>":"")
+    +(cloudListError?cloudErrorHTML(cloudListError):"");
+  var showRooms=guest?cloudRooms:[];
+  if(!guest&&!showRooms.length)
+    html+='<p class="vsSub">No cloud duels on this device yet. '
+      +"Create one and send the invite, or join with a code.</p>";
+  else if(guest&&!showRooms.length&&!cloudListError)
+    html+='<p class="vsSub">'
+      +(cloudListBusy?"Checking your rooms…"
+        :"No cloud duels yet — create one above.")+"</p>";
+  else
+    html+='<div class="cloudRooms">'
+      +showRooms.slice().sort(function(a,b){
+          var at=a.your_turn?0:1, bt=b.your_turn?0:1;
+          if(at!==bt) return at-bt;
+          return String(b.updated_at||"")
+            .localeCompare(String(a.updated_at||""));
+        }).map(cloudRoomCardHTML).join("")
+      +"</div>";
+  html+='<details class="vsBackup"><summary>Link / code duel '
+    +"(backup &amp; pass-and-play)</summary>"
+    +'<p class="vsLinkNote" style="text-align:left">The original '
+    +"duel travels as a challenge link or PD4 code — no server, "
+    +"works offline, and old codes still open.</p>"
+    +'<div class="vsBtnRow">'
+    +'<button data-vs-action="create">⚔ Create link duel</button>'
+    +'<button data-vs-action="join">📨 Paste a code</button>'
+    +"</div></details>"
+    +cloudPrivacyNote()
+    +'<button class="vsGhost" data-vs-action="menu">⌂ Menu</button>';
+  return html;
+}
+function cloudPreserveHubInputs(){
+  var name=$("cloudName"), code=$("cloudJoinCode");
+  return {name:name?name.value:null,code:code?code.value:null,
+    focus:document.activeElement&&document.activeElement.id};
+}
+function cloudShowHub(keepInputs){
+  var saved=keepInputs?cloudPreserveHubInputs():null;
+  vsShowSheet("cloud",cloudHubHTML());
+  if(saved){
+    if(saved.name!=null&&$("cloudName")) $("cloudName").value=saved.name;
+    if(saved.code!=null&&$("cloudJoinCode"))
+      $("cloudJoinCode").value=saved.code;
+    if(saved.focus&&$(saved.focus)){
+      try{ $(saved.focus).focus({preventScroll:true}); }catch(e){}
+    }
+  }
+}
+function cloudRefreshList(force){
+  if(!cloudGuest()||cloudListBusy) return Promise.resolve(cloudRooms);
+  if(!force&&Date.now()-cloudLastChecked<4000)
+    return Promise.resolve(cloudRooms);
+  cloudListBusy=true;
+  if(vsSheetMode==="cloud") cloudShowHub(true);
+  return cloudListRooms().then(function(rooms){
+    cloudRooms=rooms; cloudListError="";
+    cloudLastChecked=Date.now(); cloudListBusy=false;
+    if(vsSheetMode==="cloud") cloudShowHub(true);
+    cloudUpdateBadge();
+    return rooms;
+  },function(err){
+    cloudListBusy=false;
+    cloudListError=err;
+    if(err&&err.guestExpired) cloudRooms=[];
+    if(vsSheetMode==="cloud") cloudShowHub(true);
+    throw err;
+  });
+}
+function cloudUpdateBadge(){
+  var btn=document.querySelector('[data-vs-action="cloud"]');
+  if(btn){
+    var n=cloudYourTurnCount();
+    btn.textContent="☁ Cloud Duels"+(n?" · "+n+" your turn":"");
+  }
+}
+function cloudMaybeRefreshBadge(firstOnly){
+  if(!cloudGuest()) return;
+  if(firstOnly&&cloudBadgeFetchAt) return;
+  if(Date.now()-cloudBadgeFetchAt<60000) return;
+  cloudBadgeFetchAt=Date.now();
+  cloudListRooms().then(function(rooms){
+    cloudRooms=rooms; cloudLastChecked=Date.now();
+    cloudUpdateBadge();
+  },function(){});
+}
+function cloudShowCreate(error){
+  if(!cloudCreateSel)
+    cloudCreateSel={map:startSel.map,diff:startSel.diff};
+  var mapBtns=Object.keys(MAPS).map(function(id){
+    return '<button class="vsPick'
+      +(cloudCreateSel.map===id?" on":"")
+      +'" data-vs-action="cloud-create-map" data-vs-id="'+id+'">'
+      +vsEsc(MAPS[id].short)+"</button>";
+  }).join("");
+  var diffBtns=Object.keys(DIFFS).map(function(id){
+    return '<button class="vsPick'
+      +(cloudCreateSel.diff===id?" on":"")
+      +'" data-vs-action="cloud-create-diff" data-vs-id="'+id+'">'
+      +DIFFS[id].label+"</button>";
+  }).join("");
+  vsShowSheet("cloud-create",
+    "<h2>☁ Create a cloud duel</h2>"
+    +'<p class="vsSub">You get a room code and one invite link to '
+    +"send. After your opponent joins, turns happen in-game — "
+    +"you can play waves 1–5 right away, even before they join. "
+    +"The second house starts with 😈 75 mischief.</p>"
+    +(error?cloudErrorHTML(error):"")
+    +'<label class="vsLabel" for="cloudName">Your display name</label>'
+    +'<input id="cloudName" class="vsInput" maxlength="16" value="'
+    +vsEsc(cloudDisplayName())+'" placeholder="Your name" '
+    +'autocomplete="off" />'
+    +'<label class="vsLabel" for="cloudOppName">Opponent name '
+    +"(optional)</label>"
+    +'<input id="cloudOppName" class="vsInput" maxlength="16" '
+    +'placeholder="Who are you dueling?" autocomplete="off" />'
+    +'<div class="vsLabel">Map (both houses)</div>'
+    +'<div class="vsPicks">'+mapBtns+"</div>"
+    +'<div class="vsLabel">Difficulty</div>'
+    +'<div class="vsPicks">'+diffBtns+"</div>"
+    +'<button class="vsPrimary" data-vs-action="cloud-create-go"'
+    +(cloudBusy?" disabled":"")+">"
+    +(cloudBusy?"Creating room…":"☁ Create room &amp; get invite")
+    +"</button>"
+    +'<button class="vsGhost" data-vs-action="cloud">'
+    +"← Cloud Duels</button>"
+    +cloudPrivacyNote());
+}
+function cloudCreateGo(){
+  if(cloudBusy) return;
+  var name=cloudCleanName($("cloudName").value);
+  var opp=cloudCleanName($("cloudOppName").value);
+  if(!name){ cloudShowCreate("Enter your display name first."); return; }
+  cloudBusy=true; cloudShowCreate();
+  if($("cloudName")) $("cloudName").value=name;
+  if($("cloudOppName")) $("cloudOppName").value=opp;
+  cloudCreateRoom({name:name,opponentName:opp,
+    map:cloudCreateSel.map,diff:cloudCreateSel.diff})
+    .then(function(data){
+      cloudBusy=false;
+      sfx("event"); buzz(20);
+      cloudRefreshList(true).catch(function(){});
+      cloudShowInvite(data.room,data.invite_token,false);
+    },function(err){
+      cloudBusy=false;
+      sfx("error");
+      cloudShowCreate(err);
+      if($("cloudName")) $("cloudName").value=name;
+      if($("cloudOppName")) $("cloudOppName").value=opp;
+    });
+}
+function cloudInviteMessage(room,token){
+  return "☁️ Porch Defense cloud duel — join my room!\n"
+    +cloudInviteLink(room.code,token)
+    +"\nRoom code: "+room.code;
+}
+function cloudShowInvite(room,token,isRematch,notice){
+  token=token||cloudGetInvite(room.code);
+  cloudCurrentInvite={room:room,token:token};
+  var link=cloudInviteLink(room.code,token);
+  var qr=vsQrSVG(link);
+  var yourTurn=room.your_turn
+    &&(room.status==="waiting"||room.status==="active");
+  vsShowSheet("cloud-invite",
+    "<h2>"+(isRematch?"↺ Rematch room ready":"☁ Room created")+"</h2>"
+    +(notice?'<p class="vsWarn">'+vsEsc(notice)+"</p>":"")
+    +(room.status==="waiting"
+      ? '<p class="vsSub">Send this <b>one invite</b> to '
+        +vsEsc(cloudOpponentName(room)==="Opponent"
+          ? "your opponent" : cloudOpponentName(room))
+        +". Once they join, no more links — turns are submitted "
+        +"in-game and you'll both check the Cloud Duels list.</p>"
+      : '<p class="vsSub">No more links — turns are submitted '
+        +"in-game and you'll both check the Cloud Duels list.</p>")
+    +'<div class="cloudBigCode" aria-label="Room code">'
+    +vsEsc(room.code)+"</div>"
+    +(room.status==="waiting"
+      ? '<button class="vsPrimary vsShareBtn" '
+        +'data-vs-action="cloud-share-invite">📤 Send invite link</button>'
+        +'<div class="vsBtnRow">'
+        +'<button data-vs-action="cloud-copy-invite">🔗 Copy invite link</button>'
+        +'<button data-vs-action="cloud-copy-room-code">📋 Copy room code</button>'
+        +"</div>"
+        +(qr?'<div class="vsQrWrap">'+qr
+          +'<div class="vsQrCap">Same room? They point their camera '
+          +"at this and join the room.</div></div>":"")
+        +'<textarea id="vsCodeOut" class="vsCode" rows="2" readonly '
+        +'aria-label="Invite link" style="margin-top:12px">'
+        +vsEsc(link)+"</textarea>"
+      : '<p class="vsLinkNote">✅ '
+        +vsEsc(cloudOpponentName(room))
+        +" is in — the invite has done its job.</p>")
+    +(yourTurn
+      ? '<button class="vsPrimary" data-vs-action="cloud-play-room" '
+        +'data-vs-id="'+vsEsc(room.code)+'">▶ Play waves '
+        +((cloudRoomRound(room)-1)*VS_ROUND_WAVES+1)+"–"
+        +(cloudRoomRound(room)*VS_ROUND_WAVES)+" now</button>"
+        +'<p class="vsLinkNote">You can play before they join — '
+        +"your turn waits in the room for them.</p>"
+      : '<p class="vsLinkNote">Your turn is in. '
+        +"This screen refreshes while it's open.</p>")
+    +'<button class="vsGhost" data-vs-action="cloud">'
+    +"☁ My cloud duels</button>"
+    +'<button class="vsGhost" data-vs-action="menu">⌂ Menu</button>');
+}
+function cloudShareInvite(){
+  if(!cloudCurrentInvite) return;
+  var room=cloudCurrentInvite.room, token=cloudCurrentInvite.token;
+  var msg=cloudInviteMessage(room,token);
+  function copyFallback(){
+    vsCopyText(msg,"📋 Invite copied — paste it to "
+      +vsEsc(cloudOpponentName(room))+". They tap once to join.");
+  }
+  if(navigator.share){
+    try{
+      navigator.share({title:"☁️ Porch Defense cloud duel",text:msg})
+        .then(function(){ toast("📨 Invite sent — one tap joins them."); },
+          function(err){
+            if(err&&err.name==="AbortError") return;
+            copyFallback();
+          });
+    }catch(e){ copyFallback(); }
+  }else copyFallback();
+}
+function cloudShowJoinInvite(invite,error){
+  cloudPendingRoom=invite;
+  vsShowSheet("cloud-join",
+    "<h2>☁ Join cloud duel "+vsEsc(invite.code)+"</h2>"
+    +'<p class="vsSub">You were invited to a Porch Defense duel '
+    +"room. Join once with a display name — after that, turns are "
+    +"submitted in-game, no links back and forth.</p>"
+    +(error?cloudErrorHTML(error):"")
+    +'<label class="vsLabel" for="cloudName">Your display name</label>'
+    +'<input id="cloudName" class="vsInput" maxlength="16" value="'
+    +vsEsc(cloudDisplayName())+'" placeholder="Your name" '
+    +'autocomplete="off" />'
+    +'<button class="vsPrimary" data-vs-action="cloud-join-invite-go"'
+    +(cloudBusy?" disabled":"")+">"
+    +(cloudBusy?"Joining…":"▶ Join this duel")+"</button>"
+    +'<button class="vsGhost" data-vs-action="cloud-join-dismiss">'
+    +"Not now</button>"
+    +cloudPrivacyNote());
+}
+function cloudCleanInviteUrl(){
+  cloudInviteHandled=null;
+  try{
+    var loc=window.location;
+    var search=(loc.search||"")
+      .replace(/([?&])(cloud|invite)=[^&]*/g,"$1")
+      .replace(/[?&]$/,"").replace(/\?&/,"?");
+    var hash=loc.hash||"";
+    if(/(?:^|[#&])(cloud|invite)=/.test(hash)) hash="";
+    history.replaceState(null,"",loc.pathname+search+hash);
+  }catch(e){}
+}
+function cloudJoinGo(code,token,fromInvite){
+  if(cloudBusy) return;
+  var nameEl=$("cloudName");
+  var name=cloudCleanName(nameEl?nameEl.value:cloudDisplayName());
+  if(!name){
+    if(fromInvite) cloudShowJoinInvite({code:code,invite:token},
+      "Enter your display name first.");
+    else toast("Enter your display name first."); 
+    sfx("error");
+    return;
+  }
+  cloudBusy=true;
+  if(fromInvite) cloudShowJoinInvite({code:code,invite:token});
+  cloudJoinRoom({name:name,code:code,invite:token})
+    .then(function(data){
+      cloudBusy=false;
+      if(fromInvite) cloudCleanInviteUrl();
+      sfx("event"); buzz(20);
+      toast("☁ Joined room <b>"+vsEsc(data.room.code)+"</b>.");
+      cloudRefreshList(true).catch(function(){});
+      cloudRouteRoom(data.room);
+    },function(err){
+      cloudBusy=false;
+      sfx("error");
+      if(fromInvite&&err&&err.status!==409)
+        cloudShowJoinInvite({code:code,invite:token},err);
+      else if(fromInvite){
+        /* creator tapping their own invite, or room already full */
+        cloudCleanInviteUrl();
+        cloudListError=err;
+        cloudShowHub();
+        cloudRefreshList(true).catch(function(){});
+      }else{
+        cloudListError=err;
+        cloudShowHub(true);
+      }
+    });
+}
+function cloudGuardReplace(room,match){
+  if(VS&&VS.playing&&!VS.over){
+    if(VS.cloud&&VS.cloud.code===room.code){
+      if(room.status==="finished"||room.status==="forfeited")
+        return false; /* forfeited mid-turn: show the result */
+      vsShowStatus();
+      return true;
+    }
+    cloudPendingRoom={room:room};
+    S.paused=true;
+    vsShowSheet("cloud-confirm",
+      "<h2>☁ Open room "+vsEsc(room.code)+"?</h2>"
+      +'<div class="vsSummary">'+vsMatchLine(match)+"</div>"
+      +'<p class="vsWarn">⚠️ A duel turn is <b>in progress</b> on '
+      +"this phone — opening this room replaces it and unsent "
+      +"progress is lost.</p>"
+      +'<button class="vsPrimary" data-vs-action="cloud-open-anyway">'
+      +"▶ Open this room anyway</button>"
+      +'<button class="vsGhost" data-vs-action="cloud">'
+      +"← Keep my turn — Cloud Duels</button>");
+    return true;
+  }
+  return false;
+}
+function cloudRouteRoom(room,notice){
+  var match=cloudMatchFromRoom(room);
+  if(room.status==="expired"){
+    cloudShowWaiting(room,notice||"This room expired. "
+      +"Delete it from your list, or create a fresh duel.");
+    return;
+  }
+  if(room.status==="finished"||room.status==="forfeited"){
+    if(cloudGuardReplace(room,match)) return;
+    VS=match; vsPending=null;
+    renderStartMenu(); vsRenderBar();
+    vsShowOver();
+    return;
+  }
+  if(room.your_turn){
+    if(cloudGuardReplace(room,match)) return;
+    VS=match; vsPending=null;
+    renderStartMenu(); vsRenderBar();
+    vsShowIntro();
+    return;
+  }
+  if(VS&&VS.cloud&&VS.cloud.code===room.code&&!VS.playing)
+    VS=match;
+  cloudShowWaiting(room,notice);
+}
+function cloudOpenRoom(code){
+  var pending=cloudGetPending();
+  if(pending&&pending.code===code){
+    cloudShowPending(pending);
+    return;
+  }
+  cloudCurrentInvite={room:{code:code,status:"checking",
+    turn_version:-1,your_turn:false},token:""};
+  vsShowSheet("cloud-wait",
+    "<h2>☁ Room "+vsEsc(code)+"</h2>"
+    +'<p class="vsSub">Checking the room…</p>');
+  cloudGetRoom(code).then(function(room){
+    cloudRouteRoom(room);
+  },function(err){
+    cloudListError=err;
+    cloudShowHub();
+  });
+}
+function cloudRoomActionsHTML(room){
+  var html="";
+  if(room.status==="waiting"&&room.your_slot==="creator")
+    html+='<button class="vsGhost" data-vs-action="cloud-reshare" '
+      +'data-vs-id="'+vsEsc(room.code)+'">📤 Resend invite</button>';
+  if(room.status==="active"||room.status==="waiting")
+    html+='<button class="vsDanger" data-vs-action="cloud-forfeit" '
+      +'data-vs-id="'+vsEsc(room.code)+'">🏳 Forfeit the duel</button>';
+  var deleteLabel=room.status==="waiting"&&room.your_slot==="creator"
+    ? "Delete this room"
+    : room.status==="active"
+      ? "Leave duel (counts as forfeit)"
+      : "Remove from my list";
+  html+='<button class="vsDanger" data-vs-action="cloud-delete" '
+    +'data-vs-id="'+vsEsc(room.code)+'">'+deleteLabel+"</button>";
+  return html;
+}
+function cloudShowWaiting(room,notice,title){
+  var match=cloudMatchFromRoom(room);
+  var st=cloudRoomStatus(room);
+  var opp=cloudOpponentName(room);
+  var heading=title||(room.status==="waiting"
+    ? "⏳ Waiting for "+opp+" to join"
+    : "⏳ Waiting for "+opp);
+  if(room.status==="expired") heading="⌛ Room expired";
+  vsShowSheet("cloud-wait",
+    "<h2>"+vsEsc(heading)+"</h2>"
+    +(notice?'<p class="vsWarn">'+vsEsc(notice)+"</p>":"")
+    +'<p class="vsSub"><span class="cloudPill '+st.kind+'">'
+    +vsEsc(st.label)+"</span> Room <b>"+vsEsc(room.code)+"</b> · "
+    +vsEsc(MAPS[match.map].name)+" ("+DIFFS[match.diff].label
+    +") · "+vsRoundText(match.round)
+    +". This screen refreshes about every 25 seconds while open; "
+    +"no need to send anything.</p>"
+    +vsSummaryHTML(match)
+    +(match.lastRecap&&match.lastRecap.by!==match.cloud.slot
+      ? vsRecapHTML(match.lastRecap,"📋 "
+          +match.players[match.lastRecap.by].name+"'s last turn",true,match)
+      : match.lastRecap
+        ? vsRecapHTML(match.lastRecap,"📋 Your last turn",true,match)
+        : "")
+    +(room.your_turn&&(room.status==="active"||room.status==="waiting")
+      ? '<button class="vsPrimary" data-vs-action="cloud-play-room" '
+        +'data-vs-id="'+vsEsc(room.code)+'">▶ Play your turn</button>'
+      : "")
+    +'<button class="vsGhost" data-vs-action="cloud-refresh-room" '
+    +'data-vs-id="'+vsEsc(room.code)+'">↻ Refresh room</button>'
+    +cloudRoomActionsHTML(room)
+    +'<button class="vsGhost" data-vs-action="cloud">'
+    +"☁ My cloud duels</button>"
+    +'<button class="vsGhost" data-vs-action="menu">⌂ Menu</button>');
+  cloudCurrentInvite={room:room,token:cloudGetInvite(room.code)};
+}
+function cloudShowSent(room){
+  var opp=cloudOpponentName(room);
+  cloudShowWaiting(room,null,
+    room.status==="waiting"
+      ? "✅ Sent — waiting for "+opp+" to join"
+      : "✅ Sent — waiting for "+opp);
+  toast("✅ Turn sent — waiting for <b>"+vsEsc(opp)+"</b>.");
+}
+function cloudPendingMatch(pending){
+  var body=pending&&pending.body, state=body&&body.state;
+  if(!state||!Array.isArray(state.players)) return null;
+  var spender=state.turn===1?0:1;
+  return cloudMatchFromRoom({code:pending.code,status:"waiting",
+    map_id:state.map,difficulty:state.diff,seed:state.seed,
+    creator_name:state.players[0]&&state.players[0][0],
+    opponent_name:state.players[1]&&state.players[1][0],
+    your_slot:spender===1?"opponent":"creator",
+    your_turn:false,
+    current_turn_slot:state.turn===1?"opponent":"creator",
+    turn_number:0,turn_version:body.expected_turn_version||0,
+    winner_player_id:null,state:state,last_recap:body.recap,
+    pending_sabotage:body.sabotage,updated_at:"",expires_at:""});
+}
+function cloudShowPending(pending,err,match){
+  if(!match||!match.cloud||match.cloud.code!==pending.code)
+    match=cloudPendingMatch(pending);
+  vsShowSheet("cloud-pending",
+    "<h2>📤 Turn not sent yet</h2>"
+    +(err?cloudErrorHTML(err):"")
+    +'<p class="vsSub">Your finished turn for room <b>'
+    +vsEsc(pending.code)+"</b> is saved on this device. Retrying "
+    +"sends the exact same turn — it can't be applied twice, even "
+    +"if the first attempt secretly arrived.</p>"
+    +'<button class="vsPrimary" data-vs-action="cloud-retry-pending">'
+    +"↻ Retry sending</button>"
+    +(match
+      ? '<details class="vsBackup"><summary>Backup PD4 code '
+        +"for this turn</summary>"
+        +'<p class="vsLinkNote" style="text-align:left">Only if '
+        +"the cloud stays unreachable: send this code the old way "
+        +"and your opponent can open it under Join / paste code.</p>"
+        +'<textarea id="vsCodeOut" class="vsCode" rows="3" readonly>'
+        +vsEsc(vsEncode(match))+"</textarea>"
+        +'<button class="vsBackupBtn" data-vs-action="copy-code">'
+        +"📋 Copy code</button></details>"
+      : "")
+    +'<button class="vsGhost" data-vs-action="cloud">'
+    +"☁ My cloud duels</button>"
+    +'<button class="vsGhost" data-vs-action="menu">⌂ Menu</button>');
+}
+function cloudSendPending(pending,match){
+  if(cloudBusy) return;
+  cloudBusy=true;
+  vsShowSheet("cloud-pending",
+    "<h2>📤 Sending your turn…</h2>"
+    +'<p class="vsSub">Room <b>'+vsEsc(pending.code)
+    +"</b> — one moment.</p>");
+  cloudSubmitPending(pending).then(function(room){
+    cloudBusy=false;
+    sfx("event"); buzz(20);
+    cloudRefreshList(true).catch(function(){});
+    if(room.status==="finished"||room.status==="forfeited"){
+      VS=cloudMatchFromRoom(room); vsPending=null;
+      renderStartMenu(); vsRenderBar();
+      vsShowOver();
+    }else{
+      if(VS&&VS.cloud&&VS.cloud.code===room.code)
+        VS=cloudMatchFromRoom(room);
+      renderStartMenu(); vsRenderBar();
+      cloudShowSent(room);
+    }
+  },function(err){
+    cloudBusy=false;
+    sfx("error");
+    if(err&&err.status===409){
+      /* stale: refresh and show the current room/recap */
+      cloudGetRoom(pending.code).then(function(room){
+        cloudRouteRoom(room,"That turn was already overtaken — "
+          +"here's the room as it stands now. Nothing was overwritten.");
+      },function(){
+        cloudListError=err;
+        cloudShowHub();
+      });
+      return;
+    }
+    cloudShowPending(pending,err,match);
+  });
+}
+function cloudArm(action,code,msg){
+  var key=action+":"+code;
+  if(Date.now()<(cloudArmUntil[key]||0)){
+    cloudArmUntil[key]=0;
+    return true;
+  }
+  cloudArmUntil[key]=Date.now()+4500;
+  toast(msg);
+  sfx("error");
+  return false;
+}
+function cloudForfeit(code){
+  if(!cloudArm("forfeit",code,
+      "🏳 Tap Forfeit again to concede room "+code+".")) return;
+  cloudForfeitRoom(code).then(function(room){
+    sfx("defeat");
+    cloudRefreshList(true).catch(function(){});
+    if(room&&(room.status==="forfeited"||room.status==="finished"))
+      cloudRouteRoom(room);
+    else cloudShowHub();
+  },function(err){
+    cloudListError=err;
+    cloudShowHub();
+  });
+}
+function cloudDelete(code){
+  if(!cloudArm("delete",code,
+      "⚠️ Tap again to leave/delete room "+code+".")) return;
+  cloudDeleteRoom(code).then(function(){
+    if(VS&&VS.cloud&&VS.cloud.code===code){
+      VS=null; vsPending=null; vsRenderBar();
+    }
+    toast("☁ Room "+vsEsc(code)+" removed.");
+    cloudShowHub();
+    cloudRefreshList(true).catch(function(){});
+    renderStartMenu();
+  },function(err){
+    cloudListError=err;
+    cloudShowHub();
+  });
+}
+function cloudRematch(code){
+  if(cloudBusy) return;
+  cloudBusy=true;
+  cloudRematchRoom(code,cloudDisplayName()).then(function(data){
+    cloudBusy=false;
+    sfx("waveStart");
+    cloudRefreshList(true).catch(function(){});
+    cloudShowInvite(data.room,data.invite_token,true);
+  },function(err){
+    cloudBusy=false;
+    cloudListError=err;
+    cloudShowHub();
+  });
+}
+function cloudPollTick(){
+  if(document.hidden) return;
+  if(vsSheetMode==="cloud"){
+    cloudRefreshList(true).catch(function(){});
+  }else if(vsSheetMode==="cloud-wait"&&cloudCurrentInvite){
+    var code=cloudCurrentInvite.room.code;
+    var before=cloudCurrentInvite.room;
+    cloudGetRoom(code).then(function(room){
+      if(vsSheetMode!=="cloud-wait") return;
+      if(room.turn_version!==before.turn_version
+          ||room.status!==before.status||room.your_turn!==before.your_turn)
+        cloudRouteRoom(room,room.your_turn
+          ? "It's your turn now." : null);
+      else cloudCurrentInvite.room=room;
+    },function(){});
+  }else if(vsSheetMode==="cloud-invite"&&cloudCurrentInvite){
+    var icode=cloudCurrentInvite.room.code;
+    var ibefore=cloudCurrentInvite.room;
+    cloudGetRoom(icode).then(function(room){
+      if(vsSheetMode!=="cloud-invite") return;
+      if(room.status!==ibefore.status){
+        if(room.status==="active")
+          cloudShowInvite(room,cloudCurrentInvite.token,false,
+            cloudOpponentName(room)+" joined the room!");
+        else cloudRouteRoom(room);
+      }else cloudCurrentInvite.room=room;
+    },function(){});
+  }
+}
+function cloudSheetChanged(mode){
+  if(cloudPollTimer){ clearInterval(cloudPollTimer); cloudPollTimer=null; }
+  if(mode==="cloud"||mode==="cloud-wait"||mode==="cloud-invite")
+    cloudPollTimer=setInterval(cloudPollTick,25000);
+}
+window.addEventListener("focus",function(){
+  if(vsSheetMode==="cloud"||vsSheetMode==="cloud-wait"
+      ||vsSheetMode==="cloud-invite") cloudPollTick();
+  else cloudMaybeRefreshBadge();
+});
+document.addEventListener("visibilitychange",function(){
+  if(document.hidden) return;
+  if(vsSheetMode==="cloud"||vsSheetMode==="cloud-wait"
+      ||vsSheetMode==="cloud-invite") cloudPollTick();
+});
+function cloudTryOpenInvite(){
+  var invite=null;
+  try{
+    invite=cloudParseInvite(window.location.search||"")
+      ||cloudParseInvite(window.location.hash||"");
+  }catch(e){}
+  if(!invite){ cloudInviteHandled=null; return false; }
+  var key=invite.code+":"+(invite.invite||"");
+  if(key===cloudInviteHandled) return false;
+  cloudInviteHandled=key;
+  cloudShowJoinInvite(invite);
+  return true;
+}
+function cloudHandleAction(action,id){
+  if(action==="cloud"){
+    sfx("click");
+    cloudShowHub();
+    cloudRefreshList(true).catch(function(){});
+  }
+  else if(action==="cloud-create"){
+    sfx("click");
+    var nameEl=$("cloudName");
+    if(nameEl&&nameEl.value.trim()) cloudRememberName(nameEl.value);
+    cloudShowCreate();
+  }
+  else if(action==="cloud-create-map"||action==="cloud-create-diff"){
+    sfx("click");
+    var n=$("cloudName")?$("cloudName").value:"",
+        o=$("cloudOppName")?$("cloudOppName").value:"";
+    if(action==="cloud-create-map") cloudCreateSel.map=id;
+    else cloudCreateSel.diff=id;
+    cloudShowCreate();
+    if($("cloudName")) $("cloudName").value=n;
+    if($("cloudOppName")) $("cloudOppName").value=o;
+  }
+  else if(action==="cloud-create-go") cloudCreateGo();
+  else if(action==="cloud-join-code"){
+    var codeEl=$("cloudJoinCode");
+    var code=codeEl?codeEl.value.trim().toUpperCase():"";
+    if(!/^[A-Z0-9-]{4,12}$/.test(code)){
+      toast("Enter the room code — it looks like ABC123.");
+      sfx("error");
+      return true;
+    }
+    cloudJoinGo(code,"",false);
+  }
+  else if(action==="cloud-join-invite-go"){
+    if(cloudPendingRoom)
+      cloudJoinGo(cloudPendingRoom.code,cloudPendingRoom.invite,true);
+  }
+  else if(action==="cloud-join-dismiss"){
+    cloudCleanInviteUrl();
+    sfx("click");
+    vsHideSheet();
+    showStartMenu();
+  }
+  else if(action==="cloud-refresh"){
+    sfx("click");
+    cloudRefreshList(true).catch(function(){});
+  }
+  else if(action==="cloud-open"){ sfx("click"); cloudOpenRoom(id); }
+  else if(action==="cloud-play-room"){ sfx("click"); cloudOpenRoom(id); }
+  else if(action==="cloud-refresh-room"){
+    sfx("click");
+    cloudGetRoom(id).then(function(room){ cloudRouteRoom(room); },
+      function(err){ cloudListError=err; cloudShowHub(); });
+  }
+  else if(action==="cloud-reshare"){
+    sfx("click");
+    cloudGetRoom(id).then(function(room){
+      cloudShowInvite(room,cloudGetInvite(id),false);
+    },function(err){ cloudListError=err; cloudShowHub(); });
+  }
+  else if(action==="cloud-share-invite") cloudShareInvite();
+  else if(action==="cloud-copy-invite"){
+    if(cloudCurrentInvite)
+      vsCopyText(cloudInviteLink(cloudCurrentInvite.room.code,
+        cloudCurrentInvite.token),
+        "🔗 Invite link copied — send it once; they tap to join.");
+  }
+  else if(action==="cloud-copy-room-code"){
+    if(cloudCurrentInvite)
+      vsCopyText(cloudCurrentInvite.room.code,
+        "📋 Room code copied — they join under Cloud Duels.");
+  }
+  else if(action==="cloud-retry-pending"){
+    var pending=cloudGetPending();
+    if(pending) cloudSendPending(pending,
+      VS&&VS.cloud&&VS.cloud.code===pending.code?VS:null);
+    else cloudShowHub();
+  }
+  else if(action==="cloud-open-anyway"){
+    if(cloudPendingRoom&&cloudPendingRoom.room){
+      var room=cloudPendingRoom.room;
+      cloudPendingRoom=null;
+      VS=null; vsPending=null;
+      cloudRouteRoom(room);
+    }
+  }
+  else if(action==="cloud-forfeit") cloudForfeit(id);
+  else if(action==="cloud-delete") cloudDelete(id);
+  else if(action==="cloud-rematch") cloudRematch(id);
+  else return false;
+  return true;
+}
+
 /* ---- opening a challenge link (v1.15.3, hardened v1.15.5; live via GitHub Pages, v1.15.7) ----
    A link (?vs=PD3.… — or an old #vs=PD3.… one) opens the duel
    straight at the next player's turn: fresh visit, private tab
@@ -21323,25 +22817,30 @@ function vsTryOpenUrlDuel(){
   return true;
 }
 function vsInit(){
-  /* runs at boot, before the splash lifts — a challenge link lands
-     on the turn-intro sheet, never on the start menu */
-  vsTryOpenUrlDuel();
+  /* runs at boot, before the splash lifts — a cloud invite or a
+     challenge link lands on its sheet, never on the start menu */
+  if(!cloudTryOpenInvite()) vsTryOpenUrlDuel();
   vsRenderCard(); vsRenderBar();
   /* the share host / its frame may deliver the query or hash a beat
      after first paint; keep checking briefly (guarded, so a code
      already acted on never reopens) */
   [250,750,1500,3000,5000].forEach(function(ms){
-    setTimeout(vsTryOpenUrlDuel,ms);
+    setTimeout(function(){
+      if(!cloudTryOpenInvite()) vsTryOpenUrlDuel();
+    },ms);
   });
 }
 /* tapping a challenge link while the game is already open, coming
    back to the tab, or restoring from the back/forward cache — all
    re-check the address and open the duel the same way */
-window.addEventListener("hashchange",vsTryOpenUrlDuel);
-window.addEventListener("popstate",vsTryOpenUrlDuel);
-window.addEventListener("pageshow",vsTryOpenUrlDuel);
+function vsTryOpenUrlAny(){
+  if(!cloudTryOpenInvite()) vsTryOpenUrlDuel();
+}
+window.addEventListener("hashchange",vsTryOpenUrlAny);
+window.addEventListener("popstate",vsTryOpenUrlAny);
+window.addEventListener("pageshow",vsTryOpenUrlAny);
 document.addEventListener("visibilitychange",function(){
-  if(!document.hidden) vsTryOpenUrlDuel();
+  if(!document.hidden) vsTryOpenUrlAny();
 });
 
 /* ---------------- start menu ---------------- */
@@ -21721,7 +23220,20 @@ importCode:function(code){ var r=vsDecode(code);
     renderStartMenu(); vsShowIntro(); } return r; },
 startTurn:vsStartTurn,endTurn:vsEndTurn,snapshot:vsSnapshot,
 loadBoard:vsLoadBoard,showIntro:vsShowIntro,leave:vsLeave,
-targetWave:vsTargetWave,score:vsScore}};
+targetWave:vsTargetWave,score:vsScore,
+cloud:{apiBase:CLOUD_API_BASE,hasGuest:function(){return !!cloudGuest();},
+displayName:cloudDisplayName,rooms:function(){return cloudRooms;},
+yourTurnCount:cloudYourTurnCount,pending:cloudGetPending,
+stateFromMatch:cloudStateFromMatch,matchFromRoom:cloudMatchFromRoom,
+sanitizeRecap:cloudSanitizeRecap,sabotagePayload:cloudSabotagePayload,
+queueTurn:cloudQueueTurn,submitPending:cloudSubmitPending,
+inviteLink:cloudInviteLink,parseInvite:cloudParseInvite,
+roomStatus:cloudRoomStatus,ensureGuest:cloudEnsureGuest,
+createRoom:cloudCreateRoom,joinRoom:cloudJoinRoom,
+listRooms:cloudListRooms,getRoom:cloudGetRoom,
+forfeitRoom:cloudForfeitRoom,rematchRoom:cloudRematchRoom,
+deleteRoom:cloudDeleteRoom,showHub:cloudShowHub,
+openRoom:cloudOpenRoom,tryOpenInvite:cloudTryOpenInvite}}};
 }
 </script>
 </body>
