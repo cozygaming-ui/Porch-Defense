@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
-<meta name="description" content="Porch Defense — a cozy 3D tower defense game. Hold the string lights through 50 waves of garden critters across seven maps, with 44 towers — including nine Rares: Biscuit the rare dog, the Gnome Exterminator, the roaming Porch Roomba, a Lemon Tree that turns golden, the mystery Package Cannon, a chain-lightning Tesla Coil, the Grand Fountain, a flaming-coal BBQ Grill, and the roaming Giant Rooster — plus a Chicken Coop whose hens come out to peck, a Fly Swatter, Citronella Candle, Leaf Blower, Tennis Ball Machine, and four new Support towers — Dog House, Extension Cord, Tool Bench, and Salt Barrel — plus neighbor synergies, perk drafts, challenge mutators, a daily challenge, and turn-based VS Duel cloud rooms (one invite, then turns in-game) with a challenge-link backup." />
+<meta name="description" content="Porch Defense — a cozy 3D tower defense game. Hold the string lights through 50 waves of garden critters across seven maps, with 44 towers to unlock as you level up — including nine Rares earned by feats: Biscuit the rare dog, the Gnome Exterminator, the roaming Porch Roomba, a Lemon Tree that turns golden, the mystery Package Cannon, a chain-lightning Tesla Coil, the Grand Fountain, a flaming-coal BBQ Grill, and the roaming Giant Rooster — plus a Chicken Coop whose hens come out to peck, a Fly Swatter, Citronella Candle, Leaf Blower, Tennis Ball Machine, and four new Support towers — Dog House, Extension Cord, Tool Bench, and Salt Barrel — plus neighbor synergies, perk drafts, challenge mutators, a daily challenge, and turn-based VS Duel cloud rooms (one invite, then turns in-game) with a challenge-link backup." />
 <meta name="theme-color" content="#241738" />
 <link rel="canonical" href="https://cozygaming-ui.github.io/Porch-Defense/" />
 <!-- Link preview card (v1.15.8, image path v1.15.9): messaging apps read
@@ -238,6 +238,60 @@
   .tower.onBoard .cost::before{background:radial-gradient(circle at 35% 35%,#eafff2,#8fe3c0 60%,#4aa87e);}
   .tower.onBoard svg,.tower.onBoard .name{opacity:.72;}
   .tower.cant svg,.tower.cant .name{opacity:.45;}
+  /* v1.22.0 progression: locked towers stay visible as goals */
+  .tower.locked{border-color:rgba(201,182,221,.35);
+    background:linear-gradient(180deg,rgba(40,30,62,.96),rgba(30,21,50,.96));
+    box-shadow:0 4px 12px rgba(0,0,0,.3);}
+  .tower.locked svg{filter:grayscale(.9);opacity:.45;}
+  .tower.locked .name{opacity:.62;}
+  .tower.locked .role{color:#c9b6dd;}
+  .tower.locked .cost{color:#c9b6dd;font-size:11px;}
+  .tower.locked .cost::before{display:none;}
+  .tower.locked .superTag{display:none;}
+  .tower .lockTag{position:absolute;top:4px;right:4px;z-index:1;display:none;
+    background:rgba(20,12,38,.85);color:#e8dcff;border:1px solid rgba(201,182,221,.6);
+    border-radius:999px;padding:1px 6px;font-size:8.5px;font-weight:900;
+    letter-spacing:.08em;line-height:1.25;}
+  .tower.locked .lockTag{display:block;}
+  /* v1.22.0 level card (start menu) + unlock list (menu sheet) */
+  #levelCard{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    margin:8px 0 2px;padding:10px 12px;border-radius:16px;min-height:56px;
+    background:linear-gradient(180deg,rgba(90,61,18,.55),rgba(58,40,14,.55));
+    border:1.5px solid rgba(255,201,94,.55);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 18px rgba(0,0,0,.35);}
+  #levelCard .lvlBadge{flex:0 0 auto;font-weight:900;color:#3a2408;font-size:14px;
+    background:linear-gradient(180deg,#ffd97a,#f5a03a);border:1px solid #ffe3a0;
+    border-radius:999px;padding:5px 10px;box-shadow:0 3px 10px rgba(242,140,40,.35);}
+  #levelCard .lvlMain{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;}
+  #levelCard .lvlTop{font-weight:900;color:var(--ink);font-size:14.5px;line-height:1.2;}
+  #levelCard .xpBar{display:block;height:8px;border-radius:99px;overflow:hidden;
+    background:rgba(20,12,38,.7);border:1px solid rgba(255,201,94,.35);}
+  #levelCard #xpFill{display:block;height:100%;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,#f5a03a,#ffd97a);transition:width .5s ease;}
+  #levelCard .lvlSub{color:var(--dim);font-size:12px;font-weight:700;line-height:1.3;}
+  #levelCard .lvlSub b{color:var(--gold);}
+  #levelCard .lvlGo{flex:0 0 auto;color:var(--gold);font-weight:900;font-size:13px;}
+  .unlockHead{font-size:13px;color:var(--dim);line-height:1.5;margin:2px 0 8px;}
+  .unlockHead b{color:var(--gold);}
+  .unlockList{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:7px;margin:6px 0 10px;}
+  .unlockRow{display:flex;gap:9px;align-items:flex-start;background:rgba(44,30,69,.55);
+    border:1px solid rgba(255,201,94,.16);border-radius:12px;padding:8px 10px;
+    font-size:12.5px;line-height:1.4;color:var(--dim);}
+  .unlockRow svg{width:32px;height:32px;flex:0 0 auto;}
+  .unlockRow .uMain{flex:1;min-width:0;}
+  .unlockRow .uName{display:block;font-weight:800;color:var(--ink);font-size:13.5px;}
+  .unlockRow .uReq{display:block;}
+  .unlockRow .uReq b{color:var(--gold);}
+  .unlockRow .uBar{display:block;height:6px;border-radius:99px;overflow:hidden;margin-top:5px;
+    background:rgba(20,12,38,.7);border:1px solid rgba(255,201,94,.3);}
+  .unlockRow .uBar i{display:block;height:100%;background:linear-gradient(90deg,#f5a03a,#ffd97a);}
+  .unlockRow.got{border-color:rgba(255,201,94,.65);background:rgba(90,61,18,.45);color:#f2d492;}
+  .unlockRow.got .uName{color:var(--gold);}
+  .unlockRow.lockedRow svg{filter:grayscale(.9);opacity:.5;}
+  .unlockRow .uState{flex:0 0 auto;font-weight:900;font-size:13px;}
+  .unlockRow.got .uState{color:#8fe3c0;}
+  .unlockSub{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);
+    font-weight:800;margin:12px 0 2px;}
   .tower.super{border-color:rgba(255,201,94,.85);
     background:linear-gradient(180deg,rgba(96,44,62,.97),rgba(58,32,74,.97));
     box-shadow:0 0 0 1px rgba(255,201,94,.45),0 6px 18px rgba(0,0,0,.45);}
@@ -1105,13 +1159,14 @@
       padding:12px 16px calc(var(--safe-b) + 12px);
       display:grid;grid-template-columns:1.12fr 1fr;column-gap:16px;align-content:start;
       grid-template-areas:
-        "title title" "whats whats"
+        "title title" "whats whats" "level level"
         "mapLabel diffLabel" "maps diff" "maps start" "maps continue"
         "maps mutLabel" "maps muts" "maps mutTotal"
         "daily vs" "resume resume" "btns btns" "toggles toggles" "credits credits";}
     .startPanel h1{grid-area:title;font-size:27px;margin:0;}
     .startPanel .whatsNew{grid-area:whats;font-size:11.5px;line-height:1.3;margin:1px 0;}
     .startPanel .tagline{display:none;}
+    #levelCard{grid-area:level;margin:4px 0 0;padding:7px 10px;min-height:48px;}
     .startPanel .menuLabel{margin:5px 0 3px;font-size:10px;letter-spacing:.08em;}
     .startPanel .mapLabel{grid-area:mapLabel;}
     .startPanel .diffLabel{grid-area:diffLabel;}
@@ -1333,6 +1388,11 @@
         <summary>Achievements <span id="achCount" style="color:var(--gold)"></span></summary>
         <div class="achList" id="achList"></div>
       </details>
+      <details id="unlockDetails">
+        <summary>Tower unlocks &amp; level <span id="unlockCount" style="color:var(--gold)"></span></summary>
+        <p class="sub" style="margin:2px 0 6px;">Solo play: normal towers unlock as you <b>level up</b>; the nine <b>Rares</b> unlock by <b>feats</b>. VS Duel, Cloud Duels, and the Daily Challenge always have all 44 towers, so duels stay fair.</p>
+        <div id="unlockPanel"></div>
+      </details>
       <details id="bestiaryDetails">
         <summary>Bestiary — critter guide <span id="beastCount" style="color:var(--gold)"></span></summary>
         <p class="sub" style="margin:2px 0 6px;">Entries unlock as you encounter each critter. Silhouettes are still out there in the garden…</p>
@@ -1361,6 +1421,7 @@
         <summary>How to play</summary>
         <ul>
           <li>Critters follow the rug from the garden gate (left) to the snack table (right). Each one that gets through <b>pops a string light</b>. Lose every light and the porch goes dark.</li>
+          <li><b>⭐ XP, levels &amp; tower unlocks (v1.22.0, solo play).</b> Solo runs earn <b>XP</b>: every wave cleared, 1 XP per 10 critters shooed, a bonus for winning a campaign, and extra for your <b>first clear</b> of each map + difficulty (Spicy pays more XP, Cozy a little less). You start with <b>8 towers</b> (Lemonade Stand, Flypaper, Lantern, Wind Chime, Sprinkler, Bug Zapper, Cat, Tiki Torch) and the other <b>27 normal towers unlock as you level up</b> — all of them by <b>level 16</b>, with the Salt Gatling and Salt Sniper as the final pair. The nine <b>Rare towers unlock by feats</b>, not levels: <b>Biscuit</b> — reach wave 35 on Front Porch · <b>Lemon Tree</b> — win a campaign on Classic or Spicy · <b>BBQ Grill</b> — wave 40 on Back Deck · <b>Grand Fountain</b> — wave 40 on Fountain Garden XL · <b>Porch Roomba</b> — wave 45 in the Basement · <b>Tesla Coil</b> — wave 45 on the Roof · <b>Giant Rooster</b> — wave 50 in the Front Yard · <b>Package Cannon</b> — shoo 10,000 critters all-time · <b>Gnome Exterminator</b> — win on Spicy or reach Endless wave 60. Locked towers stay visible in the shop, greyed with their requirement (tap ⓘ to read about them and see your progress); your level and XP bar live on the start screen, and the full unlock list with progress is in the menu under <b>Tower unlocks &amp; level</b>. Records from before v1.22.0 count retroactively, so veteran porches keep their towers. <b>VS Duel, Cloud Duels, pass-and-play, and the Daily Challenge always have all 44 towers</b> — progression is a solo thing, so duels stay fair.</li>
           <li><b>Drag a tower card</b> from the shop rail onto the porch — a ghost with its range ring follows your finger, green square to place, red to cancel — or tap a tower, then tap a square. Tapping a card only selects it — a slim strip shows its name and cost, and the full description lives behind the <b>ⓘ</b> button on each card (and on a placed tower's strip), so the map stays visible while you place and aim.</li>
           <li>Tap a tower in the shop rail, then tap a porch square to place it (flypaper goes on the rug). Tap a placed tower for a slim strip with upgrade, targeting, and sell buttons — tap its <b>ⓘ</b> for the full description and stats. You can build mid-wave. Each repeat of the same tower costs more — 15% for most towers, 30% for the Salt Gatling and Salt Sniper — and the shop card always shows the next-copy price, so variety pays. The nine <b>Rare</b> towers (Biscuit, Gnome Exterminator, Porch Roomba, Lemon Tree, Package Cannon, Tesla Coil, Grand Fountain, BBQ Grill, Giant Rooster) are the exception: <b>only one of each on the porch at a time</b>, no repeats at any price — sell the one you have to free its slot. Esc, right-click, or ✕ cancels placement; tap empty ground to deselect.</li>
           <li><b>Lemonade Stand</b> earns lemonade after every wave (<b>+18</b>, upgraded to <b>+30</b> then <b>+48</b>). Unspent lemonade also earns a little interest — banking for the cat is a real choice.</li>
@@ -1381,6 +1442,7 @@
           <li>More towers: <b>Rat Trap</b> (v1.10.0) is the boss-stopper — cheese-baited, it <b>SNAPS</b> on the biggest critter in reach for <b>+50% damage against bosses</b> and <b>holds it in place</b> (bosses 3 seconds) while everything else pours it on, then re-arms; bosses shrug off repeat holds, and fliers sail right over it. <b>Bubble Machine</b> traps light critters in bubbles, <b>Patio Heater</b> (v1.9.0) auto-aims a cone of propane heat: light critters get <b>blown backward</b> by the hot blast, everything in the cone <b>catches burning</b> (and keeps burning a bit after it escapes), and moths and other low fliers roast fastest — heavy critters and bosses resist the push but still burn, <b>String Light Turret</b> rapid-fires light and sees pale moths, <b>Mothball Launcher</b> lobs mothballs whose fumes strip armor, <b>Tiki Torch</b> burns and spreads fire, <b>Speaker</b> stuns with bass, <b>Hose Cannon</b> soaks critters for +50% electric damage, <b>Scarecrow</b> frightens critters backward, <b>Vacuum</b> sucks light critters back, and <b>Moon Lamp</b> buffs nearby towers and reveals pale moths.</li>
           <li>Newer arrivals: zigzagging <b>silverfish</b>, <b>cockroaches</b> that revive once unless finished with salt (including Salt Sniper slugs or while 🧂 Salted), fire, or fireworks, hopping <b>fleas</b> ground towers can't target mid-hop, <b>ticks</b> that latch onto a tower and disable it until killed, drilling armored <b>carpenter bees</b> (anti-air!), burst-charging <b>hornets</b>, a <b>black widow</b> whose web slows nearby towers' fire rate, a knockback-immune <b>tarantula</b> tank, a lemonade-stealing <b>crow</b> (shoot it down on the way out to recover the loot), burrowing <b>gophers</b>, the feinting <b>Fox</b> boss, and — in Endless — the howling <b>Coyote</b>, whose howl speeds up everything behind it. Your active perks, mutators, support-tower buffs, and night-event effect live in the <b>Buffs tab</b> on the left edge, so they never cover the board.</li>
           <li><b>Late-Endless bosses (v1.5.0):</b> from Endless wave 25 the new royals creep into the boss rotation, and from <b>wave 100</b> they own it (two at once past Endless 75): the flying <b>Queen Bee</b> (spawns escorts, <b>bursts into a bee swarm where she dies</b>), <b>Widow Matriarch</b> (webs many towers, spiderlings on death), <b>Tarantula King</b> (sheds armor plates, faster each phase), <b>Ant Queen</b> (lays ant trails), <b>Termite King</b> (gnaws towers), <b>Scorpion</b> (stings Biscuit/your towers; salt &amp; mothball fumes strip him), <b>Rattlesnake</b> (rattles, then strikes), <b>Bobcat</b> (short leap over kill zones, long vulnerable stalk), <b>Wild Boar</b> (charges, enrages under 30%), and the <b>Beaver</b> (builds a projectile-absorbing stick dam; vulnerable while building). Bestiary has the counters.</li>
+          <li><b>v1.22.0 — ⭐ XP, levels &amp; tower unlocks.</b> Solo play now has progression: earn <b>XP</b> from waves cleared, critters shooed (1 per 10), campaign wins, and first-time map + difficulty clears, and <b>level up</b> to unlock the normal towers gradually — an 8-tower starter set on day one, all 35 normal towers by <b>level 16</b> (Salt Gatling + Salt Sniper last). The nine <b>Rares unlock by feats</b> instead: Biscuit (wave 35, Front Porch), Lemon Tree (win on Classic or Spicy), BBQ Grill (wave 40, Back Deck), Grand Fountain (wave 40, Fountain Garden XL), Porch Roomba (wave 45, Basement), Tesla Coil (wave 45, Roof), Giant Rooster (wave 50, Front Yard), Package Cannon (10,000 critters shooed all-time), and the Gnome Exterminator capstone (win on Spicy or reach Endless wave 60). Locked towers show greyed in the shop with their requirement and progress in their ⓘ sheet; level + XP bar are on the start screen and the full list is under <b>Tower unlocks &amp; level</b> in the menu. <b>Existing saves count retroactively</b> — best waves, wins, and lifetime shooed seed your starting XP and feat credit, so nobody loses towers they already earned. <b>VS/Cloud Duels, pass-and-play, and the Daily Challenge keep all 44 towers</b> regardless of unlocks. Tower balance and prices are unchanged, and duel codes are untouched.</li>
           <li><b>v1.21.3 — 📱 flip fix.</b> A phone that stopped flipping sideways after v1.21.2 prompted a hardening pass (that release changed no orientation, viewport, or layout-gate code, but sideways play is now belt-and-braces): the wide layout triggers on plain <b>landscape orientation</b> as well as screen shape, so browser chrome or a near-square window can't make it miss; the game <b>releases any orientation lock</b> where the browser offers one; and it listens for the layout flip itself and <b>re-frames the board</b> as the new orientation settles, both ways, even mid-wave. The bigger-board landscape, portrait, gameplay, balance, saves, and duels are unchanged. One thing no web page can override: if the phone still won't rotate at all, <b>Portrait Orientation Lock</b> is on in Control Center.</li>
           <li><b>v1.21.2 — 📱 sideways porch, bigger board.</b> Landscape got a proper fitting: the top HUD is now <b>one slim row</b> (labels sit beside their numbers, string lights tucked right under it), the tower shop rail is <b>narrower</b> with three rows of towers on screen, and the bottom ability/Start-wave dock is <b>shorter</b>. The camera frames the board <b>tighter to the clear area</b> — accounting for the shop rail, the top/bottom bars, and the notch — so tiles are noticeably bigger sideways instead of the porch shrinking into the middle. Portrait, gameplay, balance, saves, and duels are untouched. <b>Finish polish in the same release:</b> opening the menu mid-wave now <b>pauses the wave</b> (and resumes when you close it, unless you paused it yourself), the <b>Start button sticks</b> to the bottom of the start screen on phones so it's always in reach, small round buttons (ⓘ, spin, close) got <b>bigger tap targets</b>, sheet close buttons stay put while you scroll, the drag-to-place strip centres in the clear area instead of sliding under the shop rail, and <b>keyboard shortcuts no longer fire behind menus</b> (Space starts the wave only in-game, U/T upgrade/target without also selecting a tower). Toggle and selection states are properly announced to assistive tech, and the install description caught up with the seven-map, 44-tower game.</li>
           <li><b>v1.21.1 — 🔥 BBQ coals look like coals.</b> The BBQ Grill's shot is no longer a plain yellow ball: it's a chunky <b>near-black charcoal lump</b> with glowing orange seams in its cracks and <b>flame tongues flickering around its edges</b> as it tumbles through the air, trailing deep-orange embers. The Charcoal Chimney's giant coal gets the same look, just bigger. Visual only — damage, burn, ember patches, prices, saves, and duels are untouched.</li>
@@ -1454,7 +1516,7 @@
           <li>50 waves in five acts. Bosses: the opossum (15), the King Beetle (25), the Stink King (35), a raccoon pair (45), and the <b>Raccoon King</b> on wave 50 — who will grab the snack bowl right off the snack table and carry it back out if you let him — stop the carrier!</li>
         </ul>
       </details>
-      <div class="credits"><b>Porch Defense</b> v1.21.3<br />
+      <div class="credits"><b>Porch Defense</b> v1.22.0<br />
       Made with lemonade, string lights, and one very good dog.<br />
       Privacy: solo and link/code duels collect nothing — bests, achievements, bestiary, and settings stay on this device. ☁ Cloud Duels store display names, a device guest ID, and duel state/recaps/sabotage on Cloudflare (see ⚔ VS Duel in How to play); leave/delete a room to remove your side.</div>
     </div>
@@ -1466,8 +1528,15 @@
   <div id="startMenu" class="show" role="dialog" aria-label="Porch Defense start menu">
     <div class="startPanel">
       <h1>Porch Defense</h1>
-      <p class="whatsNew">✨ v1.21.3 — 📱 flip fix: sideways play now triggers on plain landscape orientation too, not just screen shape, and the game explicitly releases any orientation lock and re-frames the board the moment a flip lands — so turning your phone sideways (or back) always flips the porch, browser bars and all. The bigger-board landscape from v1.21.2 is unchanged. If your phone still won't rotate, check Portrait Orientation Lock in Control Center — that's the one switch no web page can override.</p>
+      <p class="whatsNew">✨ v1.22.0 — ⭐ XP, levels &amp; tower unlocks: solo runs now earn XP (waves cleared, critters shooed, wins, first-time map clears) and normal towers unlock as you level up, while the nine Rares are earned by feats — Biscuit at wave 35 on the Front Porch, the Gnome Exterminator for a Spicy win or Endless wave 60, and so on. Locked towers stay visible in the shop with their requirement, and your existing records count retroactively. Duels and the Daily Challenge keep all 44 towers for fairness.</p>
       <p class="tagline">The garden is coming for the snacks — on the porch, in the basement, across the yard, over the roof, and up through the attic hatch, and through the Fountain Garden. Seven maps, each with its own tune. Hold the string lights through 50 waves, then brave the endless night — or duel another house in a ☁ cloud room in the ⚔ VS Duel.</p>
+      <button id="levelCard" aria-label="Your level, XP progress, and tower unlocks">
+        <span class="lvlBadge" id="lvlBadge">⭐ Lv 1</span>
+        <span class="lvlMain"><span class="lvlTop" id="lvlTop">Level 1 · 0 XP</span>
+        <span class="xpBar"><span id="xpFill"></span></span>
+        <span class="lvlSub" id="lvlSub">Earn XP in solo runs to level up and unlock towers.</span></span>
+        <span class="lvlGo">Unlocks ›</span>
+      </button>
       <div class="menuLabel mapLabel">Map</div>
       <div class="mapSelect" id="startMapBar" role="group" aria-label="Choose a map">
         <button class="mapCard" data-start-map="front" aria-label="Front Porch map">
@@ -1539,7 +1608,7 @@
         <button id="startMusicBtn">♫ Background tune</button>
         <button id="startHapticsBtn" class="setToggle" aria-label="Toggle haptic feedback">Haptics on</button>
       </div>
-      <div class="credits"><b>Porch Defense</b> v1.21.3 · Solo &amp; link duels stay on your device · ☁ Cloud Duels store duel data on Cloudflare.</div>
+      <div class="credits"><b>Porch Defense</b> v1.22.0 · Solo &amp; link duels stay on your device · ☁ Cloud Duels store duel data on Cloudflare.</div>
     </div>
   </div>
   <!-- VS Duel sheet: create / join / turn intro / sabotage / match code -->
@@ -2287,7 +2356,7 @@ function getWave(i){
    to an in-memory store and simply lasts for the session. A corrupted
    or foreign save is sanitized field-by-field, never trusted raw. */
 /* === save system start === */
-var GAME_VERSION="1.21.3";
+var GAME_VERSION="1.22.0";
 var SAVE_KEY="porch-defense-save-v1";
 var saveStore=null, storageOK=false;
 try{
@@ -2305,7 +2374,8 @@ try{
 }
 function defaultSession(){
   return {best:{},bestScore:{},achievements:{},seen:{},kills:0,earned:0,built:0,runs:0,
-          perksPicked:{},mutatorRuns:{},mutatorWins:{},dailyBest:{}};
+          perksPicked:{},mutatorRuns:{},mutatorWins:{},dailyBest:{},
+          xp:0,clears:{},unlocksAnnounced:{}};
 }
 function defaultSettings(){ return {sound:true,music:true,volume:0.8,haptics:true}; }
 function cleanNumMap(o){
@@ -2352,6 +2422,14 @@ function loadSave(){
         session.mutatorRuns=cleanNumMap(d.mutatorRuns);
         session.mutatorWins=cleanNumMap(d.mutatorWins);
         session.dailyBest=cleanNumMap(d.dailyBest);
+        session.xp=cleanCount(d.xp);
+        session.clears=cleanFlagMap(d.clears);
+        session.unlocksAnnounced=cleanFlagMap(d.unlocksAnnounced);
+        /* v1.22.0 migration: a pre-progression save with real progress
+           seeds XP + feat credit from its records (see progression
+           block below) so veteran porches keep their towers */
+        if(d.xp===undefined&&(session.runs>0||session.kills>0
+           ||Object.keys(session.best).length>0)) session._seedXP=true;
         if(d.settings&&typeof d.settings==="object"){
           if(typeof d.settings.sound==="boolean") settings.sound=d.settings.sound;
           if(typeof d.settings.music==="boolean") settings.music=d.settings.music;
@@ -2379,7 +2457,9 @@ function saveGame(){
       achievements:SESSION.achievements, seen:SESSION.seen,
       kills:SESSION.kills, earned:SESSION.earned, built:SESSION.built, runs:SESSION.runs,
       perksPicked:SESSION.perksPicked, mutatorRuns:SESSION.mutatorRuns,
-      mutatorWins:SESSION.mutatorWins, dailyBest:SESSION.dailyBest, settings:SETTINGS
+      mutatorWins:SESSION.mutatorWins, dailyBest:SESSION.dailyBest,
+      xp:SESSION.xp||0, clears:SESSION.clears||{},
+      unlocksAnnounced:SESSION.unlocksAnnounced||{}, settings:SETTINGS
     }));
   }catch(e){ /* storage full/blocked mid-session: keep playing, in-memory state stands */ }
 }
@@ -2397,6 +2477,7 @@ function resetSave(){
   }
   if(typeof applyAudioSettings==="function") applyAudioSettings();
   renderStats(); renderAchievements(); renderBestiary();
+  renderLevelCard(); renderUnlocks();
   updateSettingsButtons(); renderStartMenu(); refreshUI();
   toast("Saved data erased — a fresh porch. Bests, achievements, and bestiary start over.");
 }
@@ -2421,12 +2502,341 @@ function toggleHaptics(){
                          :"Haptics off. The porch keeps its feelings to itself.");
 }
 /* === save system end === */
+/* ---------------- XP, levels & tower unlocks (v1.22.0) ----------------
+   Solo campaign/endless progression. Normal towers unlock by player
+   level (8-tower starter set, all 35 by level 16); the nine Rares
+   unlock by feats (deep waves on named maps, wins, lifetime shooed).
+   VS/Cloud Duels, pass-and-play, and the Daily Challenge ignore locks
+   entirely — every tower is available there, so duels stay fair, and
+   no XP is earned in them. Unlock state is local solo only: it never
+   enters duel codes or cloud payloads. Existing saves seed XP and
+   feat credit retroactively from best waves / wins / lifetime kills
+   (see the _seedXP migration at the end of this block). */
+var TOWER_UNLOCK_LEVEL={
+  /* starter set (level 1): economy, sticky, reveal, mark, splash,
+     chain, big swipe, burn — enough answers for the early waves */
+  stand:1, flypaper:1, lantern:1, chime:1, sprinkler:1, zapper:1, cat:1, tiki:1,
+  fan:2, scarecrow:2, cooler:2,
+  speaker:3, bubble:3, mortar:3,
+  drone:4, moonlamp:4,
+  vacuum:5, patioheater:5,
+  wienerdog:6, stringlight:6,
+  hose:7, flyswatter:7,
+  laser:8, mothball:8,
+  rattrap:9,
+  citronella:10, tennismachine:10,
+  leafblower:11,
+  chickencoop:12,
+  saltbarrel:13,
+  doghouse:14, extensioncord:14,
+  toolbench:15,
+  saltgatling:16, saltsniper:16};
+var MAX_UNLOCK_LEVEL=16;
+var DIFF_XP_MULT={cozy:0.85,classic:1,spicy:1.25};
+/* XP to go from level L to L+1: 50, 125, 210, 305, 405, ... — the
+   first levels land inside a run or two, level 16 takes real play */
+function xpNeedForLevel(L){ return Math.round(50*Math.pow(L,1.3)/5)*5; }
+function xpFloorForLevel(L){
+  var total=0;
+  for(var i=1;i<L;i++) total+=xpNeedForLevel(i);
+  return total;
+}
+function levelForXP(xp){
+  var L=1, floor=0;
+  while(xp>=floor+xpNeedForLevel(L)){ floor+=xpNeedForLevel(L); L++; }
+  return L;
+}
+function playerLevel(){ return levelForXP(SESSION.xp||0); }
+function towersUnlockedAtLevel(L){
+  return TOWER_ORDER.filter(function(k){ return TOWER_UNLOCK_LEVEL[k]===L; });
+}
+function bestWaveOn(mapId,diffs){
+  var best=0;
+  (diffs||["cozy","classic","spicy"]).forEach(function(d){
+    var b=SESSION.best[mapId+"|"+d]||0;
+    if(b>best) best=b;
+  });
+  return best;
+}
+function maxBestWave(diffs){
+  var best=0;
+  Object.keys(MAPS).forEach(function(m){
+    var b=bestWaveOn(m,diffs);
+    if(b>best) best=b;
+  });
+  return best;
+}
+function hasClear(diffs){
+  return Object.keys(SESSION.clears||{}).some(function(k){
+    return diffs.indexOf(k.split("|")[1])>=0;
+  });
+}
+/* Rare feats — deliberately a little harder than a first clear:
+   deep waves on named maps, real wins, a lifetime shooed mountain */
+var RARE_FEATS={
+  iris:{req:"Reach wave 35 on Front Porch", short:"Wave 35 · Front Porch",
+    progress:function(){ var c=bestWaveOn("front");
+      return {cur:c,goal:35,text:"Best Front Porch wave <b>"+c+" / 35</b>"}; }},
+  lemontree:{req:"Win a campaign on Classic or Spicy (any map)", short:"Win on Classic+",
+    progress:function(){ var c=maxBestWave(["classic","spicy"]);
+      return {cur:hasClear(["classic","spicy"])?50:c,goal:50,
+        text:hasClear(["classic","spicy"])?"Campaign won on Classic or Spicy ✓"
+          :"Best Classic/Spicy wave <b>"+c+" / 50</b> — clear wave 50 to win"}; }},
+  bbqgrill:{req:"Reach wave 40 on Back Deck", short:"Wave 40 · Back Deck",
+    progress:function(){ var c=bestWaveOn("back");
+      return {cur:c,goal:40,text:"Best Back Deck wave <b>"+c+" / 40</b>"}; }},
+  grandfountain:{req:"Reach wave 40 on Fountain Garden XL", short:"Wave 40 · Fountain XL",
+    progress:function(){ var c=bestWaveOn("driveway");
+      return {cur:c,goal:40,text:"Best Fountain Garden wave <b>"+c+" / 40</b>"}; }},
+  roomba:{req:"Reach wave 45 in the Basement", short:"Wave 45 · Basement",
+    progress:function(){ var c=bestWaveOn("basement");
+      return {cur:c,goal:45,text:"Best Basement wave <b>"+c+" / 45</b>"}; }},
+  teslacoil:{req:"Reach wave 45 on the Roof", short:"Wave 45 · Roof",
+    progress:function(){ var c=bestWaveOn("roof");
+      return {cur:c,goal:45,text:"Best Roof wave <b>"+c+" / 45</b>"}; }},
+  giantrooster:{req:"Reach wave 50 in the Front Yard", short:"Wave 50 · Front Yard",
+    progress:function(){ var c=bestWaveOn("yard");
+      return {cur:c,goal:50,text:"Best Front Yard wave <b>"+c+" / 50</b>"}; }},
+  packagecannon:{req:"Shoo 10,000 critters all-time", short:"10,000 shooed",
+    progress:function(){ var c=SESSION.kills||0;
+      return {cur:c,goal:10000,text:"<b>"+fmt(c)+" / 10,000</b> critters shooed all-time"}; }},
+  gnome:{req:"Win a campaign on Spicy, or reach Endless wave 60 (any map)",
+    short:"Spicy win / Endless 60",
+    progress:function(){
+      var spicy=maxBestWave(["spicy"]), endless=maxBestWave();
+      var done=hasClear(["spicy"])||endless>=60;
+      var ratio=Math.max(hasClear(["spicy"])?1:spicy/50,endless/60);
+      return {cur:Math.round(ratio*100),goal:100,
+        text:done?"Capstone feat complete ✓"
+          :"Best Spicy wave <b>"+spicy+" / 50</b> (clear it to win) · best Endless wave <b>"
+            +Math.max(0,endless)+" / 60</b>"}; }}
+};
+var RARE_FEAT_ORDER=["iris","lemontree","bbqgrill","grandfountain","roomba",
+  "teslacoil","giantrooster","packagecannon","gnome"];
+function featProgress(type){ return RARE_FEATS[type].progress(); }
+function featDone(type){
+  var pr=featProgress(type);
+  return pr.cur>=pr.goal;
+}
+function towerUnlockedSolo(type){
+  if(isRareTower(type)) return featDone(type);
+  return playerLevel()>=(TOWER_UNLOCK_LEVEL[type]||1);
+}
+/* in-run context: duels and the Daily Challenge have every tower */
+function towerUnlocked(type){
+  if(typeof VS!=="undefined"&&VS) return true;
+  if(typeof S!=="undefined"&&S&&S.daily) return true;
+  return towerUnlockedSolo(type);
+}
+function unlockRequirementText(type){
+  if(isRareTower(type)) return "🔒 Rare feat: "+RARE_FEATS[type].req;
+  return "🔒 Unlocks at Level "+TOWER_UNLOCK_LEVEL[type];
+}
+function unlockShortText(type){
+  if(isRareTower(type)) return RARE_FEATS[type].short;
+  return "Unlocks at Level "+TOWER_UNLOCK_LEVEL[type];
+}
+function unlockedCount(){
+  return TOWER_ORDER.filter(function(k){ return towerUnlockedSolo(k); }).length;
+}
+function announceUnlock(title,desc){
+  achQueue.push({title:title,desc:desc});
+  buzz(20);
+  if(typeof sfx==="function") sfx("achievement");
+  showNextAchievement();
+}
+function gainXP(amount){
+  amount=Math.round(amount);
+  if(amount<=0) return 0;
+  if(typeof VS!=="undefined"&&VS) return 0;      /* duels: no XP */
+  if(typeof S!=="undefined"&&S&&S.daily) return 0; /* daily: no XP */
+  var before=playerLevel();
+  SESSION.xp=(SESSION.xp||0)+amount;
+  if(typeof S!=="undefined"&&S) S.xpEarnedRun=(S.xpEarnedRun||0)+amount;
+  var after=playerLevel();
+  for(var L=before+1;L<=after;L++){
+    var names=towersUnlockedAtLevel(L).map(function(k){
+      SESSION.unlocksAnnounced[k]=true;
+      return TOWERS[k].name;
+    });
+    announceUnlock("⭐ Level "+L+"!",
+      names.length?("Unlocked: <b>"+names.join(", ")+"</b> — find "
+        +(names.length===1?"it":"them")+" in the shop.")
+        :"Every normal tower is yours — the Rares still wait on their feats.");
+  }
+  saveSoon();
+  renderLevelCard(); renderUnlocks();
+  if(typeof S!=="undefined"&&S&&typeof refreshUI==="function") refreshUI();
+  return amount;
+}
+function checkFeats(){
+  var changed=false;
+  RARE_FEAT_ORDER.forEach(function(type){
+    if(featDone(type)&&!SESSION.unlocksAnnounced[type]){
+      SESSION.unlocksAnnounced[type]=true;
+      changed=true;
+      announceUnlock("★ Rare unlocked: "+TOWERS[type].name+"!",
+        RARE_FEATS[type].req+" — done. Find it in the <b>Rare</b> tab.");
+    }
+  });
+  if(changed){
+    saveSoon();
+    renderLevelCard(); renderUnlocks();
+    if(typeof S!=="undefined"&&S&&typeof refreshUI==="function") refreshUI();
+  }
+  return changed;
+}
+/* kill XP is batched at wave clear / run end: 1 XP per 10 shooed */
+function awardKillXP(){
+  if(!S) return 0;
+  var total=Math.floor(S.kills/10);
+  var batch=total-(S._xpKillsAwarded||0);
+  S._xpKillsAwarded=total;
+  if(batch<=0) return 0;
+  return gainXP(batch*(DIFF_XP_MULT[S.difficulty]||1));
+}
+function awardWaveXP(prevWave,newWave){
+  if(typeof VS!=="undefined"&&VS) return;
+  if(!S||S.daily) return;
+  var sum=0;
+  for(var w=prevWave+1;w<=newWave;w++) sum+=6+Math.min(w,54);
+  gainXP(sum*(DIFF_XP_MULT[S.difficulty]||1));
+  awardKillXP();
+}
+function awardEndRunXP(won){
+  if(typeof VS!=="undefined"&&VS) return;
+  if(!S||S.daily) return;
+  awardKillXP();
+  if(!won) return;
+  var key=S.map+"|"+S.difficulty;
+  var firstCombo=!SESSION.clears[key];
+  var firstMap=!Object.keys(SESSION.clears).some(function(k){
+    return k.indexOf(S.map+"|")===0;
+  });
+  SESSION.clears[key]=true;
+  var bonus=(firstCombo?150:0)+(firstMap?100:0);
+  if(bonus>0) announceUnlock("🏆 First clear: "+MAPS[S.map].name+"!",
+    DIFFS[S.difficulty].label+" campaign won for the first time — <b>+"
+    +bonus+" bonus XP</b>.");
+  gainXP(250*(DIFF_XP_MULT[S.difficulty]||1)+bonus);
+}
+function nextUnlockInfo(){
+  var lvl=playerLevel();
+  for(var L=lvl+1;L<=MAX_UNLOCK_LEVEL;L++){
+    var names=towersUnlockedAtLevel(L);
+    if(names.length) return {level:L,names:names,
+      xpToGo:xpFloorForLevel(L)-(SESSION.xp||0)};
+  }
+  return null;
+}
+function renderLevelCard(){
+  var badge=document.getElementById("lvlBadge");
+  if(!badge) return;
+  var lvl=playerLevel(), xp=SESSION.xp||0;
+  var floor=xpFloorForLevel(lvl), need=xpNeedForLevel(lvl);
+  badge.textContent="⭐ Lv "+lvl;
+  document.getElementById("lvlTop").textContent=
+    "Level "+lvl+" · "+fmt(xp)+" XP · "+unlockedCount()+" / "+TOWER_ORDER.length+" towers";
+  document.getElementById("xpFill").style.width=
+    Math.max(0,Math.min(100,(xp-floor)/need*100))+"%";
+  var nxt=nextUnlockInfo(), sub;
+  if(nxt){
+    sub="Next unlock at <b>Level "+nxt.level+"</b>: "
+      +nxt.names.map(function(k){ return TOWERS[k].name; }).join(", ")
+      +" · "+fmt(nxt.xpToGo)+" XP to go";
+  }else{
+    var raresLeft=RARE_FEAT_ORDER.filter(function(t){ return !featDone(t); }).length;
+    sub=raresLeft
+      ?"All normal towers unlocked · <b>"+raresLeft+" Rare feat"
+        +(raresLeft===1?"":"s")+"</b> still to earn"
+      :"All 44 towers unlocked — the whole porch is yours 🏡";
+  }
+  document.getElementById("lvlSub").innerHTML=sub;
+}
+function unlockRowHTML(type){
+  var got=towerUnlockedSolo(type), req, ratio=null;
+  if(isRareTower(type)){
+    var pr=featProgress(type);
+    req=(got?"★ Rare · ":"")+RARE_FEATS[type].req+"<br>"+pr.text;
+    ratio=pr.goal?Math.min(1,pr.cur/pr.goal):1;
+  }else{
+    var ul=TOWER_UNLOCK_LEVEL[type];
+    if(ul<=1) req=got?"Starter tower — yours from day one":"Starter tower";
+    else if(got) req="Unlocked at Level "+ul;
+    else{
+      req="Unlocks at <b>Level "+ul+"</b> · you are Level "+playerLevel()
+        +" ("+fmt(xpFloorForLevel(ul)-(SESSION.xp||0))+" XP to go)";
+      var from=xpFloorForLevel(playerLevel()), to=xpFloorForLevel(ul);
+      ratio=to>from?Math.max(0,Math.min(1,((SESSION.xp||0)-from)/(to-from))):1;
+    }
+  }
+  return '<div class="unlockRow'+(got?" got":" lockedRow")+'">'
+    +(typeof ICONS!=="undefined"?ICONS[type]:"")
+    +'<span class="uMain"><span class="uName">'+TOWERS[type].name
+    +(isRareTower(type)?" ★":"")+'</span><span class="uReq">'+req+"</span>"
+    +(!got&&ratio!==null?'<span class="uBar"><i style="width:'
+      +Math.round(ratio*100)+'%"></i></span>':"")
+    +'</span><span class="uState">'+(got?"✓":"🔒")+"</span></div>";
+}
+function renderUnlocks(){
+  var cc=document.getElementById("unlockCount");
+  if(cc) cc.textContent="· "+unlockedCount()+"/"+TOWER_ORDER.length
+    +" · ⭐ Lv "+playerLevel();
+  var panel=document.getElementById("unlockPanel");
+  if(!panel) return;
+  var lvl=playerLevel(), xp=SESSION.xp||0, nxt=nextUnlockInfo();
+  var html='<div class="unlockHead">⭐ <b>Level '+lvl+"</b> · "+fmt(xp)+" XP · "
+    +fmt(xpNeedForLevel(lvl)-(xp-xpFloorForLevel(lvl)))+" XP to Level "+(lvl+1)
+    +(nxt?" · next unlock at <b>Level "+nxt.level+"</b>: "
+      +nxt.names.map(function(k){ return TOWERS[k].name; }).join(", "):"")
+    +"<br>Earn XP in solo runs: waves cleared, 1 XP per 10 critters shooed, "
+    +"campaign wins, and first-time map + difficulty clears. "
+    +"Duels and the Daily Challenge always have all 44 towers.</div>";
+  html+='<div class="unlockSub">Rare towers — unlock by feats</div>'
+    +'<div class="unlockList">'
+    +RARE_FEAT_ORDER.map(unlockRowHTML).join("")+"</div>";
+  html+='<div class="unlockSub">Normal towers — unlock by level</div>'
+    +'<div class="unlockList">'
+    +TOWER_ORDER.filter(function(k){ return !isRareTower(k); })
+      .sort(function(a,b){
+        return (TOWER_UNLOCK_LEVEL[a]-TOWER_UNLOCK_LEVEL[b])
+          ||(TOWER_ORDER.indexOf(a)-TOWER_ORDER.indexOf(b));
+      }).map(unlockRowHTML).join("")+"</div>";
+  panel.innerHTML=html;
+}
+/* retroactive seeding for pre-v1.22 saves (flagged in loadSave) */
+if(SESSION._seedXP){
+  delete SESSION._seedXP;
+  Object.keys(SESSION.best).forEach(function(k){
+    if(SESSION.best[k]>=50) SESSION.clears[k]=true; /* generous: wave-50 best = clear */
+  });
+  /* generous on purpose: best-wave records undercount repeat runs,
+     so seeded XP runs ahead of the live earn rate — nobody should
+     log in to find towers they already played with locked away */
+  var seedXP=Math.floor((SESSION.kills||0)/8), seedWins=0, seedWaves=0;
+  Object.keys(MAPS).forEach(function(m){
+    var b=Math.min(bestWaveOn(m),80);
+    for(var w=1;w<=b;w++) seedWaves+=6+Math.min(w,54);
+    if(bestWaveOn(m)>=50) seedWins++;
+  });
+  seedXP+=Math.round(seedWaves*1.5)+seedWins*400
+    +Object.keys(SESSION.clears).length*250;
+  /* a campaign winner had every normal tower yesterday — seed them
+     at least to level 16 so the whole normal roster stays theirs */
+  if(seedWins>0) seedXP=Math.max(seedXP,xpFloorForLevel(MAX_UNLOCK_LEVEL));
+  SESSION.xp=Math.min(24000,seedXP);
+  TOWER_ORDER.forEach(function(k){
+    if(towerUnlockedSolo(k)) SESSION.unlocksAnnounced[k]=true;
+  });
+  saveSoon();
+}
+
 var ACHIEVEMENTS=[
   {id:"perfect", icon:"✦", name:"First Perfect Wave", desc:"Clear a wave without a single critter getting through."},
   {id:"raccoon", icon:"🦝", name:"Raccoon Denied", desc:"Shoo a raccoon off the porch before it raids the snacks."},
   {id:"dogbark", icon:"🐶", name:"Wiener Dog's First Bark Stun", desc:"Your wiener dog barks a crowd of critters into a stun."},
   {id:"golden",  icon:"✨", name:"Golden Critter Caught", desc:"Shoo a golden critter before it escapes with the bonus."},
-  {id:"alltowers",icon:"🏡", name:"Full Porch", desc:"Build all 40 tower types in a single run, on any map."},
+  {id:"alltowers",icon:"🏡", name:"Full Porch", desc:"Build all 44 tower types in a single run, on any map."},
   {id:"wave50",  icon:"★", name:"Wave 50 Clear", desc:"Hold any map through all 50 waves."},
   {id:"endless75",icon:"∞", name:"Endless 75", desc:"Reach wave 75 of the endless night."},
   {id:"combo10", icon:"⚡", name:"Combo Artist", desc:"Trigger 10 combo bonuses in a single run."},
@@ -2459,7 +2869,7 @@ function showNextAchievement(){
   var def=achQueue.shift(), el=$("achToast");
   if(!el){ return; }
   achShowing=true;
-  el.innerHTML=def.icon+" Achievement: "+def.name+"<small>"+def.desc+"</small>";
+  el.innerHTML=(def.title?def.title:(def.icon+" Achievement: "+def.name))+"<small>"+def.desc+"</small>";
   el.classList.add("show");
   setTimeout(function(){
     el.classList.remove("show");
@@ -2473,6 +2883,7 @@ function noteBestWave(waveNumber){
   if(!SESSION.best[key]||waveNumber>SESSION.best[key]){
     SESSION.best[key]=waveNumber;
     saveSoon();
+    checkFeats(); /* v1.22.0: deep-wave Rare feats land the moment you arrive */
   }
 }
 function seenCritter(type){
@@ -2615,6 +3026,7 @@ function renderStats(){
     + '<div class="statBox"><span class="sv">'+S.stats.earned+'</span><span class="sk">lemonade earned this run</span></div>'
     + '<div class="statBox"><span class="sv">'+S.stats.built+'</span><span class="sk">towers built this run ('+typesBuilt+' of '+TOWER_ORDER.length+' types)</span></div>'
     + '<div class="statBox"><span class="sv">'+SESSION.kills+'</span><span class="sk">critters shooed all-time</span></div>'
+    + '<div class="statBox"><span class="sv">⭐ Lv '+playerLevel()+'</span><span class="sk">'+fmt(SESSION.xp||0)+' XP · '+unlockedCount()+' / '+TOWER_ORDER.length+' towers unlocked</span></div>'
     + '<div class="statBox"><span class="sv">⚡ '+S.stats.combos+'</span><span class="sk">combos this run</span></div>'
     + '<div class="statBox"><span class="sv">'+runScore().toLocaleString()+'</span><span class="sk">score so far'+(mutatorCount()?" (mutators ×"+scoreMult().toFixed(2)+")":"")+'</span></div>'
     + "</div>";
@@ -2864,7 +3276,7 @@ function freshState(diff,mapId){
     perks:[], mutators:Object.assign({},pendingMutators),
     nextPerkWave:10, draftOpen:false, focusEnemy:null, mvp:null, _actor:null,
     stats:{earned:0,built:0,types:{},spent:0,combos:0,comboByKind:{},leaksByType:{}},
-    leaksAtWaveStart:0, bossBannerKey:"",
+    leaksAtWaveStart:0, bossBannerKey:"", xpEarnedRun:0, _xpKillsAwarded:0,
     endless:false, earlyCalls:0, auto:false, autoTimer:0, daily:null,
     synergyPairs:[], _synKeys:{}, _synToasted:{}, _heartT:0, _queenBuzzAt:-99,
     abilities:{blast:0, surge:0, rush:0}, blastFx:0, surgeT:0, /* v1.14.7 Surge 2x timer */
@@ -4430,8 +4842,21 @@ function shopInfoHTML(key){
   var syns=synergyPartners(key).map(function(sp){
     return sp.def.icon+" <b>"+sp.def.name+"</b> with "+TOWERS[sp.partner].name
       +" — "+sp.def.desc; }).join("<br>");
+  var unlockLine="";
+  if(!towerUnlockedSolo(key)){
+    unlockLine="<br><b>"+unlockRequirementText(key)+"</b>"
+      +(isRareTower(key)?" — "+featProgress(key).text
+        :" — you are Level "+playerLevel()+" ("
+          +fmt(xpFloorForLevel(TOWER_UNLOCK_LEVEL[key])-(SESSION.xp||0))+" XP to go)")
+      +((VS||S.daily)?". <b>Available in this "+(VS?"duel":"Daily Challenge")
+          +"</b> — locks are solo-only."
+        :". Locks are solo-only; duels and the Daily Challenge have every tower.");
+  }else if(isRareTower(key)){
+    unlockLine="<br><span style='color:var(--dim)'><b>★ Rare feat complete:</b> "
+      +RARE_FEATS[key].req+".</span>";
+  }
   return (TOWERS[key].role?"<b>"+TOWERS[key].role+"</b> · ":"")+TOWERS[key].blurb
-    +elemental
+    +elemental+unlockLine
     +(syns?"<br><b>Neighbor synergy</b> (place on a neighboring tile):<br>"+syns:"")
     +"<br><b>Tier-4 paths</b> (after level 3, pick one): "
     +t4s.A.icon+" <b>"+t4s.A.name+"</b> — "+t4s.A.desc+" "
@@ -4443,9 +4868,11 @@ function shopInfoHTML(key){
       : "<br><span style='color:var(--dim)'>Next copy costs <b>"+fmt(towerCost(key))
         +"</b> (base "+fmt(TOWERS[key].cost)+"; you own "+owned+"). <b>Repeat copies cost "+pct
         +"% more each</b> — the shop card always shows the next-copy price."+up)
-    +" Tap the card, then tap a "
-    +(isPathTower(key)?MAPS[S.map].pathName+" square":"clear square")
-    +" to place it, or drag the card onto the porch. Esc, right-click, or ✕ cancels placement.</span>";
+    +(!towerUnlocked(key)
+      ?" Unlock it in solo play to build it on the porch.</span>"
+      :" Tap the card, then tap a "
+        +(isPathTower(key)?MAPS[S.map].pathName+" square":"clear square")
+        +" to place it, or drag the card onto the porch. Esc, right-click, or ✕ cancels placement.</span>");
 }
 function buildShopTabs(){
   var tabs=$("shopTabs"); if(!tabs) return;
@@ -4478,17 +4905,28 @@ function buildTowerBar(){
     b.className="tower"+(isSuperTower(key)?" super":""); b.id="tower-"+key;
     b.setAttribute("aria-label", t.name+(t.role?", "+t.role.replace(/^\S+\s+/,""):"")+(isSuperTower(key)?", rare tower, only one on the porch at a time":"")+", costs "+fmt(t.cost)+" lemonade");
     b.innerHTML=(isSuperTower(key)?'<span class="superTag">RARE</span>':"")
+      +'<span class="lockTag">🔒 LOCKED</span>'
       +'<span class="shopInfo" role="button" tabindex="0" aria-label="About the '+t.name+'">i</span>'
       +ICONS[key]+'<span class="name">'+t.name+'</span>'
       +'<span class="role">'+(t.role||"")+'</span>'
       +'<span class="cost">'+fmt(t.cost)+'</span>';
     b._costEl=b.querySelector?b.querySelector(".cost"):null;
+    b._roleEl=b.querySelector?b.querySelector(".role"):null;
     b.addEventListener("click",function(){
       if(performance.now()<suppressShopClickUntil) return; /* that was a drag, not a tap */
       if(isRareTower(key)&&rareOnBoard(key)){
         /* Rare already placed: tapping its card selects the one on the porch */
         S.selectedTower=rareOnBoard(key); S.selectedType=null; panelOpen=true; infoSheet=null;
         sfx("select"); refreshUI(); return;
+      }
+      if(!towerUnlocked(key)){
+        /* v1.22.0 locked tower: read about it, chase the requirement */
+        infoSheet={kind:"shop",type:key}; panelOpen=false;
+        toast("🔒 <b>"+TOWERS[key].name+"</b> is locked — "
+          +unlockRequirementText(key).replace("🔒 ","")
+          +(isRareTower(key)?" ("+featProgress(key).text+")"
+            :" (you are Level "+playerLevel()+")")+".");
+        sfx("error"); refreshUI(); return;
       }
       S.selectedType=key; S.selectedTower=null; panelOpen=true; infoSheet=null;
       sfx("click");
@@ -4526,12 +4964,14 @@ function canPlaceAt(type,c,r){
   if(type==="stand"&&mut("nostands")) return {ok:false,reason:"mutator: no stands"};
   if(isRareTower(type)&&rareOnBoard(type))
     return {ok:false,reason:"Rare — already on the porch (one at a time)"};
+  if(!towerUnlocked(type)) return {ok:false,reason:unlockRequirementText(type)};
   if(S.lemonade<towerCost(type)) return {ok:false,reason:"not enough lemonade"};
   return {ok:true,reason:"release to place"};
 }
 function beginShopDrag(type,ev){
   if(S.phase==="won"||S.phase==="lost") return;
   if(isRareTower(type)&&rareOnBoard(type)) return; /* Rare on board: tap selects it */
+  if(!towerUnlocked(type)) return; /* locked: tap shows the requirement */
   shopDrag={type:type,id:ev.pointerId,x0:ev.clientX,y0:ev.clientY,active:false};
   window.addEventListener("pointermove",shopDragMove);
   window.addEventListener("pointerup",shopDragEnd);
@@ -4646,20 +5086,30 @@ function refreshUI(){
     var b=$("tower-"+key); if(!b) return;
     var c=towerCost(key);
     var rarePlaced=isRareTower(key)&&!!rareOnBoard(key);
+    var locked=!towerUnlocked(key)&&!rarePlaced;
     b.classList.toggle("sel", (S.selectedType===key && !S.selectedTower)
       ||(rarePlaced&&S.selectedTower===rareOnBoard(key)));
-    b.classList.toggle("cant", S.lemonade<c&&!rarePlaced);
+    b.classList.toggle("cant", S.lemonade<c&&!rarePlaced&&!locked);
     b.classList.toggle("onBoard", rarePlaced);
+    b.classList.toggle("locked", locked);
     b.classList.toggle("banned", mut("nostands")&&key==="stand");
-    if(b._costEl) b._costEl.textContent=rarePlaced?"On board":fmt(c);
+    if(b._costEl) b._costEl.textContent=rarePlaced?"On board"
+      :locked?(isRareTower(key)?"🔒 Feat":"🔒 Lv "+TOWER_UNLOCK_LEVEL[key]):fmt(c);
+    if(b._roleEl) b._roleEl.textContent=locked?unlockShortText(key):(TOWERS[key].role||"");
     b.setAttribute("aria-label", TOWERS[key].name
       +(TOWERS[key].role?", "+TOWERS[key].role.replace(/^\S+\s+/,""):"")
       +(isSuperTower(key)
         ?(rarePlaced?", rare tower, already on the porch — tap to select it":", rare tower, only one on the porch at a time")
         :"")
       +(mut("nostands")&&key==="stand"?", banned by the No Stands mutator":"")
+      +(locked?", locked — "+unlockRequirementText(key).replace("🔒 ",""):"")
       +", costs "+fmt(c)+" lemonade");
-    b.title=rarePlaced
+    b.title=locked
+      ? TOWERS[key].name+" — locked. "+unlockRequirementText(key).replace("🔒 ","")
+        +(isRareTower(key)?". Progress: "+featProgress(key).text.replace(/<[^>]*>/g,"")
+          :". You are Level "+playerLevel()+".")
+        +" Tap for details. Duels and the Daily Challenge have every tower."
+      : rarePlaced
       ? TOWERS[key].name+" — Rare: already on the porch (one at a time). Tap to select it; sell it to free the slot."
       : isRareTower(key)
         ? TOWERS[key].name+" — Rare: only one on the porch at a time, "+fmt(c)+" lemonade."
@@ -6167,6 +6617,10 @@ function placeTower(c,r){
   if(isRareTower(S.selectedType)&&rareOnBoard(S.selectedType)){
     toast("★ <b>"+TOWERS[S.selectedType].name+"</b> is <b>Rare</b> — only one on the porch at a time. Sell the one you have to free the slot.");
     sfx("error"); return; }
+  if(!towerUnlocked(S.selectedType)){
+    toast("🔒 <b>"+TOWERS[S.selectedType].name+"</b> is locked — "
+      +unlockRequirementText(S.selectedType).replace("🔒 ","")+".");
+    sfx("error"); return; }
   var def=TOWERS[S.selectedType];
   var cost=towerCost(S.selectedType);
   if(S.lemonade<cost){ toast("Not enough lemonade for the "+def.name+" ("+fmt(cost)+")."); sfx("error"); return; }
@@ -6438,6 +6892,7 @@ function serializeRun(){
     abilities:{blast:S.abilities.blast,surge:S.abilities.surge,rush:S.abilities.rush},
     surgeT:Math.round((S.surgeT||0)*10)/10,
     kills:S.kills, leaked:S.leaked, daily:S.daily||null, shopCat:shopCat,
+    xpEarnedRun:S.xpEarnedRun||0, xpKillsAwarded:S._xpKillsAwarded||0,
     speed:S.speed, auto:!!S.auto,
     stats:{earned:S.stats.earned,built:S.stats.built,spent:S.stats.spent,
       combos:S.stats.combos,types:Object.assign({},S.stats.types),
@@ -6485,6 +6940,8 @@ function loadRunSave(){
     nextPerkWave:Math.floor(cleanRunNum(d.nextPerkWave,10,100000,10)),
     kills:Math.floor(cleanRunNum(d.kills,0,100000000,0)),
     leaked:Math.floor(cleanRunNum(d.leaked,0,100000000,0)),
+    xpEarnedRun:Math.floor(cleanRunNum(d.xpEarnedRun,0,100000000,0)),
+    xpKillsAwarded:Math.floor(cleanRunNum(d.xpKillsAwarded,0,100000000,0)),
     savedAt:cleanRunNum(d.savedAt,0,9999999999999,0),
     daily:(typeof d.daily==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(d.daily))?d.daily:null,
     shopCat:SHOP_CATS.some(function(c){return c.id===d.shopCat;})?d.shopCat:"all",
@@ -6600,6 +7057,7 @@ function applyRunSave(sv){
   S.nextPerkWave=sv.nextPerkWave; S.abilities=Object.assign({},sv.abilities);
   S.surgeT=sv.surgeT||0;
   S.kills=sv.kills; S.leaked=sv.leaked; S.daily=sv.daily;
+  S.xpEarnedRun=sv.xpEarnedRun||0; S._xpKillsAwarded=sv.xpKillsAwarded||0;
   S.speed=sv.speed; S.auto=sv.auto; if(S.auto) S.autoTimer=2.5;
   S.stats=sv.stats; S.mvp=sv.mvp; S.phase="build"; S.paused=false;
   sv.towers.forEach(function(td){
@@ -7458,6 +7916,7 @@ function spawnMinions(e,type,count,spread){
 }
 function killEnemy(e){
   e.dead=true; S.kills++; SESSION.kills++;
+  if(SESSION.kills===10000) checkFeats(); /* Package Cannon feat */
   if(VS){ vsEarnMischief(e); vsTrackKill(e); }
   if(e.latchTower){ if(e.latchTower._latchedBy===e) e.latchTower._latchedBy=null; e.latchTower=null; }
   if(e.type==="crow"&&e.stolen>0){
@@ -7614,6 +8073,7 @@ function renderReport(won,score){
     +"<div><span class='rk'>Lemonade earned / spent</span><span class='rv'>"+S.stats.earned+" / "+S.stats.spent+"</span></div>"
     +"<div><span class='rk'>Combos</span><span class='rv'>⚡ "+S.stats.combos+"</span></div>"
     +"<div><span class='rk'>Waves cleared</span><span class='rv'>"+S.wave+(S.endless?" (Endless)":" / 50")+"</span></div>"
+    +"<div><span class='rk'>XP earned</span><span class='rv'>⭐ "+(S.xpEarnedRun||0)+" · Level "+playerLevel()+"</span></div>"
     +"<div><span class='rk'>Best wave (saved)</span><span class='rv'>"+best+"</span></div>"
     +"</div>"
     +"<div class='repWide'><b>Leaks:</b> "+leakTxt+"<br><b>Perks:</b> "+perkTxt
@@ -7646,6 +8106,8 @@ function endGame(won){
   if(won) Object.keys(S.mutators).forEach(function(id){
     SESSION.mutatorWins[id]=(SESSION.mutatorWins[id]||0)+1;
   });
+  awardEndRunXP(won); /* v1.22.0 win / first-clear XP (solo only) */
+  checkFeats();
   recordDailyScore();
   clearRunSave(); /* the run is finished; Endless re-saves if chosen */
   saveGame();
@@ -7663,7 +8125,9 @@ function waveCleared(){
   saveSoon(); /* lifetime kills/lemonade land on disk each wave */
   if(S.leaked===S.leaksAtWaveStart) unlockAchievement("perfect");
   S.event=null; S.eventWave=-1;
+  var _prevWave=S.wave;
   S.wave+=1+S.earlyCalls; S.earlyCalls=0;
+  awardWaveXP(_prevWave,S.wave); /* v1.22.0 solo XP; no-op in duels/daily */
   if(VS&&S.wave>=WAVES.length) S.endless=true; /* duel rolls past 50 */
   if(!VS&&S.wave>=WAVES.length&&!S.endless){ endGame(true); return; }
   S.phase="build";
@@ -18635,7 +19099,7 @@ function openMenu(){
   if(S.phase==="wave"&&!S.paused&&!S.draftOpen){
     S.paused=true; menuAutoPaused=true; refreshUI();
   }
-  renderStats(); renderAchievements(); renderBestiary(); updateSettingsButtons();
+  renderStats(); renderAchievements(); renderBestiary(); renderUnlocks(); renderLevelCard(); updateSettingsButtons();
   $("menuSheet").classList.add("show"); sfx("click");
 }
 function closeMenu(){
@@ -18725,10 +19189,15 @@ document.addEventListener("keydown",function(ev){
   var idx=(lk==="q"||lk==="e"||lk==="u"||lk==="t")?-1:keys.indexOf(lk);
   if(idx>=0&&idx<TOWER_ORDER.length){
     var kType=TOWER_ORDER[idx];
-    if(isRareTower(kType)&&rareOnBoard(kType)){ S.selectedTower=rareOnBoard(kType); S.selectedType=null; }
-    else { S.selectedType=kType; S.selectedTower=null; }
-    panelOpen=true; infoSheet=null;
-    if(shopCat!=="all"&&catOf(S.selectedType)!==shopCat) setShopCat(catOf(S.selectedType));
+    if(isRareTower(kType)&&rareOnBoard(kType)){ S.selectedTower=rareOnBoard(kType); S.selectedType=null; panelOpen=true; infoSheet=null; }
+    else if(!towerUnlocked(kType)){
+      infoSheet={kind:"shop",type:kType}; panelOpen=false;
+      toast("🔒 <b>"+TOWERS[kType].name+"</b> is locked — "
+        +unlockRequirementText(kType).replace("🔒 ","")+".");
+      sfx("error");
+    }
+    else { S.selectedType=kType; S.selectedTower=null; panelOpen=true; infoSheet=null; }
+    if(S.selectedType&&shopCat!=="all"&&catOf(S.selectedType)!==shopCat) setShopCat(catOf(S.selectedType));
     refreshUI(); }
   if(ev.key==="Escape"){ if(wavePanelOpen){ setWavePanel(false); } else if(buffPanelOpen){ setBuffPanel(false); } else if(infoSheet){ infoSheet=null; refreshUI(); } else { closeMenu(); S.focusEnemy=null; clearSelection(); hideToast(); refreshUI(); } }
   if(!ev.repeat){
@@ -23216,6 +23685,7 @@ document.addEventListener("visibilitychange",function(){
 /* ---------------- start menu ---------------- */
 var startSel={map:"front",diff:"classic",mutators:{}};
 function renderStartMenu(){
+  renderLevelCard();
   Array.prototype.forEach.call($("startMapBar").children,function(btn){
     var on=btn.getAttribute("data-start-map")===startSel.map;
     btn.classList.toggle("on",on); btn.setAttribute("aria-pressed",on?"true":"false");
@@ -23295,6 +23765,7 @@ function showStartMenu(){
   startSel={map:S.map,diff:S.difficulty,mutators:Object.assign({},S.mutators)};
   if(S.phase==="wave") S.paused=true;
   renderStartMenu();
+  refreshUI();
   $("startMenu").classList.add("show");
 }
 function hideStartMenu(){ $("startMenu").classList.remove("show"); }
@@ -23365,6 +23836,10 @@ $("dailyBtn").addEventListener("click",function(){
 });
 $("resumeBtn").addEventListener("click",function(){
   sfx("click"); hideStartMenu(); setMusicTrack(S.map); S.paused=false; refreshUI();
+});
+$("levelCard").addEventListener("click",function(){
+  openMenu(); $("unlockDetails").open=true;
+  $("unlockDetails").scrollIntoView({behavior:"smooth",block:"start"});
 });
 $("startHowBtn").addEventListener("click",function(){
   openMenu(); $("howDetails").open=true;
@@ -23574,6 +24049,12 @@ applyRunSave:applyRunSave,serializeRun:serializeRun,
 dailyFor:dailyFor,todayStr:todayStr,wavePanel:function(){return wavePanelOpen;},
 setWavePanel:setWavePanel,
 saveKey:SAVE_KEY,buzz:buzz,
+progression:{level:playerLevel,xp:function(){return SESSION.xp||0;},
+levelForXP:levelForXP,xpNeed:xpNeedForLevel,xpFloor:xpFloorForLevel,
+unlockLevel:TOWER_UNLOCK_LEVEL,feats:RARE_FEATS,featDone:featDone,
+featProgress:featProgress,unlocked:towerUnlocked,unlockedSolo:towerUnlockedSolo,
+unlockedCount:unlockedCount,gainXP:gainXP,checkFeats:checkFeats,
+renderUnlocks:renderUnlocks,renderLevelCard:renderLevelCard},
 vs:{state:function(){return VS;},encode:vsEncode,decode:vsDecode,
 encodeRaw:vsEncodeRaw,codeFromBody:vsCodeFromBody,checksum:vsChecksum,
 link:vsChallengeLink,message:vsChallengeMessage,qr:vsQrMatrix,share:vsShareChallenge,
